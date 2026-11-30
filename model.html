@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#090a09">
+<title>СОДЕРЖАТЕЛЬНО — модель бюро</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#090a09;--fg:#f1f0eb;--muted:#92938c;--line:#343730;--acid:#d6ff48;--panel:#151813;--mono:'Space Mono',monospace}
+*{box-sizing:border-box}html{background:var(--bg);scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% 45%,#1b2118 0,#0d100d 38%,#090a09 75%);color:var(--fg);font-family:Manrope, sans-serif;min-height:100vh}button,a{font:inherit;color:inherit}button{cursor:pointer}.shell{max-width:1600px;margin:auto;padding:0 42px}
+header{height:78px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}
+.brand{font-size:13px;font-weight:800;letter-spacing:.13em}.brand small{font:9px var(--mono);color:var(--muted);margin-left:12px}.headnote{font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}
+main{min-height:calc(100vh - 140px)}.view{display:none;animation:appear .65s ease both}.view.active{display:block}@keyframes appear{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.topline{display:flex;justify-content:space-between;align-items:center;padding:26px 0 0;font:9px var(--mono);letter-spacing:.1em;color:var(--muted)}.topline .signal{color:var(--acid)}.intro{max-width:760px;margin:36px auto 0;text-align:center}.kicker{font:10px var(--mono);letter-spacing:.17em;color:var(--acid);text-transform:uppercase}.intro h1{font-size:clamp(38px,6vw,76px);letter-spacing:-.085em;line-height:.95;font-weight:500;margin:18px 0}.intro p{font-size:14px;color:#aeb0a7;line-height:1.6;max-width:520px;margin:0 auto}
+.model-stage{height:min(650px,66vw);min-height:490px;max-width:1120px;margin:0 auto;position:relative;perspective:1200px;isolation:isolate}
+.floor{position:absolute;width:72%;height:45%;left:14%;bottom:4%;border:1px solid #48503e;border-radius:50%;transform:rotateX(68deg);background:radial-gradient(ellipse,rgba(214,255,72,.07),transparent 65%);box-shadow:0 0 100px #a5ca3410}
+.ring{position:absolute;border:1px solid #6b765b55;border-radius:50%;left:50%;top:48%;transform:translate(-50%,-50%) rotateX(68deg);pointer-events:none}
+.ring.one{width:660px;height:660px}.ring.two{width:470px;height:470px;border-style:dashed;animation:rotate 70s linear infinite}.ring.three{width:820px;height:820px;border-color:#ffffff12}
+@keyframes rotate{to{transform:translate(-50%,-50%) rotateX(68deg) rotateZ(360deg)}}
+.core{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);width:190px;height:190px;border-radius:50%;display:grid;place-items:center;text-align:center;background:radial-gradient(circle at 35% 25%,#4c5838,#1b2116 50%,#0b0d0a 78%);border:1px solid #a9c46b88;box-shadow:0 0 0 13px #d6ff4808,0 0 70px #b5d84b22,inset 0 0 35px #d6ff4818;z-index:2}
+.core:before{content:"";position:absolute;inset:-12px;border:1px solid #d6ff4830;border-radius:50%;border-left-color:transparent;border-bottom-color:transparent;transform:rotate(25deg)}
+.core strong{font-size:19px;letter-spacing:-.06em;line-height:1.05}.core span{display:block;font:8px var(--mono);color:var(--acid);margin-top:9px;letter-spacing:.13em}
+.node{position:absolute;z-index:3;width:174px;min-height:88px;padding:14px 15px;text-align:left;background:linear-gradient(145deg,#22291d,#10130f);border:1px solid #59634a;box-shadow:12px 16px 35px #0009;transform:translate(-50%,-50%) rotateY(-7deg) rotateX(3deg);transition:.28s;clip-path:polygon(0 0,94% 0,100% 14%,100% 100%,6% 100%,0 86%)}
+.node:hover,.node:focus-visible{border-color:var(--acid);background:linear-gradient(145deg,#333d26,#151a12);transform:translate(-50%,-50%) translateZ(30px) scale(1.055);outline:none;box-shadow:0 0 32px #d6ff4820,15px 20px 35px #000b}
+.node small{font:8px var(--mono);color:var(--acid);display:block;margin-bottom:9px}.node b{font-size:15px;font-weight:600;letter-spacing:-.04em}.node em{display:block;color:#a5a99b;font-size:10px;font-style:normal;margin-top:5px}
+.n1{left:50%;top:8%}.n2{left:79%;top:28%}.n3{left:79%;top:72%}.n4{left:50%;top:90%}.n5{left:21%;top:72%}.n6{left:21%;top:28%}
+.stage-hint{position:absolute;bottom:0;left:50%;transform:translateX(-50%);font:9px var(--mono);color:#858a7c;white-space:nowrap;letter-spacing:.1em}
+.legend{display:flex;justify-content:center;gap:28px;padding:8px 0 32px;color:#858a7c;font:8px var(--mono);letter-spacing:.08em}.legend span:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acid);margin-right:8px}
+.footerline{border-top:1px solid var(--line);padding:18px 0 25px;display:flex;justify-content:space-between;color:#777d71;font:8px var(--mono);letter-spacing:.08em}
+.back{background:none;border:1px solid #51584a;padding:10px 14px;font:9px var(--mono);letter-spacing:.06em;transition:.2s}.back:hover{border-color:var(--acid);color:var(--acid)}
+.detail-head{display:grid;grid-template-columns:1fr minmax(250px,440px);gap:40px;align-items:end;padding:55px 0 36px;border-bottom:1px solid var(--line)}
+.detail-head h1{font-size:clamp(48px,8vw,108px);line-height:.84;letter-spacing:-.1em;font-weight:500;margin:17px 0 0}.detail-head p{font-size:13px;color:#a9ada1;line-height:1.7;margin:0 0 4px}
+.voice-layout{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(290px,.85fr);gap:28px;padding:38px 0 65px}
+.voice-map{min-height:480px;position:relative;border:1px solid #3d4635;background:radial-gradient(ellipse at 50% 50%,#26301d,#11150f 60%,#0b0d0a);overflow:hidden;perspective:900px}
+.voice-map:before,.voice-map:after{content:"";position:absolute;inset:10%;border:1px solid #899b6340;border-radius:50%;transform:rotateX(65deg)}.voice-map:after{inset:22%;border-style:dashed;transform:rotateX(65deg) rotateZ(24deg)}
+.voice-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:130px;height:130px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#65784a,#20291a 60%,#10150d);border:1px solid #b1cf6b99;box-shadow:0 0 60px #c6f34b22;display:grid;place-items:center;text-align:center;z-index:2}.voice-core b{font-size:14px;letter-spacing:-.04em}.voice-core small{display:block;font:8px var(--mono);color:var(--acid);margin-top:6px}
+.voice-node{position:absolute;z-index:3;background:#171d13;border:1px solid #59634a;padding:12px 14px;text-align:left;min-width:145px;box-shadow:8px 10px 25px #0008;transition:.2s}.voice-node:hover,.voice-node.selected{border-color:var(--acid);background:#29341e;box-shadow:0 0 25px #d6ff4820}.voice-node small{display:block;font:8px var(--mono);color:var(--acid);margin-bottom:6px}.voice-node b{font-size:12px;font-weight:600}.v1{left:50%;top:8%;transform:translateX(-50%)}.v2{right:5%;top:33%}.v3{right:12%;bottom:10%}.v4{left:12%;bottom:10%}.v5{left:5%;top:33%}
+.inspector{border:1px solid #3d4635;background:linear-gradient(145deg,#171c13,#0d100c);padding:26px;display:flex;flex-direction:column;min-height:480px}.inspector .num{font:9px var(--mono);color:var(--acid)}.inspector h2{font-size:clamp(30px,4vw,48px);letter-spacing:-.08em;line-height:.95;font-weight:500;margin:32px 0 18px}.inspector p{font-size:13px;color:#b1b5a9;line-height:1.75}.inspector .example{margin-top:auto;border-top:1px solid #414a37;padding-top:18px}.example small{font:8px var(--mono);color:var(--acid);letter-spacing:.1em}.example blockquote{margin:12px 0 0;font-size:16px;line-height:1.4;letter-spacing:-.04em}
+.subnav{display:flex;gap:10px;flex-wrap:wrap;margin-top:22px}.subnav button{background:transparent;border:1px solid #454d3d;padding:9px 12px;font:8px var(--mono);color:#aeb3a4}.subnav button:hover{border-color:var(--acid);color:var(--acid)}
+.other-panel{max-width:1000px;margin:60px auto;padding:35px;border:1px solid #454d3d;background:linear-gradient(140deg,#1b2116,#0d100c);display:grid;grid-template-columns:1fr 1fr;gap:30px}.other-panel h2{font-size:42px;font-weight:500;letter-spacing:-.08em;margin:0}.other-panel p{font-size:13px;color:#abb0a2;line-height:1.7}.other-panel ul{grid-column:1/-1;display:grid;grid-template-columns:repeat(2,1fr);gap:10px;padding:0;list-style:none;margin:0}.other-panel li{border-top:1px solid #414a37;padding:13px 0;font-size:12px;color:#d4d7cc}
+@media(max-width:760px){.shell{padding:0 18px}.headnote{display:none}.intro{margin-top:27px}.intro p{font-size:12px}.model-stage{height:590px;min-height:0;margin-top:10px;transform:scale(.92);transform-origin:top center;margin-bottom:-40px}.ring.one{width:440px;height:440px}.ring.two{width:320px;height:320px}.ring.three{width:550px;height:550px}.core{width:135px;height:135px}.core strong{font-size:15px}.node{width:136px;min-height:76px;padding:10px}.node b{font-size:12px}.node em{font-size:9px}.n1{top:9%}.n2{left:82%;top:30%}.n3{left:82%;top:70%}.n4{top:89%}.n5{left:18%;top:70%}.n6{left:18%;top:30%}.stage-hint{font-size:7px}.detail-head{grid-template-columns:1fr;gap:20px;padding:40px 0 25px}.detail-head h1{font-size:68px}.voice-layout{grid-template-columns:1fr;padding-top:22px}.voice-map{min-height:420px}.voice-node{min-width:120px;padding:10px}.voice-node b{font-size:10px}.v2{right:2%}.v3{right:5%}.v4{left:5%}.v5{left:2%}.inspector{min-height:360px}.other-panel{margin:30px 0;padding:24px;grid-template-columns:1fr}.other-panel ul{grid-template-columns:1fr}.footerline{gap:12px;flex-wrap:wrap}}
+@media(max-width:390px){.model-stage{transform:scale(.82);transform-origin:top center;margin-bottom:-100px}.node{width:126px}.n2,.n3{left:84%}.n5,.n6{left:16%}.detail-head h1{font-size:56px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style></head>
+<body><div class="shell">
+<header><a class="brand" href="#system" style="text-decoration:none">СОДЕРЖАТЕЛЬНО<small>МОДЕЛЬ БЮРО</small></a><span class="headnote">ИНТЕРАКТИВНАЯ СИСТЕМА / ПРОТОТИП 001</span><button class="back" id="backBtn" hidden>← К СИСТЕМЕ</button></header>
+<main>
+<section class="view active" id="system">
+<div class="topline"><span>01 — ОБЩАЯ МОДЕЛЬ</span><span class="signal">● СИСТЕМА СОБРАНА</span></div>
+<div class="intro"><div class="kicker">СОДЕРЖАТЕЛЬНО / INDEPENDENT BUREAU</div><h1>Из чего складывается<br>сильная коммуникация?</h1><p>Это не каталог услуг. Это взаимосвязанная система: исследование влияет на стратегию, стратегия задаёт содержание, а содержание становится коммуникацией.</p></div>
+<div class="model-stage">
+<div class="floor"></div><div class="ring one"></div><div class="ring two"></div><div class="ring three"></div>
+<div class="core"><div><strong>СОДЕРЖА<br>ТЕЛЬНО.</strong><span>ЦЕНТР СИСТЕМЫ</span></div></div>
+<button class="node n1" data-open="research"><small>01 / FOUNDATION</small><b>Исследование</b><em>Контекст и факты</em></button>
+<button class="node n2" data-open="strategy"><small>02 / DIRECTION</small><b>Стратегия</b><em>Позиция и выбор</em></button>
+<button class="node n3" data-open="architecture"><small>03 / STRUCTURE</small><b>Смысловая архитектура</b><em>Логика и аргументы</em></button>
+<button class="node n4" data-open="voice"><small>04 / IDENTITY</small><b>Tone of Voice</b><em>Характер и голос</em></button>
+<button class="node n5" data-open="packaging"><small>05 / EXPRESSION</small><b>Коммерческая упаковка</b><em>Материалы и форма</em></button>
+<button class="node n6" data-open="communication"><small>06 / CONNECTION</small><b>Коммуникация</b><em>Контакт с аудиторией</em></button>
+<div class="stage-hint">ВЫБЕРИТЕ ЭЛЕМЕНТ МОДЕЛИ — ЧТОБЫ ПРИБЛИЗИТЬСЯ</div>
+</div><div class="legend"><span>ВЗАИМОСВЯЗАННЫЕ МОДУЛИ</span><span>НАЖМИТЕ ДЛЯ ПОГРУЖЕНИЯ</span></div>
+</section>
+<section class="view" id="voice">
+<div class="topline"><span>02 — МОДУЛЬ / ИДЕНТИЧНОСТЬ</span><span class="signal">● УРОВЕНЬ 02</span></div>
+<div class="detail-head"><div><div class="kicker">МОДУЛЬ 04 / ГОЛОС БРЕНДА</div><h1>Tone of<br>Voice.</h1></div><p>Голос бренда — не набор красивых прилагательных. Это система решений о том, как бренд думает, формулирует, обращается и звучит в разных ситуациях. Выберите элемент модели.</p></div>
+<div class="voice-layout">
+<div class="voice-map">
+<div class="voice-core"><div><b>ГОЛОС<br>БРЕНДА</b><small>ЕДИНАЯ СИСТЕМА</small></div></div>
+<button class="voice-node v1 selected" data-part="character"><small>01 / CHARACTER</small><b>Характер бренда</b></button>
+<button class="voice-node v2" data-part="principles"><small>02 / PRINCIPLES</small><b>Принципы речи</b></button>
+<button class="voice-node v3" data-part="intonation"><small>03 / TONE</small><b>Интонации</b></button>
+<button class="voice-node v4" data-part="vocabulary"><small>04 / VOCABULARY</small><b>Словарь</b></button>
+<button class="voice-node v5" data-part="examples"><small>05 / APPLICATION</small><b>Примеры коммуникации</b></button>
+</div>
+<aside class="inspector" aria-live="polite"><div class="num" id="partNum">01 / CHARACTER</div><h2 id="partTitle">Характер бренда</h2><p id="partText">Определяем личность бренда: каким он был бы собеседником, что считает важным, как относится к людям и какую позицию занимает. Характер становится основой для всех последующих речевых решений.</p><div class="example"><small>КАК ЭТО ВЫГЛЯДИТ В РАБОТЕ</small><blockquote id="partExample">Не «мы инновационные и клиентоориентированные», а конкретный характер, который можно узнать по каждому сообщению.</blockquote></div><div class="subnav"><button data-open="system">← ВСЯ СИСТЕМА</button><button data-open="strategy">СВЯЗАННАЯ СТРАТЕГИЯ ↗</button></div></aside>
+</div>
+</section>
+<section class="view" id="other">
+<div class="topline"><span id="otherIndex">02 — МОДУЛЬ</span><span class="signal">● УРОВЕНЬ 02</span></div>
+<div class="detail-head"><div><div class="kicker" id="otherKicker">МОДУЛЬ СИСТЕМЫ</div><h1 id="otherTitle">Исследование.</h1></div><p id="otherLead">Погружение в контекст, факты и реальные условия задачи.</p></div>
+<div class="other-panel"><div><div class="kicker">ВНУТРЕННЯЯ СТРУКТУРА</div><h2 id="otherStatement">Сначала понять.</h2></div><p id="otherDescription">Собираем исходные данные, чтобы решения опирались не на догадки, а на понимание бизнеса и его контекста.</p><ul id="otherList"></ul></div>
+<div style="text-align:center;padding:0 0 70px"><button class="back" data-open="system">← ВЕРНУТЬСЯ К ОБЩЕЙ МОДЕЛИ</button></div>
+</section>
+</main>
+<footer class="footerline"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>ИНТЕРАКТИВНАЯ МОДЕЛЬ БЮРО</span><span>ПРОТОТИП / 001</span></footer>
+</div>
+<script>
+const views=[...document.querySelectorAll('.view')],backBtn=document.getElementById('backBtn');
+const modules={
+research:{index:'02 — МОДУЛЬ 01',kicker:'МОДУЛЬ 01 / FOUNDATION',title:'Исследование.',lead:'Погружение в контекст, факты и реальные условия задачи. Не начинаем придумывать решение, пока не поняли, с чем имеем дело.',statement:'Сначала понять.',description:'Исследование помогает увидеть реальное положение продукта: что происходит на рынке, как устроена категория и что важно людям, принимающим решение.',items:['Бизнес и продукт','Рынок и конкурентная среда','Аудитория и её мотивы','Сильные стороны и ограничения','Гипотезы и точки отличия']},
+strategy:{index:'02 — МОДУЛЬ 02',kicker:'МОДУЛЬ 02 / DIRECTION',title:'Стратегия.',lead:'Выбор позиции, которую бренд занимает на рынке, и аргументов, которыми он её подтверждает.',statement:'Знать, что отстаивать.',description:'Стратегия превращает исследовательские выводы в ясный выбор: кому мы нужны, в чём наша ценность и почему нам должны поверить.',items:['Позиционирование','Ценностное предложение','Уникальное торговое предложение','Нейминг и концепция','Аргументация и доказательства']},
+architecture:{index:'02 — МОДУЛЬ 03',kicker:'МОДУЛЬ 03 / STRUCTURE',title:'Смысловая<br>архитектура.',lead:'Логическая конструкция, которая связывает идею, аргументы, сообщения и путь человека к решению.',statement:'У каждого смысла — своё место.',description:'Архитектура определяет, что человек должен понять сначала, какие вопросы у него возникнут дальше и какие доказательства помогут принять решение.',items:['Главная идея и ключевые сообщения','Иерархия смыслов','Логика аргументации','Сценарии восприятия','Связь содержания с задачей']},
+packaging:{index:'02 — МОДУЛЬ 05',kicker:'МОДУЛЬ 05 / EXPRESSION',title:'Коммерческая<br>упаковка.',lead:'Перевод стратегии и смысловой архитектуры в материалы, с которыми бизнес выходит к своей аудитории.',statement:'Содержание обретает форму.',description:'Каждый формат решает свою задачу. Мы проектируем структуру и содержание материалов, чтобы они были понятны, убедительны и согласованы между собой.',items:['Сайты и лендинги: структура и тексты','Презентации и коммерческие предложения','Каталоги, буклеты и материалы продаж','Сценарии и рекламные концепции','Смысловые задания для дизайна']},
+communication:{index:'02 — МОДУЛЬ 06',kicker:'МОДУЛЬ 06 / CONNECTION',title:'Коммуникация.',lead:'Система контактов бренда с людьми: от первого знакомства до устойчивого доверия.',statement:'Не просто говорить. Быть услышанным.',description:'Коммуникация объединяет содержание, голос и формат в последовательный опыт взаимодействия с аудиторией.',items:['PR и экспертные коммуникации','Контент и редакционная политика','Сценарии взаимодействия','Каналы и форматы сообщений','Регулярное редакционное сопровождение']}
+};
+function show(id,push=true){views.forEach(v=>v.classList.toggle('active',v.id===id));backBtn.hidden=id==='system';if(push){const hash=id==='system'?'#system':'#'+id;history.pushState({view:id},'',hash)}window.scrollTo({top:0,behavior:'smooth'})}
+function openModule(key){if(key==='voice'){show('voice');return}const m=modules[key];if(!m)return;document.getElementById('otherIndex').textContent=m.index;document.getElementById('otherKicker').textContent=m.kicker;document.getElementById('otherTitle').innerHTML=m.title;document.getElementById('otherLead').textContent=m.lead;document.getElementById('otherStatement').textContent=m.statement;document.getElementById('otherDescription').textContent=m.description;document.getElementById('otherList').innerHTML=m.items.map(x=>'<li>'+x+'</li>').join('');show('other');}
+document.querySelectorAll('[data-open]').forEach(el=>el.addEventListener('click',()=>{const id=el.dataset.open;if(id==='system'||id==='strategy'&&el.closest('.inspector')){if(id==='strategy')openModule('strategy');else show('system')}else openModule(id)}));
+backBtn.addEventListener('click',()=>{if(history.state&&history.state.view!=='system')history.back();else show('system')});
+window.addEventListener('popstate',()=>{const id=location.hash.slice(1)||'system';if(id==='system'||id==='voice'||id==='other')show(id,false);else show('system',false)});
+const parts={
+character:{num:'01 / CHARACTER',title:'Характер бренда',text:'Определяем личность бренда: каким он был бы собеседником, что считает важным, как относится к людям и какую позицию занимает. Характер становится основой для всех последующих речевых решений.',example:'Не «мы инновационные и клиентоориентированные», а конкретный характер, который можно узнать по каждому сообщению.'},
+principles:{num:'02 / PRINCIPLES',title:'Принципы речи',text:'Фиксируем правила, по которым бренд строит коммуникацию: насколько он прямой, подробный, эмоциональный, экспертный; как объясняет сложное и как отвечает на возражения.',example:'Не прятать важное за общими словами. Сначала отвечать на вопрос человека, затем раскрывать детали.'},
+intonation:{num:'03 / TONE',title:'Интонации',text:'Настраиваем звучание под ситуацию, не теряя узнаваемости. Один и тот же бренд может объяснять, убеждать, поддерживать или сообщать неприятную новость — и оставаться собой.',example:'В экспертной статье — спокойно и точно. В коротком сообщении — живо и прямо. В кризисной ситуации — сдержанно и ответственно.'},
+vocabulary:{num:'04 / VOCABULARY',title:'Словарь бренда',text:'Собираем рабочий словарь: характерные слова и выражения, предпочтительные формулировки, нежелательные штампы и профессиональный жаргон, который мешает пониманию.',example:'Вместо «осуществляем комплекс мероприятий» — конкретно назвать действие, срок и результат.'},
+examples:{num:'05 / APPLICATION',title:'Примеры коммуникации',text:'Проверяем систему на реальных форматах: заголовок, описание продукта, ответ клиенту, публикация, презентация. Примеры показывают, как правила работают в повседневной речи.',example:'Один смысл — три формата: короткий пост, письмо клиенту и развёрнутая экспертная статья. Голос узнаваем во всех трёх.'}
+};
+document.querySelectorAll('.voice-node').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.voice-node').forEach(x=>x.classList.remove('selected'));btn.classList.add('selected');const p=parts[btn.dataset.part];document.getElementById('partNum').textContent=p.num;document.getElementById('partTitle').textContent=p.title;document.getElementById('partText').textContent=p.text;document.getElementById('partExample').textContent=p.example}));
+const initial=location.hash.slice(1);if(initial==='voice')show('voice',false);else if(initial==='other')show('other',false);else show('system',false);
+</script></body></html>
