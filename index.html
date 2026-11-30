@@ -34,6 +34,39 @@ header{height:82px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:ce
 @media(max-width:1100px){.wrap{padding:0 24px}.home{grid-template-columns:220px minmax(420px,1fr);gap:8px}.info{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:20px;padding:20px}.info h2{margin:12px 0}.wave-mini{height:90px}.info-list{grid-column:2;grid-row:1/4}.info-bottom{grid-column:1/-1}.stage{height:610px}.voice-layout{grid-template-columns:220px 1fr}.panel{grid-column:1/-1;min-height:0}.traits{grid-template-columns:repeat(3,1fr)}}
 @media(max-width:700px){.wrap{padding:0 18px}header{height:70px;grid-template-columns:1fr auto}.descriptor{display:none}.nav{gap:15px;font-size:10px}.home{display:flex;flex-direction:column;align-items:stretch;padding-top:35px;gap:8px}.left{padding:0}.left h1{font-size:54px;margin-bottom:16px}.left p{font-size:12px;margin:0}.left .explore{margin-top:22px}.scrollhint{display:none}.stage{height:520px;min-height:520px;margin-top:5px}.sculpture{width:42%;height:55%}.glass{width:38%;min-height:74px;padding:9px}.glass small{font-size:8px;margin-bottom:5px}.glass b{font-size:10px}.glass span{font-size:8px}.g1{left:25%;top:4%}.g2{right:0;top:24%}.g3{right:1%;bottom:14%}.g4{left:34%;bottom:2%}.g5{left:0;bottom:15%}.g6{left:0;top:26%}.ringlight{width:90%}.info{display:block;min-height:0}.info-list{margin:20px 0}.wave-mini{height:80px}.page-foot{font-size:7px;gap:10px;flex-wrap:wrap}.voice-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px}.voice-title h1{font-size:70px;margin-bottom:18px}.voice-title p{font-size:12px}.voice-title .explore{margin-top:18px}.wave-stage{height:480px;min-height:480px}.wcard{width:38%;min-height:84px;padding:9px}.wcard b{font-size:10px}.wcard small{font-size:8px;margin-bottom:5px}.w1{left:32%;top:0}.w2{left:0;top:27%}.w3{right:0;top:29%}.w4{left:4%;bottom:0}.w5{right:4%;bottom:0}.panel{padding:22px;min-height:0}.panel h2{margin:24px 0 12px;font-size:31px}.traits{grid-template-columns:1fr 1fr}.voice-top{padding:20px 0;font-size:9px}}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+
+/* Spatial navigation and module exploration */
+.module-screen{min-height:calc(100vh - 82px);padding:34px 0 28px;animation:in .55s ease both}
+.module-head{display:flex;justify-content:space-between;align-items:center;color:#aaa;font:11px var(--mono);margin:0 0 34px}
+.module-head button{border:0;background:none;color:#aaa;padding:0}
+.module-head button:hover{color:var(--acid)}
+.module-layout{display:grid;grid-template-columns:minmax(230px,.72fr) minmax(440px,1.5fr) minmax(240px,.72fr);gap:28px;align-items:center;min-height:68vh}
+.module-copy h1{font-size:clamp(48px,6vw,88px);font-weight:300;letter-spacing:-.08em;line-height:.94;margin:0 0 25px}
+.module-copy p{font-size:14px;line-height:1.65;color:#aaa;max-width:290px}
+.module-scene{height:min(650px,70vh);min-height:490px;position:relative;perspective:1200px;display:grid;place-items:center}
+.module-core{width:42%;height:43%;border:1px solid #ffffff8c;background:linear-gradient(145deg,#ffffff2b,#ffffff04 55%,#ffffff18);backdrop-filter:blur(10px);box-shadow:0 0 70px #ffffff12,inset 0 1px #fff9;transform:rotateX(12deg) rotateY(-16deg);display:grid;place-items:center;text-align:center;padding:20px;position:relative;z-index:2}
+.module-core:before,.module-core:after{content:"";position:absolute;inset:12px;border:1px solid #ffffff24;transform:translateZ(-18px)}
+.module-core:after{inset:-18px;transform:translateZ(-36px);border-color:#ffffff18}
+.module-core strong{font-size:clamp(17px,2vw,27px);font-weight:400;letter-spacing:-.05em}
+.module-core small{font:10px var(--mono);color:#aaa;margin-top:12px}
+.module-orbit{position:absolute;width:86%;height:55%;border:1px solid #ffffff45;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg)}
+.module-orbit.two{width:68%;height:90%;transform:rotateX(68deg) rotateZ(42deg);border-color:#d8ff3544}
+.module-orbit.three{width:105%;height:36%;transform:rotateX(68deg) rotateZ(15deg);border-color:#ffffff24}
+.module-node{position:absolute;z-index:3;width:30%;min-height:94px;text-align:left;padding:14px;border:1px solid #ffffff75;background:linear-gradient(135deg,#ffffff2b,#ffffff08 60%,#ffffff18);backdrop-filter:blur(8px);box-shadow:10px 18px 30px #0009;transform:rotateY(-13deg) skewY(-4deg);transition:.3s}
+.module-node:hover,.module-node.active{border-color:var(--acid);transform:rotateY(-13deg) skewY(-4deg) translateZ(24px);box-shadow:0 0 28px #d8ff3522}
+.module-node small{display:block;font:10px var(--mono);color:#aaa;margin-bottom:9px}
+.module-node b{font-size:13px;font-weight:500}
+.module-node.n1{top:4%;left:10%}.module-node.n2{top:10%;right:4%}.module-node.n3{bottom:8%;left:5%}.module-node.n4{bottom:3%;right:8%}
+.module-detail{border:1px solid #ffffff40;border-radius:14px;padding:25px;background:linear-gradient(145deg,#141414d9,#050505e8);backdrop-filter:blur(12px);min-height:350px}
+.module-detail small{font:10px var(--mono);color:#aaa}
+.module-detail h2{font-size:28px;font-weight:400;letter-spacing:-.06em;margin:32px 0 14px}
+.module-detail p{font-size:13px;line-height:1.65;color:#aaa}
+.module-detail ul{list-style:none;margin:24px 0 0;padding:16px 0 0;border-top:1px solid #ffffff2b;display:grid;gap:12px}
+.module-detail li{font-size:12px;color:#bbb}
+.module-detail li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acid);margin:0 12px 1px 0}
+@media(max-width:1100px){.module-layout{grid-template-columns:220px 1fr}.module-detail{grid-column:1/-1;min-height:0}.module-scene{height:560px}}
+@media(max-width:700px){.module-screen{padding-top:20px}.module-head{margin-bottom:22px}.module-layout{display:flex;flex-direction:column;align-items:stretch;gap:18px}.module-copy h1{font-size:54px;margin-bottom:14px}.module-copy p{font-size:12px}.module-scene{height:440px;min-height:440px}.module-node{width:36%;min-height:76px;padding:9px}.module-node b{font-size:10px}.module-node small{font-size:8px}.module-core{width:43%;height:40%}.module-detail{padding:20px}.module-detail h2{margin:20px 0 10px}}
+
 </style>
 </head>
 <body><div class="wrap">
@@ -90,12 +123,15 @@ header{height:82px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:ce
 <div class="page-foot"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>TONE OF VOICE / ВНУТРЕННЯЯ МОДЕЛЬ</span><span>02 — 02</span></div>
 </section>
 </main></div>
+
 <script>
 const modules={
-research:['Исследование','Контекст, рынок, продукт и аудитория. Собираем фактуру, чтобы стратегия опиралась на реальное положение дел.'],
-strategy:['Стратегия','Позиционирование, ценность и аргументы. Определяем, какое место продукт должен занимать в сознании аудитории.'],
-packaging:['Коммерческая упаковка','Сайты, презентации, каталоги и коммерческие материалы — переводим стратегию в ясные и убедительные форматы.'],
-communication:['Коммуникация','PR, контент и редакционное сопровождение. Помогаем бренду последовательно говорить с нужными людьми.']
+research:{title:'Исследование',lead:'Сначала разбираемся в реальности бизнеса. Изучаем продукт, рынок, конкурентов и аудиторию — чтобы решения опирались на факты, а не на предположения.',parts:['Продукт и его свойства','Рынок и конкурентная среда','Аудитория и её мотивы','Сильные стороны и ограничения'],focus:'Контекст и фактура'},
+strategy:{title:'Позиционирование',lead:'Находим ясный образ продукта и формулируем, почему он важен именно своей аудитории. Переводим особенности бизнеса в понятную ценность.',parts:['Позиция на рынке','Ценностное предложение','Уникальные аргументы','Нейминг и концепция'],focus:'Образ и ценность'},
+packaging:{title:'Коммерческая упаковка',lead:'Собираем стратегию в материалы, с которыми бизнес выходит к клиенту: от структуры сайта до презентации и коммерческого предложения.',parts:['Сайты и лендинги','Презентации и предложения','Каталоги и буклеты','Смысловые задания дизайнерам'],focus:'Материалы для клиента'},
+communication:{title:'Коммуникация',lead:'Выстраиваем последовательный разговор бренда с аудиторией — в редакционных материалах, PR, контенте и регулярных коммуникациях.',parts:['Редакционная стратегия','PR- и экспертные материалы','Контент и публикации','Tone of Voice и редполитика'],focus:'Голос и контакт'},
+content:{title:'Смысловая архитектура',lead:'Связываем факты, ценность продукта и сообщения в единую систему. Чтобы каждый материал работал на общую идею, а не существовал отдельно.',parts:['Ключевая идея','Иерархия смыслов','Аргументация','Логика раскрытия'],focus:'Связи и смыслы'},
+planning:{title:'Стратегия проекта',lead:'Определяем последовательность решений и формат работы: от отдельной задачи до комплексной упаковки продукта или регулярного сопровождения.',parts:['Постановка задачи','Приоритеты и этапы','Состав результата','Критерии готовности'],focus:'План действий'}
 };
 const parts={
 character:['Характер бренда','Его личность, ценности и ключевые качества. То, как он проявляется в коммуникации.',['Экспертный','Современный','Открытый','Вдумчивый','Амбициозный']],
@@ -104,12 +140,21 @@ intonation:['Интонации','Как бренд звучит в разных
 vocabulary:['Словарь','Слова и формулировки, которые создают характер бренда. Отбираем точные выражения и исключаем клише и ненужный жаргон.',['Слова бренда','Предпочтительные формулировки','Нежелательные слова','Термины','Примеры замен']],
 examples:['Примеры коммуникации','Проверяем голос бренда на практике: заголовки, описания продукта, письма, публикации и ответы клиентам.',['Заголовки','Описание продукта','Письмо клиенту','Публикация','Ответ на вопрос']]
 };
-function route(id,replace=false){if(!['system','voice'].includes(id))id='system';document.querySelectorAll('.screen').forEach(s=>s.classList.toggle('active',s.id===id));if(replace)history.replaceState({id},'',id==='system'?'#system':'#voice');else if(location.hash!=='#'+id)history.pushState({id},'',id==='system'?'#system':'#voice');window.scrollTo({top:0,behavior:'smooth'})}
-document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.go;route(key==='voice'?'voice':'system')}));
-document.querySelectorAll('.glass').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.go;if(key==='voice')route('voice');else{const m=modules[key];if(m){document.querySelector('.info h2').textContent=m[0];document.querySelector('.info p').textContent=m[1];}}}));
-document.querySelectorAll('.info-list button').forEach(b=>b.addEventListener('click',()=>route('voice')));
+function setScreen(id){document.querySelectorAll('.screen,.module-screen').forEach(s=>s.classList.remove('active'));const el=document.getElementById(id);if(el)el.classList.add('active');window.scrollTo({top:0,behavior:'smooth'})}
+function go(hash,replace=false){if(location.hash!==hash){(replace?history.replaceState:history.pushState).call(history,{hash},'',hash)}renderRoute()}
+function modulePage(key){const m=modules[key];if(!m)return;let el=document.getElementById('modulePage');if(!el){el=document.createElement('section');el.id='modulePage';el.className='module-screen screen';document.querySelector('main').appendChild(el)}
+el.innerHTML='<div class="module-head"><button data-route="#system">Система　/　Вернуться к модели</button><span>МОДУЛЬ　/　'+String(Object.keys(modules).indexOf(key)+1).padStart(2,'0')+' / 06</span></div><div class="module-layout"><div class="module-copy"><h1>'+m.title+'</h1><p>'+m.lead+'</p><button class="explore" data-route="#system"><span class="arrow">←</span>Назад к системе</button></div><div class="module-scene"><div class="module-orbit"></div><div class="module-orbit two"></div><div class="module-orbit three"></div><div class="module-core"><strong>'+m.focus+'</strong><small>СОДЕРЖАТЕЛЬНО / '+String(Object.keys(modules).indexOf(key)+1).padStart(2,'0')+'</small></div>'+m.parts.map((x,i)=>'<button class="module-node n'+(i%4+1)+'" data-node="'+i+'"><small>0'+(i+1)+'</small><b>'+x+'</b></button>').join('')+'</div><aside class="module-detail"><small>СОСТАВ МОДУЛЯ</small><h2 id="moduleDetailTitle">'+m.parts[0]+'</h2><p id="moduleDetailText">Выберите элемент модели, чтобы рассмотреть его подробнее и увидеть, какую задачу он решает в общей системе.</p><ul>'+m.parts.map(x=>'<li>'+x+'</li>').join('')+'</ul></aside></div><div class="page-foot"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>СИСТЕМА СОДЕРЖАНИЯ / '+m.title.toUpperCase()+'</span><button data-route="#system" style="background:none;border:0;color:#888">К системе ↑</button></div>';
+el.classList.add('active');
+el.querySelectorAll('[data-route]').forEach(b=>b.addEventListener('click',()=>go(b.dataset.route)));
+el.querySelectorAll('[data-node]').forEach(b=>b.addEventListener('click',()=>{el.querySelectorAll('[data-node]').forEach(n=>n.classList.remove('active'));b.classList.add('active');document.getElementById('moduleDetailTitle').textContent=m.parts[Number(b.dataset.node)];document.getElementById('moduleDetailText').textContent='Элемент «'+m.parts[Number(b.dataset.node)]+'» раскрывается как самостоятельная часть работы и связывается с общей задачей модуля. Состав и глубина проработки определяются задачей проекта.'}));
+}
+function voicePage(key){setScreen('voice');selectPart(key||'character')}
+function renderRoute(){const h=decodeURIComponent(location.hash||'#system');if(h==='#system'||h==='#'){setScreen('system');return}if(h.startsWith('#module/')){modulePage(h.split('/')[1]);return}if(h.startsWith('#voice/')){voicePage(h.split('/')[1]);return}if(h==='#voice'){voicePage('character');return}setScreen('system')}
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.go;if(key==='voice')go('#voice');else if(modules[key])go('#module/'+key);else go('#system')}));
+document.querySelectorAll('.glass').forEach(b=>b.addEventListener('click',()=>{const key=b.dataset.go;if(key==='voice')go('#voice');else if(modules[key])go('#module/'+key)}));
+document.querySelectorAll('.info-list button').forEach((b,i)=>b.addEventListener('click',()=>go('#voice/'+Object.keys(parts)[i])));
 function selectPart(key){const p=parts[key];if(!p)return;document.querySelectorAll('.wcard').forEach(x=>x.classList.toggle('active',x.dataset.part===key));document.getElementById('partNo').textContent=String(Object.keys(parts).indexOf(key)+1).padStart(2,'0')+' / 05';document.getElementById('partTitle').textContent=p[0];document.getElementById('partText').textContent=p[1];document.getElementById('partTraits').innerHTML=p[2].map(x=>'<span>'+x+'</span>').join('')}
-document.querySelectorAll('.wcard').forEach(b=>b.addEventListener('click',()=>selectPart(b.dataset.part)));
-window.addEventListener('popstate',()=>route(location.hash==='#voice'?'voice':'system',true));
-route(location.hash==='#voice'?'voice':'system',true);
+document.querySelectorAll('.wcard').forEach(b=>b.addEventListener('click',()=>go('#voice/'+b.dataset.part)));
+window.addEventListener('popstate',renderRoute);
+renderRoute();
 </script></body></html>
