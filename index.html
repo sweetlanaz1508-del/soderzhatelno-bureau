@@ -1,168 +1,40 @@
 <!doctype html>
-<html lang="ru">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#ffffff">
-<title>СОДЕРЖАТЕЛЬНО — бюро</title>
-<meta name="description" content="Стратегия, содержание и коммерческие коммуникации для бизнеса.">
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#080808"><title>СОДЕРЖАТЕЛЬНО — бюро сложных идей</title><meta name="description" content="Независимое бюро стратегии, содержания и коммуникаций."><link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--ink:#111;--muted:#777;--line:#e5e5e5;--paper:#fff;--accent:#ff4e1f;font-family:Arial,Helvetica,sans-serif}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--paper);color:var(--ink);font-size:13px;line-height:1.45}a{color:inherit;text-decoration:none}button{font:inherit;color:inherit}
-.shell{width:calc(100% - 52px);max-width:1600px;margin:auto}
-header{height:62px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);position:sticky;top:0;background:rgba(255,255,255,.96);z-index:20}
-.logo{font-weight:800;font-size:13px;letter-spacing:.04em;white-space:nowrap}.logo small{font-weight:400;color:#888;font-size:8px;letter-spacing:.1em;margin-left:8px}
-nav{display:flex;gap:24px;align-items:center;font-size:10px;color:#555}nav a:hover,.footer a:hover{color:var(--accent)}
-.nav-right{display:flex;gap:18px;align-items:center;font-size:10px}
-.nav-right a:last-child{border:1px solid #111;padding:8px 12px;color:#111}
-main{padding-bottom:80px}
-.product-head{display:grid;grid-template-columns:1fr auto;gap:20px;align-items:end;padding:24px 0 16px}
-.kicker{font-size:9px;letter-spacing:.08em;color:#777;text-transform:uppercase}
-.product-head h1{font-size:clamp(42px,7vw,100px);line-height:.85;letter-spacing:-.09em;margin:18px 0 0;font-weight:700}
-.product-head h1 span{font-weight:400}
-.product-meta{text-align:right;font-size:10px;color:#777;line-height:1.7}
-.hero-image{height:min(66vw,720px);min-height:360px;position:relative;overflow:hidden;background:#f1f1ef}
-.hero-image img{width:100%;height:100%;object-fit:cover;display:block;filter:saturate(.78)}
-.hero-label{position:absolute;left:24px;bottom:22px;background:#fff;padding:11px 14px;font-size:10px;letter-spacing:.04em}
-.hero-index{position:absolute;right:24px;top:22px;color:#fff;font:10px monospace;text-shadow:0 1px 6px #555}
-.introline{display:grid;grid-template-columns:1fr 1fr;gap:40px;padding:30px 0 54px;border-bottom:1px solid var(--line)}
-.introline p{margin:0;font-size:clamp(17px,2vw,25px);line-height:1.15;letter-spacing:-.045em;max-width:680px}
-.introline .small{font-size:11px;line-height:1.6;color:#777;max-width:350px;letter-spacing:0}
-.sectionbar{display:flex;justify-content:space-between;align-items:center;padding:20px 0 12px;border-bottom:1px solid var(--line);font-size:9px;text-transform:uppercase;letter-spacing:.08em;color:#666}
-.sectionbar strong{color:#111;font-weight:500}
-.gallery{display:grid;grid-template-columns:repeat(12,1fr);gap:10px;padding-top:10px}
-.tile{position:relative;overflow:hidden;background:#f1f1ef;min-height:210px}
-.tile img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;display:block;transition:transform .7s cubic-bezier(.2,.7,.2,1)}
-.tile:hover img{transform:scale(1.025)}
-.tile .tile-caption{position:absolute;left:14px;right:14px;bottom:13px;display:flex;justify-content:space-between;gap:12px;align-items:end;color:#111;font-size:10px}
-.tile .tile-caption span{background:#fff;padding:7px 9px}
-.tile .tile-caption small{font:9px monospace;color:#fff;text-shadow:0 1px 5px #333}
-.w6{grid-column:span 6;aspect-ratio:1.42}.w4{grid-column:span 4;aspect-ratio:1.05}.w8{grid-column:span 8;aspect-ratio:1.7}.w12{grid-column:span 12;aspect-ratio:2.1}
-.statement{padding:110px 0 100px;display:grid;grid-template-columns:1fr 1fr;gap:30px;align-items:start}
-.statement h2{font-size:clamp(40px,6.2vw,88px);line-height:.88;letter-spacing:-.085em;margin:0;font-weight:600}
-.statement h2 i{font-style:normal;font-weight:400}
-.statement-copy{max-width:420px;padding-top:8px}
-.statement-copy p{font-size:15px;line-height:1.45;letter-spacing:-.02em;margin:0 0 22px}
-.statement-copy small{font:9px/1.6 monospace;color:#777}
-.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;padding-top:10px}
-.catalog-item{display:flex;flex-direction:column}
-.catalog-img{position:relative;aspect-ratio:1.2;background:#f2f2f0;overflow:hidden}
-.catalog-img img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
-.catalog-item:hover img{transform:scale(1.03)}
-.catalog-info{display:flex;justify-content:space-between;gap:12px;padding:12px 1px 25px;border-bottom:1px solid var(--line)}
-.catalog-info b{font-size:13px;font-weight:500;letter-spacing:-.02em}
-.catalog-info small{font:9px monospace;color:#777;text-align:right}
-.detail{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:70px;align-items:stretch}
-.detail-visual{min-height:450px;background:#f3f3f1;overflow:hidden}
-.detail-visual img{width:100%;height:100%;object-fit:cover;display:block}
-.detail-text{padding:40px;display:flex;flex-direction:column;justify-content:space-between;background:#f5f5f3}
-.detail-text .eyebrow{font:9px monospace;color:#777}
-.detail-text h2{font-size:clamp(32px,4vw,55px);line-height:.94;letter-spacing:-.07em;font-weight:600;margin:35px 0}
-.detail-text p{max-width:400px;color:#555;font-size:13px;line-height:1.6}
-.detail-text a{font:10px monospace;border-bottom:1px solid var(--accent);padding-bottom:6px;align-self:flex-start}
-.process{padding:95px 0 80px}
-.process-head{display:flex;justify-content:space-between;gap:30px;align-items:end;padding-bottom:20px;border-bottom:1px solid var(--line)}
-.process-head h2{font-size:clamp(38px,5vw,68px);line-height:.9;letter-spacing:-.08em;margin:0;max-width:600px}
-.process-head p{max-width:260px;color:#777;font-size:11px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:0}
-.step{padding:22px 18px 25px 0;border-bottom:1px solid var(--line);border-right:1px solid var(--line);min-height:150px}
-.step:not(:first-child){padding-left:18px}
-.step:last-child{border-right:0}
-.step small{font:9px monospace;color:var(--accent)}
-.step h3{font-size:17px;letter-spacing:-.04em;font-weight:500;margin:28px 0 8px}
-.step p{font-size:11px;color:#777;max-width:230px;line-height:1.55}
-.demo{padding:65px 0 30px;border-top:1px solid var(--line)}
-.demo-top{display:flex;justify-content:space-between;gap:20px;align-items:center}
-.demo-top h2{font-size:clamp(30px,4vw,52px);letter-spacing:-.07em;margin:0}
-.demo-top span{font:9px monospace;color:#777}
-.demo-case{display:grid;grid-template-columns:1.2fr .8fr;gap:10px;margin-top:16px}
-.case-image{min-height:420px;position:relative;background:#171717;overflow:hidden}
-.case-image img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover;opacity:.78}
-.case-image b{position:absolute;left:25px;bottom:22px;color:white;font-size:clamp(48px,7vw,90px);letter-spacing:-.09em}
-.case-description{background:#f4f4f2;padding:30px;display:flex;flex-direction:column;justify-content:space-between}
-.case-description small{font:9px monospace;color:#777}
-.case-description h3{font-size:27px;line-height:1;letter-spacing:-.06em;font-weight:500}
-.case-description p{font-size:12px;color:#666;line-height:1.6}
-.case-description em{font-style:normal;color:#111}
-.contact{margin-top:90px;padding:45px 0;border-top:1px solid #111;border-bottom:1px solid #111;display:grid;grid-template-columns:1fr 1fr;gap:30px}
-.contact h2{font-size:clamp(38px,5vw,68px);letter-spacing:-.08em;line-height:.9;margin:0}
-.contact p{max-width:300px;color:#777;font-size:11px}
-.contact form{display:grid;grid-template-columns:1fr 1fr;gap:8px}
-.contact input,.contact textarea{border:0;border-bottom:1px solid #ccc;padding:12px 2px;font:11px Arial;background:transparent;outline:none}
-.contact textarea{grid-column:1/-1;min-height:55px;resize:vertical}
-.contact button{grid-column:1/-1;justify-self:start;background:#111;color:white;border:0;padding:12px 17px;font:9px monospace;cursor:pointer}
-#notice{grid-column:1/-1;color:#777;font:9px monospace}
-footer{display:flex;justify-content:space-between;gap:20px;padding:22px 0 35px;font:9px monospace;color:#777}
-footer b{color:#111;font-family:Arial;letter-spacing:.06em}
-@media(max-width:800px){.shell{width:calc(100% - 32px)}nav{display:none}.product-head{grid-template-columns:1fr}.product-meta{text-align:left}.introline,.statement,.detail,.demo-case,.contact{grid-template-columns:1fr}.statement{padding:75px 0}.catalog{grid-template-columns:repeat(2,1fr)}.w4{grid-column:span 6}.w8,.w6{grid-column:span 6}.w12{grid-column:span 12}.steps{grid-template-columns:repeat(2,1fr)}.step:nth-child(2){border-right:0}.step:nth-child(3){padding-left:0}.detail-visual{min-height:320px}.detail-text{min-height:330px}.process-head{align-items:start;flex-direction:column}}
-@media(max-width:520px){.shell{width:calc(100% - 24px)}header{height:56px}.logo small{display:none}.nav-right{gap:10px}.nav-right a:first-child{display:none}.product-head h1{font-size:55px}.hero-image{min-height:340px;height:105vw}.hero-label{left:10px;bottom:10px}.introline{gap:20px;padding:22px 0 35px}.gallery{gap:6px}.w4,.w6,.w8{grid-column:span 6;aspect-ratio:.9}.w12{aspect-ratio:1.15}.tile .tile-caption{left:7px;right:7px;bottom:7px;font-size:8px}.tile .tile-caption span{padding:5px 6px}.statement{gap:25px}.catalog{grid-template-columns:1fr 1fr;gap:8px}.catalog-info b{font-size:11px}.detail{padding-top:45px}.detail-text{padding:23px}.steps{grid-template-columns:1fr 1fr}.step{padding:15px 10px 20px 0;min-height:140px}.step:not(:first-child){padding-left:10px}.step:nth-child(odd){padding-left:0}.step h3{font-size:15px;margin-top:20px}.case-image{min-height:320px}.case-description{padding:22px;min-height:280px}.contact{margin-top:60px;padding:35px 0}.contact form{grid-template-columns:1fr}footer{flex-wrap:wrap}}
-</style>
-</head>
-<body>
-<div class="shell">
-<header>
-<a class="logo" href="#top">СОДЕРЖАТЕЛЬНО <small>БЮРО</small></a>
-<nav><a href="#work">РАБОТА</a><a href="#services">ВОЗМОЖНОСТИ</a><a href="#process">ПРОЦЕСС</a><a href="#about">О БЮРО</a></nav>
-<div class="nav-right"><a href="#demo">ПРИМЕР ПРОЕКТА</a><a href="#contact">СВЯЗАТЬСЯ ↗</a></div>
-</header>
+:root{--bg:#080808;--fg:#f1f0ec;--muted:#8c8b87;--line:#343431;--acid:#d6ff3f;--orange:#ff5733}*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:75px}body{margin:0;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif;font-weight:400}a{color:inherit;text-decoration:none}button,input,textarea{font:inherit}.wrap{width:min(1500px,calc(100% - 72px));margin:auto}
+header{height:76px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;position:relative;z-index:5}.brand{font-size:13px;font-weight:800;letter-spacing:.12em}.brand small{font:9px 'Space Mono';color:var(--muted);margin-left:10px}nav{display:flex;gap:28px;font:10px 'Space Mono';color:#b8b7b1}nav a:hover{color:var(--acid)}.status{font:9px 'Space Mono';color:var(--acid)}.status:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--acid);margin-right:8px;box-shadow:0 0 12px var(--acid)}
+.hero{min-height:calc(100vh - 76px);position:relative;display:flex;align-items:center;overflow:hidden;border-bottom:1px solid var(--line)}.hero-art{position:absolute;inset:0 0 0 26%;opacity:.8;overflow:hidden}.hero-art img{width:100%;height:100%;object-fit:cover;object-position:center 42%;filter:grayscale(1) contrast(1.15) brightness(.65);mask-image:linear-gradient(90deg,transparent 0%,#000 23%,#000 100%)}.hero-art:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#080808 0%,rgba(8,8,8,.25) 52%,rgba(8,8,8,.12) 100%)}.hero-copy{position:relative;z-index:2;padding:60px 0 110px;width:100%}.eyebrow{font:10px 'Space Mono';letter-spacing:.13em;color:var(--acid);text-transform:uppercase}.hero h1{font-size:clamp(72px,12vw,184px);line-height:.76;letter-spacing:-.105em;margin:40px 0 36px;font-weight:700;max-width:1100px;text-transform:uppercase}.hero h1 span{display:block;color:transparent;-webkit-text-stroke:1px rgba(241,240,236,.9);padding-left:10vw}.hero-sub{font-size:clamp(16px,2vw,23px);line-height:1.25;max-width:360px;color:#d3d1cb;letter-spacing:-.04em}.hero-bottom{display:flex;align-items:center;gap:26px;margin-top:54px}.circle-link{width:66px;height:66px;border:1px solid #aaa;border-radius:50%;display:grid;place-items:center;font-size:24px;transition:.3s}.circle-link:hover{background:var(--acid);color:#080808;border-color:var(--acid);transform:rotate(45deg)}.hero-bottom small{font:9px 'Space Mono';color:#bbb}.hero-index{position:absolute;right:0;bottom:32px;font:11px 'Space Mono';color:#bbb}.hero-index b{font-size:30px;color:white;font-weight:400}.orbit{position:absolute;width:34vw;height:34vw;max-width:470px;max-height:470px;right:8%;top:17%;border:1px solid rgba(255,255,255,.35);border-radius:50%;animation:spin 28s linear infinite;z-index:1;pointer-events:none}.orbit:before,.orbit:after{content:"";position:absolute;border:1px solid rgba(255,255,255,.25);border-radius:50%;inset:13%}.orbit:after{inset:28%}.orbit-dot{position:absolute;top:8%;left:17%;width:9px;height:9px;border-radius:50%;background:var(--acid);box-shadow:0 0 20px var(--acid)}@keyframes spin{to{transform:rotate(360deg)}}
+.marquee{overflow:hidden;border-bottom:1px solid var(--line);padding:17px 0;white-space:nowrap;color:#aaa;font:10px 'Space Mono';letter-spacing:.1em}.marquee-track{display:inline-block;animation:marquee 32s linear infinite}.marquee em{color:var(--acid);font-style:normal;margin:0 24px}@keyframes marquee{to{transform:translateX(-50%)}}
+.section{padding:125px 0;border-bottom:1px solid var(--line)}.section-top{display:flex;justify-content:space-between;gap:30px;margin-bottom:65px}.number{font:10px 'Space Mono';color:var(--acid)}h2{font-size:clamp(42px,7vw,96px);line-height:.88;letter-spacing:-.085em;font-weight:500;margin:0;max-width:1000px}h2 i{font-style:normal;color:#777}.section-intro{max-width:320px;color:#aaa;font-size:13px;line-height:1.65;align-self:end}
+.statement-grid{display:grid;grid-template-columns:1fr 1fr;gap:10vw;align-items:end}.statement-grid p{font-size:clamp(18px,2.5vw,30px);line-height:1.22;letter-spacing:-.05em;margin:0;max-width:650px}.statement-grid aside{font:10px/1.8 'Space Mono';color:#8b8b86;border-left:1px solid var(--acid);padding-left:20px}
+.service-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--line);border-left:1px solid var(--line)}.service{padding:25px;min-height:330px;border-right:1px solid var(--line);border-bottom:1px solid var(--line);position:relative;transition:background .3s}.service:hover{background:#151515}.service .n{font:10px 'Space Mono';color:var(--acid)}.service h3{font-size:clamp(24px,3vw,40px);line-height:.98;letter-spacing:-.07em;font-weight:500;margin:80px 0 18px}.service p{font-size:12px;color:#999;line-height:1.65;max-width:300px}.service a{position:absolute;right:22px;bottom:22px;font-size:20px;color:var(--acid)}
+.visual-break{height:min(75vw,760px);min-height:400px;position:relative;overflow:hidden;margin-top:70px}.visual-break img{width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.65) contrast(1.1)}.visual-break:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.65),transparent 65%)}.visual-break figcaption{position:absolute;z-index:1;left:30px;bottom:26px;font:10px 'Space Mono';color:#fff}
+.data-layout{display:grid;grid-template-columns:.8fr 1.2fr;gap:8vw;align-items:center}.data-copy h3{font-size:clamp(30px,4vw,55px);line-height:.95;letter-spacing:-.07em;font-weight:500;margin:0 0 22px}.data-copy p{font-size:13px;color:#aaa;line-height:1.7;max-width:390px}.data-panel{border:1px solid #444;padding:25px;background:#0e0e0e}.panel-head{display:flex;justify-content:space-between;font:9px 'Space Mono';color:#aaa;padding-bottom:20px;border-bottom:1px solid #333}.live{color:var(--acid)}.chart{height:210px;display:flex;align-items:end;gap:8px;padding:20px 0 0;border-bottom:1px solid #444}.chart span{flex:1;background:linear-gradient(0deg,#555,var(--acid));opacity:.8;min-height:10px;transform-origin:bottom;animation:bars 3s ease-in-out infinite alternate}.chart span:nth-child(2n){animation-delay:.4s}.chart span:nth-child(3n){animation-delay:.9s}@keyframes bars{to{transform:scaleY(.55);opacity:.45}}.chart-labels{display:flex;justify-content:space-between;font:8px 'Space Mono';color:#777;padding-top:12px}.clockline{display:flex;justify-content:space-between;margin-top:24px;font:11px 'Space Mono';color:#aaa}.clockline strong{font-size:20px;color:var(--acid);font-weight:400}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line)}.step{padding:24px 18px 20px 0;border-right:1px solid var(--line);min-height:210px}.step:not(:first-child){padding-left:18px}.step:last-child{border:0}.step small{font:9px 'Space Mono';color:var(--acid)}.step h3{font-size:23px;font-weight:500;letter-spacing:-.06em;margin:50px 0 10px}.step p{font-size:11px;line-height:1.6;color:#999;max-width:230px}
+.case-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:10px}.case-art{position:relative;min-height:480px;overflow:hidden}.case-art img{position:absolute;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.65)}.case-art strong{position:absolute;left:28px;bottom:20px;font-size:clamp(65px,10vw,140px);letter-spacing:-.1em}.case-copy{background:#151515;padding:32px;display:flex;flex-direction:column;justify-content:space-between}.case-copy small{font:9px 'Space Mono';color:var(--acid)}.case-copy h3{font-size:clamp(25px,3vw,42px);line-height:.98;letter-spacing:-.07em;font-weight:500}.case-copy p{font-size:12px;line-height:1.7;color:#aaa}
+.contact{padding:100px 0;display:grid;grid-template-columns:1fr 1fr;gap:10vw}.contact h2{font-size:clamp(50px,8vw,105px)}.contact p{color:#999;max-width:350px;font-size:13px}.contact form{display:grid;gap:16px;align-content:center}.contact input,.contact textarea{background:transparent;border:0;border-bottom:1px solid #444;padding:15px 0;color:white;font:12px Manrope;outline:none}.contact input:focus,.contact textarea:focus{border-color:var(--acid)}.contact textarea{min-height:80px}.contact button{justify-self:start;background:var(--acid);color:#080808;border:0;padding:15px 22px;font:10px 'Space Mono';cursor:pointer}.contact small{font:9px 'Space Mono';color:#777}footer{border-top:1px solid var(--line);padding:25px 0 35px;display:flex;justify-content:space-between;gap:20px;font:9px 'Space Mono';color:#777}footer b{color:#eee;letter-spacing:.1em}
+@media(max-width:800px){.wrap{width:calc(100% - 40px)}nav{display:none}.hero{min-height:780px;align-items:flex-end}.hero-art{inset:0 0 16% 0}.hero-art img{mask-image:linear-gradient(0deg,#000 0%,#000 65%,transparent 100%)}.hero-copy{padding:0 0 105px}.hero h1{font-size:clamp(65px,14vw,110px)}.orbit{width:52vw;height:52vw;right:5%;top:15%}.section{padding:85px 0}.section-top,.statement-grid,.data-layout,.case-grid,.contact{grid-template-columns:1fr;display:grid;gap:35px}.service-grid{grid-template-columns:1fr 1fr}.service{min-height:280px}.steps{grid-template-columns:1fr 1fr}.step:nth-child(2){border-right:0}.step:nth-child(3){padding-left:0}.visual-break{margin-top:40px}.case-art{min-height:350px}}
+@media(max-width:520px){.wrap{width:calc(100% - 28px)}header{height:62px}.brand{font-size:11px}.brand small{display:none}.status{font-size:8px}.hero{min-height:730px}.hero h1{font-size:17vw}.hero-sub{font-size:17px}.hero-art{inset:0 0 22% -10%}.hero-bottom{margin-top:34px}.hero-index{bottom:20px}.section{padding:72px 0}.section-top{margin-bottom:40px}h2{font-size:48px}.service-grid{grid-template-columns:1fr}.service{min-height:235px}.service h3{margin:45px 0 12px}.statement-grid p{font-size:22px}.visual-break{min-height:340px}.data-panel{padding:15px}.chart{height:160px}.steps{grid-template-columns:1fr 1fr}.step{min-height:180px;padding-right:10px}.step:not(:first-child){padding-left:10px}.step:nth-child(odd){padding-left:0}.step h3{font-size:19px;margin-top:38px}.case-art{min-height:300px}.case-copy{padding:23px;min-height:300px}.contact{padding:75px 0}footer{flex-wrap:wrap;line-height:1.8}}
+</style></head><body><div class="wrap">
+<header><a class="brand" href="#top">СОДЕРЖАТЕЛЬНО<small>INDEPENDENT BUREAU</small></a><nav><a href="#bureau">БЮРО</a><a href="#services">ВОЗМОЖНОСТИ</a><a href="#method">МЕТОД</a><a href="#cases">ПРОЕКТЫ</a></nav><span class="status">НА СВЯЗИ / ONLINE</span></header>
 <main id="top">
-<div class="product-head">
-<div><div class="kicker">Бюро стратегического содержания / независимая практика</div><h1>СОДЕРЖАТЕЛЬНО<span>®</span></h1></div>
-<div class="product-meta">СТРАТЕГИЯ · СМЫСЛ · КОММУНИКАЦИЯ<br>РАБОТАЕМ С БИЗНЕСОМ В РАЗНЫХ ОТРАСЛЯХ<br>РОССИЯ / ONLINE</div>
-</div>
-<div class="hero-image">
-<img src="https://images.unsplash.com/photo-1614595737476-42487331b8a1?auto=format&fit=crop&w=2200&q=85" alt="Минималистичная архитектура и геометрия">
-<div class="hero-index">01 / 07 — БЮРО</div><div class="hero-label">Сначала разобраться. Затем — точно сформулировать.</div>
-</div>
-<div class="introline">
-<p>Мы превращаем сложное содержание бизнеса в ясные решения, сильные материалы и цельные коммуникации.</p>
-<p class="small">Исследуем продукт и среду, находим точку отличия, собираем структуру и создаём содержание — от одной задачи до регулярного сопровождения.</p>
-</div>
-<div class="sectionbar" id="work"><strong>01 / ЧТО МЫ ДЕЛАЕМ</strong><span>СТРАТЕГИЯ И КОММЕРЧЕСКОЕ СОДЕРЖАНИЕ</span></div>
-<div class="gallery">
-<div class="tile w8"><img src="https://images.unsplash.com/photo-1522743791393-522312deeebf?auto=format&fit=crop&w=1500&q=85" alt="Геометрия архитектуры"><div class="tile-caption"><span>ПОЗИЦИОНИРОВАНИЕ</span><small>01 — FIND THE POINT</small></div></div>
-<div class="tile w4"><img src="https://images.squarespace-cdn.com/content/v1/6216a69903cad87a16401889/76692c39-496a-497a-b3d2-071ea5bf7b56/image-asset%2B%2820%29.jpeg" alt="Композиция геометрических объектов"><div class="tile-caption"><span>КОНЦЕПЦИИ</span><small>02 — FORM</small></div></div>
-<div class="tile w4"><img src="https://images.unsplash.com/photo-1595505248358-221ad5cf0419?auto=format&fit=crop&w=1000&q=85" alt="Рабочие инструменты на светлом фоне"><div class="tile-caption"><span>РЕДАКЦИЯ</span><small>03 — WORDS</small></div></div>
-<div class="tile w4"><img src="https://www.berned.com/media/2019/03/arturo-berned-escultor-07-768x512%402x.jpg" alt="Геометрическая металлическая скульптура"><div class="tile-caption"><span>СМЫСЛОВАЯ АРХИТЕКТУРА</span><small>04 — STRUCTURE</small></div></div>
-<div class="tile w4"><img src="https://www.rstudio.co.jp/_next/image/?q=100&url=https%3A%2F%2Fwww.rstudio.co.jp%2Fassets%2Fuploads%2F2024%2F01%2F1704705834-ecb44283bf602e22823f2222b09db115-1500x1000.jpg&w=1920" alt="Материалы и геометрические формы"><div class="tile-caption"><span>УПАКОВКА ПРОДУКТА</span><small>05 — PRESENTATION</small></div></div>
-<div class="tile w6"><img src="https://images.unsplash.com/photo-1614595737476-42487331b8a1?auto=format&fit=crop&w=1400&q=85" alt="Архитектурная композиция"><div class="tile-caption"><span>КОММЕРЧЕСКИЕ КОММУНИКАЦИИ</span><small>06 — COMMUNICATE</small></div></div>
-<div class="tile w6"><img src="https://images.unsplash.com/photo-1522743791393-522312deeebf?auto=format&fit=crop&w=1400&q=85" alt="Минималистичная архитектура"><div class="tile-caption"><span>ВНЕШНИЙ МАРКЕТИНГОВЫЙ ОТДЕЛ</span><small>07 — CONTINUITY</small></div></div>
-</div>
-<section class="statement" id="about">
-<h2>Не добавляем<br>больше слов.<br><i>Находим точные.</i></h2>
-<div class="statement-copy"><p>Сильная коммуникация начинается не с красивой формулировки. Сначала нужно понять, что именно бизнес предлагает, кому это важно и почему клиент должен выбрать именно его.</p><p>Поэтому мы не продаём заранее собранные пакеты. Состав работы определяется задачей: иногда нужен один точный материал, иногда — целая система.</p><small>НАШ ПРИНЦИП / КОНТЕКСТ → СМЫСЛ → ФОРМА → ДЕЙСТВИЕ</small></div>
-</section>
-<div class="sectionbar" id="services"><strong>02 / ФОРМАТЫ РАБОТЫ</strong><span>ВЫБЕРИТЕ ТОЧКУ ВХОДА</span></div>
-<div class="catalog">
-<a class="catalog-item" href="#contact"><div class="catalog-img"><img src="https://images.unsplash.com/photo-1595505248358-221ad5cf0419?auto=format&fit=crop&w=900&q=85" alt="Рабочее место"></div><div class="catalog-info"><b>Отдельная задача</b><small>01 / ONE PROJECT</small></div></a>
-<a class="catalog-item" href="#contact"><div class="catalog-img"><img src="https://images.squarespace-cdn.com/content/v1/6216a69903cad87a16401889/76692c39-496a-497a-b3d2-071ea5bf7b56/image-asset%2B%2820%29.jpeg" alt="Объекты и формы"></div><div class="catalog-info"><b>Проектная упаковка</b><small>02 / FULL SYSTEM</small></div></a>
-<a class="catalog-item" href="#contact"><div class="catalog-img"><img src="https://www.berned.com/media/2019/03/arturo-berned-escultor-07-768x512%402x.jpg" alt="Скульптурная композиция"></div><div class="catalog-info"><b>Регулярное сопровождение</b><small>03 / ONGOING</small></div></a>
-</div>
-<section class="detail">
-<div class="detail-visual"><img src="https://www.rstudio.co.jp/_next/image/?q=100&url=https%3A%2F%2Fwww.rstudio.co.jp%2Fassets%2Fuploads%2F2024%2F01%2F1704705834-ecb44283bf602e22823f2222b09db115-1500x1000.jpg&w=1920" alt="Объектная композиция"></div>
-<div class="detail-text"><div class="eyebrow">ОТ ЗАДАЧИ ДО ГОТОВОГО РЕШЕНИЯ / 01</div><div><h2>Содержание — это не украшение. Это конструкция.</h2><p>Исследование, позиционирование, смысловая архитектура и материалы должны работать как единое целое. Мы соединяем аналитику и редакторскую точность с коммерческой логикой.</p></div><a href="#process">ПОСМОТРЕТЬ ПРИНЦИП РАБОТЫ ↗</a></div>
-</section>
-<section class="process" id="process">
-<div class="process-head"><h2>От первого вопроса<br>до точного результата.</h2><p>Согласуем объём, сроки и состав результата до начала работы. Вы понимаете, что происходит на каждом этапе.</p></div>
-<div class="steps">
-<div class="step"><small>01 / CONTEXT</small><h3>Исследуем</h3><p>Бизнес, продукт, аудиторию, конкурентную среду и исходные материалы.</p></div>
-<div class="step"><small>02 / STRATEGY</small><h3>Определяем</h3><p>Позиционирование, УТП, ключевые аргументы и логику коммуникации.</p></div>
-<div class="step"><small>03 / CONTENT</small><h3>Создаём</h3><p>Структуру, тексты и материалы в согласованном формате.</p></div>
-<div class="step"><small>04 / DELIVERY</small><h3>Передаём</h3><p>Готовое решение, рекомендации и понятную систему дальнейшего использования.</p></div>
-</div>
-</section>
-<section class="demo" id="demo">
-<div class="demo-top"><h2>DEMO / РИТМ</h2><span>КОНЦЕПТУАЛЬНЫЙ ПРОЕКТ · 2026</span></div>
-<div class="demo-case"><div class="case-image"><img src="https://images.unsplash.com/photo-1614595737476-42487331b8a1?auto=format&fit=crop&w=1500&q=85" alt="Современная архитектура"><b>РИТМ</b></div><div class="case-description"><small>01 / КОММЕРЧЕСКАЯ НЕДВИЖИМОСТЬ</small><h3>Объект должен работать. Не требовать внимания.</h3><p>Демонстрация того, как перечень технических услуг превращается в ясное предложение: единый партнёр, организованная эксплуатация и прозрачность процессов.</p><p><em>Кейс полностью вымышленный.</em> Это демонстрация подхода, а не история реального клиента или подтверждённый результат.</p></div></div>
-</section>
-<section class="contact" id="contact"><div><div class="kicker">НАЧАТЬ РАБОТУ / CONTACT</div><h2>Есть задача?<br>Обсудим.</h2><p>Расскажите, что нужно сделать. Вернёмся с уточняющими вопросами и предложением по формату работы.</p></div>
-<form id="lead"><input name="name" placeholder="Имя" required><input name="contact" placeholder="Контакт для связи" required><textarea name="task" placeholder="Коротко о задаче"></textarea><button type="submit">ПОДГОТОВИТЬ ОБРАЩЕНИЕ ↗</button><div id="notice">Форма демонстрационная. Отправка данных пока не подключена.</div></form>
-</section>
-</main>
-<footer><b>СОДЕРЖАТЕЛЬНО®</b><span>БЮРО СТРАТЕГИЧЕСКОГО СОДЕРЖАНИЯ</span><a href="#top">НАВЕРХ ↑</a><span>© 2026</span></footer>
-</div>
+<section class="hero"><div class="hero-art"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=2200&q=90" alt="Абстрактная художественная инсталляция"></div><div class="orbit"><i class="orbit-dot"></i></div><div class="hero-copy"><div class="eyebrow">НЕЗАВИСИМОЕ БЮРО / 001—026</div><h1>СОДЕРЖА<span>ТЕЛЬНО.</span></h1><p class="hero-sub">Интеллектуальная работа со сложными задачами бизнеса. От идеи — к системе. От содержания — к действию.</p><div class="hero-bottom"><a class="circle-link" href="#bureau">↘</a><small>ИССЛЕДУЕМ. МЫСЛИМ. СОБИРАЕМ.</small></div></div><div class="hero-index"><b>01</b> / 04</div></section>
+<div class="marquee"><div class="marquee-track">СТРАТЕГИЯ <em>✳</em> СМЫСЛ <em>✳</em> КОНЦЕПЦИЯ <em>✳</em> КОММУНИКАЦИЯ <em>✳</em> СТРУКТУРА <em>✳</em> СТРАТЕГИЯ <em>✳</em> СМЫСЛ <em>✳</em> КОНЦЕПЦИЯ <em>✳</em> КОММУНИКАЦИЯ <em>✳</em> СТРУКТУРА <em>✳</em></div></div>
+<section class="section" id="bureau"><div class="section-top"><span class="number">01 / БЮРО</span><p class="section-intro">Не отраслевое агентство и не конвейер услуг. Работаем там, где требуется разобраться, увидеть связи и собрать сложное в ясную систему.</p></div><div class="statement-grid"><p>Нас интересуют не рамки отрасли. Нас интересует <i>сложность задачи.</i></p><aside>ИССЛЕДОВАНИЕ / СТРАТЕГИЯ / РЕДАКТУРА / КРЕАТИВ / КОММЕРЧЕСКОЕ СОДЕРЖАНИЕ</aside></div><figure class="visual-break"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1800&q=90" alt="Художественная инсталляция и свет"><figcaption>НЕОЧЕВИДНЫЕ СВЯЗИ. НОВЫЕ РЕШЕНИЯ. ТОЧНАЯ ФОРМА.</figcaption></figure></section>
+<section class="section" id="services"><div class="section-top"><span class="number">02 / ВОЗМОЖНОСТИ</span><h2>Не готовые пакеты.<br><i>Инструменты мышления.</i></h2></div><div class="service-grid">
+<article class="service"><span class="n">01 / ANALYSIS</span><h3>Исследовать<br>и понять</h3><p>Бизнес, продукт, рынок, конкурентов, аудиторию. Находим закономерности, противоречия и точки отличия.</p><a href="#contact">↗</a></article>
+<article class="service"><span class="n">02 / STRATEGY</span><h3>Определить<br>позицию</h3><p>Позиционирование, УТП, нейминг, концепция, смысловая архитектура и система аргументов.</p><a href="#contact">↗</a></article>
+<article class="service"><span class="n">03 / CONTENT</span><h3>Собрать<br>содержание</h3><p>Сайты, презентации, коммерческие предложения, каталоги, статьи, сценарии и редакционные системы.</p><a href="#contact">↗</a></article>
+<article class="service"><span class="n">04 / CREATIVE</span><h3>Придумать<br>новую форму</h3><p>Креативные концепции, коммуникационные идеи, PR-форматы и нестандартные способы подачи.</p><a href="#contact">↗</a></article>
+<article class="service"><span class="n">05 / EDITORIAL</span><h3>Настроить<br>голос</h3><p>Tone of Voice, редакционная политика, экспертные материалы, редактура и регулярное сопровождение.</p><a href="#contact">↗</a></article>
+<article class="service"><span class="n">06 / SYSTEMS</span><h3>Связать<br>процессы</h3><p>Коммуникационные сценарии, контентные процессы, структура взаимодействия и контроль качества.</p><a href="#contact">↗</a></article>
+</div></section>
+<section class="section" id="method"><div class="section-top"><span class="number">03 / МЕТОД</span><h2>Сложное становится<br><i>понятным. Не простым.</i></h2></div><div class="data-layout"><div class="data-copy"><h3>Мы соединяем логику, воображение и точность.</h3><p>Каждая задача требует своей системы координат. Мы исследуем контекст, формулируем гипотезы, проверяем аргументы и превращаем выводы в работающую коммуникацию.</p><p class="eyebrow">LIVE MODEL / PROCESS VISUALIZATION</p></div><div class="data-panel"><div class="panel-head"><span>СИСТЕМА РАБОТЫ / МОДЕЛЬ</span><span class="live">● ACTIVE</span></div><div class="chart"><span style="height:30%"></span><span style="height:65%"></span><span style="height:45%"></span><span style="height:80%"></span><span style="height:56%"></span><span style="height:93%"></span><span style="height:68%"></span><span style="height:100%"></span><span style="height:75%"></span><span style="height:88%"></span><span style="height:58%"></span><span style="height:95%"></span></div><div class="chart-labels"><span>КОНТЕКСТ</span><span>ГИПОТЕЗА</span><span>СМЫСЛ</span><span>РЕШЕНИЕ</span></div><div class="clockline"><span>СЕАНС / <strong id="clock">00:00:00</strong></span><span>ИДЁТ МЫСЛИТЕЛЬНЫЙ ПРОЦЕСС ↗</span></div></div></div></section>
+<section class="section"><div class="section-top"><span class="number">04 / КАК МЫ РАБОТАЕМ</span><p class="section-intro">Формат подстраивается под задачу. От одного материала до проектной упаковки или регулярного внешнего отдела.</p></div><div class="steps"><div class="step"><small>01 / CONTEXT</small><h3>Вникаем</h3><p>Разбираемся в задаче, продукте, исходных данных и ограничениях.</p></div><div class="step"><small>02 / THINKING</small><h3>Формулируем</h3><p>Собираем гипотезы, позицию, смысловую и аргументационную структуру.</p></div><div class="step"><small>03 / MAKING</small><h3>Создаём</h3><p>Разрабатываем решение и согласованные материалы.</p></div><div class="step"><small>04 / DELIVERY</small><h3>Передаём</h3><p>Проверяем целостность, фиксируем результат и рекомендации.</p></div></div></section>
+<section class="section" id="cases"><div class="section-top"><span class="number">05 / DEMO PROJECT</span><p class="section-intro">Показываем ход мысли на полностью вымышленном примере. Без клиентских материалов и неподтверждённых результатов.</p></div><div class="case-grid"><div class="case-art"><img src="https://images.unsplash.com/photo-1531058020387-3be344556be6?auto=format&fit=crop&w=1400&q=85" alt="Абстрактная сценография"><strong>РИТМ</strong></div><div class="case-copy"><small>ДЕМОНСТРАЦИОННЫЙ ПРОЕКТ / 001</small><h3>Объект должен работать. Не требовать внимания.</h3><p>Переосмысление предложения вымышленного оператора технической эксплуатации коммерческой недвижимости. От перечня услуг — к ясной ценности единого партнёра и прозрачности процессов.</p><p>Кейс полностью вымышленный. Это демонстрация подхода, не реальный клиентский проект.</p></div></div></section>
+<section class="contact" id="contact"><div><div class="eyebrow">НОВАЯ ЗАДАЧА / INQUIRY</div><h2>Давайте<br>разберёмся.</h2><p>Сложный проект, идея без формы или задача, которую пока трудно сформулировать? Начнём с разговора.</p></div><form id="lead"><input name="name" placeholder="Как к вам обращаться" required><input name="contact" placeholder="Контакт для связи" required><textarea name="task" placeholder="Что нужно решить?"></textarea><button type="submit">ОПИСАТЬ ЗАДАЧУ ↗</button><small id="notice">Форма демонстрационная. Отправка пока не подключена.</small></form></section>
+</main><footer><b>СОДЕРЖАТЕЛЬНО</b><span>INDEPENDENT BUREAU FOR COMPLEX TASKS</span><a href="#top">В НАЧАЛО ↑</a><span>© 2026</span></footer></div>
 <script>
-document.getElementById('lead').addEventListener('submit',function(e){e.preventDefault();document.getElementById('notice').textContent='Форма пока не отправляет данные. Контактный способ связи будет добавлен отдельно.'});
-</script>
-</body>
-</html>
+const start=Date.now();setInterval(()=>{let s=Math.floor((Date.now()-start)/1000),h=String(Math.floor(s/3600)).padStart(2,'0'),m=String(Math.floor(s%3600/60)).padStart(2,'0'),ss=String(s%60).padStart(2,'0');document.getElementById('clock').textContent=h+':'+m+':'+ss},1000);
+document.getElementById('lead').addEventListener('submit',e=>{e.preventDefault();document.getElementById('notice').textContent='Форма пока не отправляет данные. Контактный канал будет добавлен отдельно.'});
+</script></body></html>
