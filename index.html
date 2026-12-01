@@ -2,131 +2,263 @@
 <html lang="ru">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050505">
-<title>СОДЕРЖАТЕЛЬНО — бюро стратегии и коммерческих коммуникаций</title>
+<meta name="description" content="СОДЕРЖАТЕЛЬНО — бюро стратегии и коммерческих коммуникаций. Интерактивная цифровая система бюро.">
+<title>СОДЕРЖАТЕЛЬНО — цифровая система бюро</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Playfair+Display:wght@400;500&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#050505;--fg:#f4f3ef;--muted:#999;--line:#ffffff35;--lime:#d8ff35;--mono:"Space Mono",monospace}
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif}body{overflow-x:hidden}button,a{font:inherit;color:inherit}button{cursor:pointer}a{text-decoration:none}.shell{max-width:1900px;margin:auto;padding:0 2.4vw}
-header{height:82px;display:grid;grid-template-columns:1fr 1fr 1fr;align-items:center;border-bottom:1px solid #ffffff45;position:relative;z-index:20}
-.brand{font-size:17px;letter-spacing:-.055em;font-weight:500}.brand i{font-style:normal;color:var(--lime)}.descriptor{font-size:12px;line-height:1.3;color:#aaa;border-left:1px solid #777;padding-left:36px}.nav{display:flex;justify-content:flex-end;align-items:center;gap:34px;font-size:12px}.nav a{color:#ddd;transition:color .2s}.nav a:hover{color:var(--lime)}.nav .round{width:27px;height:27px;border:1px solid #aaa;border-radius:50%;display:grid;place-items:center;font-size:12px}
-.screen{display:none;min-height:calc(100vh - 82px);position:relative}.screen.active{display:block;animation:appear .5s ease both}@keyframes appear{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}
-.home{min-height:calc(100vh - 82px);display:grid;grid-template-columns:minmax(270px,.8fr) minmax(520px,1.75fr) minmax(270px,.8fr);gap:20px;align-items:center;padding:25px 0 28px}
-.intro{position:relative;z-index:5;padding-bottom:30px}.eyebrow{font:11px var(--mono);color:#929292;letter-spacing:.1em;margin-bottom:24px}.eyebrow:before{content:"";display:inline-block;width:34px;height:1px;background:#aaa;vertical-align:middle;margin-right:13px}
-.intro h1{font-size:clamp(48px,5vw,88px);font-weight:300;line-height:.98;letter-spacing:-.085em;margin:0 0 32px}.intro h1 em{font-style:normal;color:var(--lime)}.intro p{font-size:14px;line-height:1.55;color:#aaa;max-width:270px;margin:0}
-.action{display:flex;align-items:center;gap:17px;margin-top:46px;border:0;background:none;padding:0;text-align:left;font-size:12px}.circle{width:49px;height:49px;border:1px solid var(--lime);border-radius:50%;display:grid;place-items:center;color:var(--lime);font-size:22px;transition:.3s;flex:none}.action:hover .circle{background:var(--lime);color:#050505;transform:translateX(4px)}.action-line{width:55px;height:1px;background:#777}.scroll-note{position:absolute;left:0;bottom:-18px;display:flex;align-items:center;gap:14px;font-size:10px;line-height:1.35;color:#aaa}.mouse{width:18px;height:31px;border:1px solid #aaa;border-radius:12px;position:relative}.mouse:after{content:"";position:absolute;left:7px;top:6px;width:2px;height:6px;border-radius:2px;background:#eee}
-.scene{height:min(790px,83vh);min-height:570px;position:relative;perspective:1400px;isolation:isolate}.scene:before{content:"";position:absolute;inset:8% 2% 4%;background:radial-gradient(ellipse at 50% 50%,#bfc4c722,transparent 62%);filter:blur(22px)}
-.orbit{position:absolute;left:50%;top:50%;width:90%;height:72%;border:1px solid #ffffff4a;border-radius:50%;transform:translate(-50%,-50%) rotateX(68deg);box-shadow:0 0 40px #fff1}.orbit.o2{width:72%;height:98%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(48deg);border-color:#ffffff24}.orbit.o3{width:110%;height:54%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-19deg);border-color:#d8ff3566}.orbit.o4{width:80%;height:120%;transform:translate(-50%,-50%) rotateX(68deg) rotateZ(-63deg);border-color:#ffffff1c}
-.orbit-dot{position:absolute;z-index:4;width:9px;height:9px;border-radius:50%;background:radial-gradient(circle at 30% 25%,#fff,#777 65%,#111);box-shadow:0 0 12px #fff8}.d1{top:9%;left:73%}.d2{bottom:17%;left:15%}.d3{top:48%;right:4%;width:6px;height:6px}
-.plinth{position:absolute;left:50%;bottom:3%;width:83%;height:21%;transform:translateX(-50%) rotateX(69deg);border:2px solid #aaa;border-radius:50%;background:linear-gradient(90deg,#111,#aaa7,#171717);box-shadow:0 0 38px #fff2,inset 0 0 32px #fff3}.plinth:before,.plinth:after{content:"";position:absolute;border:1px solid #ffffff75;border-radius:50%;inset:12% 5%}.plinth:after{inset:25% 16%;border-color:#ffffff36}
-.bust{position:absolute;z-index:3;left:50%;top:47%;width:min(43%,300px);height:64%;transform:translate(-50%,-50%);filter:drop-shadow(0 22px 24px #000)}
-.bust svg{width:100%;height:100%;overflow:visible}.glass{position:absolute;z-index:5;width:34%;min-height:118px;padding:15px 17px;text-align:left;border:1px solid #ffffff91;background:linear-gradient(135deg,#ffffff32 0%,#ffffff09 52%,#ffffff22 100%);backdrop-filter:blur(9px);box-shadow:inset 0 1px #ffffff8c,13px 20px 30px #000b;transform:perspective(650px) rotateY(-13deg) rotateX(3deg) skewY(-5deg);transition:.32s;overflow:hidden}.glass:before{content:"";position:absolute;inset:5px;border:1px solid #ffffff20;pointer-events:none}.glass:after{content:"";position:absolute;left:0;top:0;width:3px;height:100%;background:linear-gradient(transparent,#fff9,transparent);opacity:.8}.glass:hover,.glass.selected{border-color:var(--lime);transform:perspective(650px) rotateY(-13deg) rotateX(3deg) skewY(-5deg) translateZ(24px) scale(1.035);box-shadow:0 0 28px #d8ff3522,13px 20px 30px #000b}
-.glass small{display:flex;justify-content:space-between;font:10px var(--mono);color:#bcbcbc;margin-bottom:11px}.glass b{display:block;font-size:clamp(12px,1.1vw,16px);font-weight:500;letter-spacing:-.03em}.glass span{display:block;color:#c2c2c2;font-size:10px;line-height:1.4;margin-top:8px}.glass .glyph{position:absolute;right:13px;bottom:12px;font-size:17px;color:#ddd}
-.g1{left:25%;top:4%}.g2{left:2%;top:27%}.g3{left:1%;bottom:18%}.g4{right:0;top:24%}.g5{right:7%;bottom:16%}.g6{left:36%;bottom:2%}
-.lime-orbit{position:absolute;z-index:4;left:50%;top:55%;width:85%;height:12%;border:4px solid var(--lime);border-left-color:transparent;border-right-color:transparent;border-radius:50%;transform:translate(-50%,-50%) rotate(-8deg);filter:drop-shadow(0 0 9px #d8ff3599);pointer-events:none}
-.info{position:relative;z-index:6;min-height:490px;padding:27px 25px;border:1px solid #ffffff65;border-radius:23px;background:linear-gradient(145deg,#141414d9,#050505e8);backdrop-filter:blur(15px);box-shadow:0 24px 65px #000b;display:flex;flex-direction:column}
-.info-head,.panel-head{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);color:#aaa}.info-head button{border:0;background:none;color:#aaa;font-size:18px}
-.info h2{font-size:30px;font-weight:400;letter-spacing:-.07em;margin:35px 0 13px}.info p{font-size:13px;line-height:1.55;color:#bbb;margin:0}.mini-wave{height:128px;width:100%;margin:20px 0 15px}.mini-wave path{fill:none;stroke:#aaa;stroke-width:1}.mini-wave .hi{stroke:#eee;stroke-width:1.3}
-.info-list{display:grid;gap:14px;margin:8px 0 25px}.info-list button{border:0;background:none;text-align:left;padding:0;color:#aaa;font-size:12px;display:flex;align-items:center;gap:13px}.info-list button:before{content:"";width:8px;height:8px;border-radius:50%;background:#555;flex:none}.info-list button.active{color:#fff}.info-list button.active:before{background:var(--lime);box-shadow:0 0 12px var(--lime)}
-.info-foot{margin-top:auto;border-top:1px solid #ffffff35;padding-top:17px;display:flex;justify-content:space-between;align-items:center;font-size:11px}.info-foot button{border:0;background:none;color:#eee}.info-foot button:hover{color:var(--lime)}
-.footer{border-top:1px solid #ffffff36;padding:15px 0 20px;display:flex;justify-content:space-between;color:#777;font:9px var(--mono);letter-spacing:.07em}
-.voice{padding:0 0 24px;min-height:calc(100vh - 82px)}.crumbs{padding:25px 0 0;font:11px var(--mono);color:#aaa}.crumbs button{border:0;background:none;padding:0;color:#aaa}.crumbs span{color:var(--lime)}
-.voice-layout{display:grid;grid-template-columns:minmax(250px,.72fr) minmax(520px,1.75fr) minmax(270px,.8fr);gap:24px;align-items:center;min-height:calc(100vh - 170px)}
-.voice-intro{position:relative;z-index:5}.voice-intro h1{font:clamp(64px,7vw,116px)/.82 "Playfair Display",serif;letter-spacing:-.075em;margin:0 0 30px}.voice-intro p{font-size:14px;line-height:1.62;color:#bbb;max-width:265px}.voice-intro .action{margin-top:54px}
-.wave-scene{height:min(720px,76vh);min-height:540px;position:relative;display:grid;place-items:center;perspective:1200px}.wave-scene:before{content:"";position:absolute;inset:17% 5%;border:1px solid #ffffff3d;border-radius:50%;transform:rotateX(68deg)}.wave-scene:after{content:"";position:absolute;inset:7% 18%;border:1px solid #ffffff24;border-radius:50%;transform:rotateX(68deg) rotateZ(24deg)}
-.wave-svg{width:100%;height:62%;position:relative;z-index:2;filter:drop-shadow(0 0 12px #ffffff35)}.wave-svg path{fill:none;stroke:#d8d8d8;stroke-width:1;opacity:.55}.wave-svg .wave-hi{stroke:#f4f4f4;stroke-width:1.5;opacity:.9}.wave-svg .wave-lime{stroke:var(--lime);stroke-width:1.2;opacity:.9;filter:drop-shadow(0 0 7px #d8ff35)}
-.wave-card{position:absolute;z-index:5;width:31%;min-height:130px;padding:16px;text-align:left;border:1px solid #ffffff88;background:linear-gradient(135deg,#ffffff2b,#ffffff08 58%,#ffffff1c);backdrop-filter:blur(9px);box-shadow:12px 20px 30px #000b;transform:perspective(600px) rotateY(-12deg) rotateX(4deg);transition:.3s}.wave-card:hover,.wave-card.active{border-color:var(--lime);transform:perspective(600px) rotateY(-12deg) rotateX(4deg) translateZ(22px);box-shadow:0 0 28px #d8ff3522,12px 20px 30px #000b}.wave-card small{display:block;font:10px var(--mono);color:#aaa;margin-bottom:10px}.wave-card b{font-size:14px;font-weight:500}.wave-card .plus{position:absolute;right:10px;bottom:9px;width:27px;height:27px;border:1px solid #ddd;border-radius:50%;display:grid;place-items:center;font-size:16px}
-.w1{left:35%;top:0}.w2{left:0;top:25%}.w3{right:0;top:31%}.w4{left:8%;bottom:1%}.w5{right:8%;bottom:0}
-.panel{position:relative;z-index:6;min-height:440px;padding:26px 23px;border:1px solid #ffffff62;border-radius:9px;background:linear-gradient(145deg,#141414df,#050505eb);backdrop-filter:blur(14px);box-shadow:0 20px 55px #000a}
-.panel-head .arrows{display:flex;gap:9px}.panel-head button{width:30px;height:30px;border:1px solid #888;border-radius:50%;background:none;color:#eee;font-size:15px}.panel h2{font:clamp(30px,3vw,42px)/.98 "Playfair Display",serif;letter-spacing:-.055em;margin:40px 0 18px}.panel p{font-size:13px;line-height:1.65;color:#bbb}.traits{border-top:1px solid #ffffff35;margin-top:26px;padding-top:15px;display:grid;gap:11px;color:#aaa;font-size:12px}.panel-cta{display:flex;align-items:center;gap:14px;margin-top:35px;border:0;background:none;color:var(--lime);font-size:12px;padding:0}.panel-cta .circle{width:38px;height:38px;background:var(--lime);color:#050505;border:0}
-.module-screen{padding:25px 0 30px;min-height:calc(100vh - 82px)}.module-head{display:flex;justify-content:space-between;align-items:center;font:11px var(--mono);color:#aaa;margin-bottom:35px}.module-head button{border:0;background:none;color:#aaa}.module-layout{display:grid;grid-template-columns:minmax(250px,.75fr) minmax(480px,1.7fr) minmax(270px,.8fr);gap:25px;align-items:center;min-height:70vh}.module-copy h1{font-size:clamp(48px,5vw,82px);font-weight:300;letter-spacing:-.08em;line-height:.95;margin:0 0 25px}.module-copy p{font-size:14px;line-height:1.65;color:#aaa;max-width:290px}.module-scene{height:min(650px,70vh);min-height:490px;position:relative;display:grid;place-items:center;perspective:1200px}.module-core{width:42%;height:42%;position:relative;z-index:2;display:grid;place-content:center;text-align:center;padding:20px;border:1px solid #ffffff90;background:linear-gradient(135deg,#ffffff32,#ffffff06 60%,#ffffff22);backdrop-filter:blur(10px);box-shadow:0 0 60px #ffffff14,inset 0 1px #fff9;transform:rotateX(12deg) rotateY(-15deg)}.module-core strong{font-size:22px;font-weight:400}.module-core small{font:10px var(--mono);color:#aaa;margin-top:12px}.module-orbit{position:absolute;width:88%;height:55%;border:1px solid #ffffff45;border-radius:50%;transform:rotateX(68deg) rotateZ(-20deg)}.module-orbit.two{width:70%;height:92%;transform:rotateX(68deg) rotateZ(42deg);border-color:#d8ff3555}.module-node{position:absolute;z-index:3;width:31%;min-height:95px;padding:14px;text-align:left;border:1px solid #ffffff80;background:linear-gradient(135deg,#ffffff2a,#ffffff08 60%,#ffffff1b);backdrop-filter:blur(8px);box-shadow:10px 18px 30px #0009;transform:rotateY(-12deg) skewY(-4deg);transition:.3s}.module-node:hover,.module-node.active{border-color:var(--lime);transform:rotateY(-12deg) skewY(-4deg) translateZ(22px)}.module-node small{display:block;font:10px var(--mono);color:#aaa;margin-bottom:8px}.module-node b{font-size:13px;font-weight:500}.n1{top:5%;left:9%}.n2{top:9%;right:3%}.n3{bottom:8%;left:5%}.n4{bottom:3%;right:8%}.module-detail{min-height:360px;padding:25px;border:1px solid #ffffff55;border-radius:12px;background:linear-gradient(145deg,#141414e0,#050505eb);backdrop-filter:blur(12px)}.module-detail small{font:10px var(--mono);color:#aaa}.module-detail h2{font-size:28px;font-weight:400;letter-spacing:-.06em;margin:30px 0 14px}.module-detail p{font-size:13px;line-height:1.65;color:#aaa}.module-detail ul{list-style:none;padding:16px 0 0;margin:23px 0 0;border-top:1px solid #ffffff35;display:grid;gap:12px}.module-detail li{font-size:12px;color:#bbb}.module-detail li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin:0 12px 1px 0}
-@media(max-width:1180px){.shell{padding:0 22px}.home{grid-template-columns:230px minmax(420px,1fr);gap:12px}.info{grid-column:1/-1;min-height:0;display:grid;grid-template-columns:1fr 1fr;gap:18px}.info h2{margin:14px 0}.mini-wave{height:85px}.info-list{grid-column:2;grid-row:1/4}.info-foot{grid-column:1/-1}.scene{height:600px}.voice-layout{grid-template-columns:220px 1fr}.panel{grid-column:1/-1;min-height:0}.traits{grid-template-columns:repeat(3,1fr)}.module-layout{grid-template-columns:220px 1fr}.module-detail{grid-column:1/-1;min-height:0}}
-@media(max-width:720px){.shell{padding:0 17px}header{height:68px;grid-template-columns:1fr auto}.descriptor{display:none}.nav{gap:15px;font-size:10px}.nav .round{width:24px;height:24px}.home{display:flex;flex-direction:column;align-items:stretch;padding-top:30px;gap:8px}.intro{padding:0}.intro h1{font-size:53px;margin-bottom:17px}.intro p{font-size:12px}.intro .action{margin-top:20px}.scroll-note{display:none}.scene{height:490px;min-height:490px;margin-top:5px}.bust{width:43%;height:57%}.glass{width:38%;min-height:78px;padding:9px}.glass small{font-size:8px;margin-bottom:5px}.glass b{font-size:10px}.glass span{font-size:8px;margin-top:5px}.g1{left:25%;top:3%}.g2{left:0;top:25%}.g3{left:0;bottom:14%}.g4{right:0;top:25%}.g5{right:0;bottom:14%}.g6{left:32%;bottom:0}.lime-orbit{width:93%}.info{display:flex;min-height:0;padding:21px}.info h2{margin:24px 0 10px}.mini-wave{height:80px}.info-list{margin:16px 0}.footer{font-size:7px;gap:9px;flex-wrap:wrap}.crumbs{padding-top:20px;font-size:9px}.voice-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px;padding-top:18px}.voice-intro h1{font-size:70px;margin-bottom:17px}.voice-intro p{font-size:12px}.voice-intro .action{margin-top:20px}.wave-scene{height:460px;min-height:460px}.wave-card{width:38%;min-height:84px;padding:9px}.wave-card b{font-size:10px}.wave-card small{font-size:8px;margin-bottom:5px}.wave-card .plus{width:20px;height:20px;font-size:12px}.w1{left:31%;top:0}.w2{left:0;top:25%}.w3{right:0;top:28%}.w4{left:4%;bottom:0}.w5{right:4%;bottom:0}.panel{padding:21px;min-height:0}.panel h2{font-size:32px;margin:24px 0 13px}.traits{grid-template-columns:1fr 1fr}.module-screen{padding-top:20px}.module-head{margin-bottom:20px}.module-layout{display:flex;flex-direction:column;align-items:stretch;gap:16px}.module-copy h1{font-size:52px;margin-bottom:13px}.module-copy p{font-size:12px}.module-scene{height:420px;min-height:420px}.module-node{width:37%;min-height:72px;padding:9px}.module-node b{font-size:10px}.module-node small{font-size:8px}.module-core{width:44%;height:39%}.module-detail{padding:20px}.module-detail h2{margin:20px 0 10px}}
+:root{color-scheme:dark;--bg:#050505;--fg:#f4f3ef;--muted:#9b9b9b;--line:#ffffff42;--lime:#d8ff35;--mono:"Space Mono",monospace}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif}
+body{overflow:hidden}
+a,button{font:inherit;color:inherit}
+a{text-decoration:none}
+button{cursor:pointer}
+#app{min-height:100svh;width:100%;display:grid;place-items:center;background:#050505}
+.screen{display:none;position:relative;width:100%;height:100svh;place-items:center;overflow:hidden}
+.screen.active{display:grid;animation:screenIn .5s ease both}
+@keyframes screenIn{from{opacity:.72}to{opacity:1}}
+.visual-frame{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;background:#050505;isolation:isolate}
+.visual-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;transition:transform .38s cubic-bezier(.2,.75,.2,1),filter .38s ease;transform-origin:var(--focus-x,50%) var(--focus-y,50%)}
+.visual-frame.zoomed .visual-image{transform:scale(1.28);filter:brightness(.72)}
+.hotspot{position:absolute;z-index:4;display:block;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;text-decoration:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
+.hotspot:hover,.hotspot:focus-visible{border-color:#d8ff35b8;box-shadow:0 0 0 1px #d8ff3533,0 0 22px #d8ff3533;background:#d8ff3508}
+.hotspot:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
+.hotspot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.drawer{position:absolute;z-index:8;display:flex;flex-direction:column;left:76.2%;top:18.7%;width:20.4%;height:66%;padding:2.2% 2%;border:1px solid #ffffff83;border-radius:7px;background:linear-gradient(145deg,#0b0b0bf5,#050505f8);box-shadow:0 16px 55px #000b;backdrop-filter:blur(16px);overflow:auto;animation:drawerIn .32s ease both}
+.drawer[hidden]{display:none}
+@keyframes drawerIn{from{opacity:0;transform:translateX(8px)}to{opacity:1;transform:none}}
+.drawer-top{display:flex;align-items:center;justify-content:space-between;color:#aaa;font:clamp(8px,.65vw,11px) var(--mono);letter-spacing:.04em}
+.drawer-close{width:24px;height:24px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;background:transparent;color:#ccc;font-size:14px}
+.drawer h2{font-size:clamp(18px,1.8vw,29px);font-weight:400;line-height:1.06;letter-spacing:-.06em;margin:13% 0 5%}
+.drawer p{font-size:clamp(9px,.78vw,13px);line-height:1.55;color:#c4c4c4;margin:0}
+.drawer-label{margin:12% 0 5%;padding-top:7%;border-top:1px solid #ffffff35;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);letter-spacing:.04em}
+.drawer-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.drawer-list li{font-size:clamp(9px,.72vw,12px);line-height:1.35;color:#dedede}
+.drawer-list li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin:0 9px 1px 0}
+.drawer-action{margin-top:auto;padding-top:12%;display:flex;align-items:center;gap:10px;color:var(--lime);font-size:clamp(9px,.7vw,12px)}
+.drawer-action .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#050505;font-size:18px;flex:none}
+.drawer.voice-drawer{left:81.1%;top:17.7%;width:16.1%;height:57.7%;padding:2% 1.8%;border-radius:8px}
+.voice-drawer h2{font-family:"Playfair Display",serif;font-size:clamp(19px,1.85vw,31px);font-weight:400;letter-spacing:-.045em;margin:15% 0 8%}
+.voice-drawer p{font-size:clamp(9px,.76vw,13px);line-height:1.6}
+.voice-drawer .drawer-label{margin:12% 0 5%;padding-top:7%}
+.voice-drawer .drawer-action{margin-top:auto;padding-top:8%}
+.transition-cover{position:fixed;inset:0;z-index:20;pointer-events:none;background:#050505;opacity:0;transition:opacity .2s}
+.transition-cover.on{opacity:.22}
+@media(max-width:720px){
+  .screen{place-items:start center;overflow:auto}
+  .visual-frame{width:100vw;height:auto;max-height:none;flex:none}
+  .drawer{position:fixed;left:auto;right:3vw;top:50%;transform:translateY(-50%);width:min(78vw,360px);height:auto;max-height:78svh;padding:20px 18px;border-radius:10px}
+  .drawer h2{font-size:25px;margin:25px 0 13px}
+  .drawer p{font-size:13px}
+  .drawer-label{font-size:10px;margin:22px 0 10px;padding-top:14px}
+  .drawer-list li{font-size:12px}
+  .drawer-action{font-size:12px;padding-top:24px}
+  .drawer.voice-drawer{left:auto;right:3vw;top:50%;width:min(78vw,360px);height:auto;max-height:78svh;padding:20px 18px}
+  .voice-drawer h2{font-size:27px;margin:25px 0 14px}
+  .voice-drawer p{font-size:13px}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-<body><div class="shell">
-<header><a class="brand" href="#system">СОДЕРЖАТЕЛЬНО<i>•</i></a><div class="descriptor">Бюро стратегии<br>и коммерческих коммуникаций</div><nav class="nav"><a href="#system">Проекты</a><a href="#about">О бюро</a><a href="mailto:hello@soderzhatelno.ru">Контакты</a><a class="round" href="#system">↗</a></nav></header>
-<main>
-<section class="screen active" id="system">
-<div class="home">
-<div class="intro"><div class="eyebrow"> / 06</div><h1>Система<br>содержания<br>для вашего<br><em>бизнеса</em></h1><p>Исследуем. Структурируем.<br>Упаковываем. Запускаем.</p><button class="action" data-route="#voice"><span class="circle">→</span>Исследовать модель <span class="action-line"></span></button><div class="scroll-note"><span class="mouse"></span>Прокрутите<br>чтобы исследовать</div></div>
-<div class="scene" aria-label="Объёмная модель бюро">
-<div class="orbit"></div><div class="orbit o2"></div><div class="orbit o3"></div><div class="orbit o4"></div><span class="orbit-dot d1"></span><span class="orbit-dot d2"></span><span class="orbit-dot d3"></span><div class="plinth"></div>
-<div class="bust"><svg viewBox="0 0 300 460" role="img" aria-label="Мраморный бюст"><defs><linearGradient id="stone" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f3ef"/><stop offset=".28" stop-color="#bdbdb9"/><stop offset=".56" stop-color="#555654"/><stop offset=".78" stop-color="#e3e1db"/><stop offset="1" stop-color="#777873"/></linearGradient><linearGradient id="neck" x1="0" x2="1"><stop stop-color="#555"/><stop offset=".45" stop-color="#eee"/><stop offset="1" stop-color="#666"/></linearGradient><filter id="stoneNoise"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" result="noise"/><feDisplacementMap in="SourceGraphic" in2="noise" scale="1.7"/></filter></defs>
-<path d="M45 404 Q28 374 8 370 Q39 341 91 337 L103 291 202 291 216 337 Q266 342 292 374 Q256 388 249 424 L49 424Z" fill="url(#stone)" stroke="#656560" stroke-width="2"/>
-<path d="M103 260 Q108 315 83 352 Q132 382 218 347 Q185 310 196 253Z" fill="url(#neck)" stroke="#777" stroke-width="2"/>
-<path d="M74 146 Q55 74 105 38 Q166 -3 222 53 Q261 92 242 177 Q235 245 187 278 Q139 300 99 258 Q67 224 74 146Z" fill="url(#stone)" stroke="#777" stroke-width="2" filter="url(#stoneNoise)"/>
-<path d="M67 139 Q39 104 57 56 Q79 5 142 9 Q211 -2 244 48 Q263 77 246 133 Q230 88 203 73 Q177 41 143 52 Q101 57 86 104Z" fill="#d9d9d3" stroke="#777" stroke-width="2"/>
-<path d="M78 95 Q41 69 63 32 Q82 -2 129 2 Q91 20 94 51 Q75 65 78 95Z M136 17 Q169 -8 207 20 Q231 42 228 76 Q197 48 170 51Z M202 16 Q251 30 258 76 L240 112 Q240 61 202 16Z" fill="#e8e7e1" stroke="#777" stroke-width="1.5"/>
-<path d="M91 151 Q111 135 132 148 Q113 158 94 159Z M166 147 Q189 130 211 145 Q190 155 168 155Z" fill="#3c3d3b"/><path d="M98 151 Q115 145 129 151 M174 148 Q193 141 207 148" stroke="#292a29" stroke-width="3" fill="none"/>
-<path d="M150 151 Q137 188 143 207 Q155 217 171 204" fill="none" stroke="#777" stroke-width="6"/><path d="M128 228 Q155 239 183 223 Q169 253 145 248Z" fill="#575854"/>
-<path d="M91 260 Q132 289 195 258 Q178 292 145 294 Q111 288 91 260Z" fill="#aaa9a3" stroke="#666"/>
-<path d="M83 104 Q108 61 143 56 M168 54 Q213 45 234 93 M83 177 Q88 237 128 264 M226 177 Q215 239 180 263" stroke="#fff" stroke-width="3" opacity=".4" fill="none"/>
-</svg></div>
-<div class="lime-orbit"></div>
-<button class="glass g1" data-module="research"><small><span>01</span><span>⌁</span></small><b>Исследование</b><span>Глубокий анализ<br>и инсайты</span><i class="glyph">⌁</i></button>
-<button class="glass g2" data-module="position"><small><span>02</span><span>⊕</span></small><b>Позиционирование</b><span>Чёткий образ<br>и ценность</span><i class="glyph">⊕</i></button>
-<button class="glass g3" data-module="content"><small><span>03</span><span>▦</span></small><b>Содержание</b><span>Смысловая<br>архитектура</span><i class="glyph">▦</i></button>
-<button class="glass g4" data-route="#voice"><small><span>04</span><span>≋</span></small><b>Tone of Voice</b><span>Характер, интонации,<br>словарь</span><i class="glyph">≋</i></button>
-<button class="glass g5" data-module="packaging"><small><span>05</span><span>□</span></small><b>Упаковка</b><span>Визуальная<br>система</span><i class="glyph">□</i></button>
-<button class="glass g6" data-module="communication"><small><span>06</span><span>↗</span></small><b>Коммуникация</b><span>Каналы и форматы</span><i class="glyph">↗</i></button>
-</div>
-<aside class="info"><div class="info-head"><span>04 / 06</span><button aria-label="Закрыть" data-route="#system">— ×</button></div><h2>Tone of Voice</h2><p>Голос бренда, который говорит с аудиторией на одном языке.</p><svg class="mini-wave" viewBox="0 0 320 120" preserveAspectRatio="none"><path d="M0 60 C30 15 45 105 75 60 S120 15 150 60 195 105 225 60 270 15 320 60"/><path class="hi" d="M0 60 C30 35 45 85 75 60 S120 35 150 60 195 85 225 60 270 35 320 60"/></svg><div class="info-list"><button class="active" data-route="#voice/character">Характер бренда</button><button data-route="#voice/principles">Принципы речи</button><button data-route="#voice/intonation">Интонации</button><button data-route="#voice/vocabulary">Словарь</button><button data-route="#voice/examples">Примеры коммуникации</button></div><div class="info-foot"><span>→</span><button data-route="#voice">Узнать больше</button></div></aside>
-</div><div class="footer"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>СТРАТЕГИЯ / СОДЕРЖАНИЕ / КОММУНИКАЦИЯ</span><span>01 — 02</span></div>
-</section>
-<section class="screen" id="voice">
-<div class="crumbs"><button data-route="#system">Система</button>　/　Коммуникация　/　<span>Tone of Voice</span></div>
-<div class="voice-layout">
-<div class="voice-intro"><h1>Tone<br>of Voice</h1><p>Голос бренда — это не стиль. Это система, которая делает ваш продукт узнаваемым, понятным и желанным.</p><button class="action" data-route="#system"><span class="circle">←</span>Вернуться к системе</button></div>
-<div class="wave-scene">
-<svg class="wave-svg" viewBox="0 0 900 440" preserveAspectRatio="none"><defs><linearGradient id="waveGradient" x1="0" x2="1"><stop stop-color="#aaa"/><stop offset=".48" stop-color="#fff"/><stop offset=".55" stop-color="#d8ff35"/><stop offset="1" stop-color="#aaa"/></linearGradient></defs>
-<path d="M0 220 C60 220 65 110 130 220 S195 350 260 220 325 75 390 220 455 365 520 220 585 80 650 220 715 330 780 220 840 220 900 220" stroke="url(#waveGradient)"/>
-<path d="M0 220 C60 180 65 150 130 220 S195 290 260 220 325 130 390 220 455 300 520 220 585 135 650 220 715 280 780 220 840 190 900 220"/>
-<path d="M0 220 C60 260 65 290 130 220 S195 150 260 220 325 310 390 220 455 140 520 220 585 305 650 220 715 160 780 220 840 250 900 220"/>
-<path class="wave-hi" d="M0 220 C60 220 65 110 130 220 S195 350 260 220 325 75 390 220 455 365 520 220 585 80 650 220 715 330 780 220 840 220 900 220"/>
-<path class="wave-lime" d="M0 220 C60 220 65 110 130 220 S195 350 260 220 325 75 390 220 455 365 520 220 585 80 650 220 715 330 780 220 840 220 900 220"/>
-</svg>
-<button class="wave-card w1 active" data-part="character"><small>01 / CHARACTER</small><b>Характер бренда</b><span class="plus">+</span></button>
-<button class="wave-card w2" data-part="principles"><small>02 / PRINCIPLES</small><b>Принципы речи</b><span class="plus">+</span></button>
-<button class="wave-card w3" data-part="intonation"><small>03 / TONE</small><b>Интонации</b><span class="plus">+</span></button>
-<button class="wave-card w4" data-part="vocabulary"><small>04 / VOCABULARY</small><b>Словарь</b><span class="plus">+</span></button>
-<button class="wave-card w5" data-part="examples"><small>05 / APPLICATION</small><b>Примеры коммуникации</b><span class="plus">+</span></button>
-</div>
-<aside class="panel"><div class="panel-head"><span id="partNo">01 / 05</span><span class="arrows"><button data-step="-1">‹</button><button data-step="1">›</button></span></div><h2 id="partTitle">Характер<br>бренда</h2><p id="partText">Его личность, ценности и ключевые качества. То, как он проявляется в коммуникации.</p><div class="traits" id="partTraits"><span>Экспертный</span><span>Современный</span><span>Открытый</span><span>Вдумчивый</span><span>Амбициозный</span></div><button class="panel-cta" data-route="#system"><span class="circle">→</span>Подробнее</button></aside>
-</div><div class="footer"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>TONE OF VOICE / ВНУТРЕННЯЯ МОДЕЛЬ</span><span>02 — 02</span></div>
-</section>
-<section class="screen module-screen" id="module"><div class="module-head"><button data-route="#system">Система　/　Вернуться к модели</button><span id="moduleNo">МОДУЛЬ　/　01 / 06</span></div><div class="module-layout"><div class="module-copy"><h1 id="moduleTitle">Исследование</h1><p id="moduleLead"></p><button class="action" data-route="#system"><span class="circle">←</span>Назад к системе</button></div><div class="module-scene"><div class="module-orbit"></div><div class="module-orbit two"></div><div class="module-core"><strong id="moduleFocus"></strong><small>СОДЕРЖАТЕЛЬНО / SYSTEM</small></div><button class="module-node n1" data-node="0"><small>01</small><b></b></button><button class="module-node n2" data-node="1"><small>02</small><b></b></button><button class="module-node n3" data-node="2"><small>03</small><b></b></button><button class="module-node n4" data-node="3"><small>04</small><b></b></button></div><aside class="module-detail"><small>СОСТАВ МОДУЛЯ</small><h2 id="moduleDetailTitle"></h2><p id="moduleDetailText">Выберите элемент модели, чтобы рассмотреть его подробнее.</p><ul id="moduleList"></ul></aside></div><div class="footer"><span>СОДЕРЖАТЕЛЬНО © 2026</span><span>СТРАТЕГИЯ / СОДЕРЖАНИЕ / КОММУНИКАЦИЯ</span><span>↗</span></div></section>
-</main></div>
+<body>
+<main id="app">
+  <section class="screen active" id="system-screen" aria-label="Цифровая система бюро">
+    <div class="visual-frame" id="system-frame">
+      <img class="visual-image" src="https://www.dropbox.com/scl/fi/b3r8kh83mn86gg8i4kj6a/.png?rlkey=6yuuemka2nn2zrzm35uzf9xqi&raw=1" alt="Футуристическая система содержания бренда — оригинальный визуал главной страницы" width="1672" height="941" fetchpriority="high" draggable="false">
+      <a class="hotspot" style="left:2.2%;top:2.4%;width:16%;height:5.2%" href="#system" aria-label="На главную"><span>На главную</span></a>
+      <a class="hotspot" style="left:77.6%;top:3.3%;width:4.2%;height:3.8%" href="#system" aria-label="Проекты"><span>Проекты</span></a>
+      <a class="hotspot" style="left:83.4%;top:3.3%;width:4.1%;height:3.8%" href="#about" aria-label="О бюро"><span>О бюро</span></a>
+      <a class="hotspot" style="left:89.1%;top:3.3%;width:4.2%;height:3.8%" href="#contacts" aria-label="Контакты"><span>Контакты</span></a>
+      <a class="hotspot" style="left:37.2%;top:10.5%;width:17.8%;height:16.5%" href="#module/research" data-zoom data-x="46" data-y="18" aria-label="Исследование"><span>Исследование</span></a>
+      <a class="hotspot" style="left:27.1%;top:25.8%;width:15.1%;height:22.5%" href="#module/position" data-zoom data-x="34" data-y="37" aria-label="Позиционирование"><span>Позиционирование</span></a>
+      <a class="hotspot" style="left:26.5%;top:51.5%;width:14.8%;height:18.5%" href="#module/content" data-zoom data-x="34" data-y="60" aria-label="Содержание"><span>Содержание</span></a>
+      <a class="hotspot" style="left:58.5%;top:22.1%;width:16.2%;height:21.5%" href="#voice/character" data-zoom data-x="66" data-y="32" aria-label="Tone of Voice"><span>Tone of Voice</span></a>
+      <a class="hotspot" style="left:59.4%;top:53%;width:13.8%;height:21%" href="#module/packaging" data-zoom data-x="66" data-y="63" aria-label="Упаковка"><span>Упаковка</span></a>
+      <a class="hotspot" style="left:42.5%;top:65.2%;width:15.2%;height:17.5%" href="#module/communication" data-zoom data-x="50" data-y="73" aria-label="Коммуникация"><span>Коммуникация</span></a>
+      <a class="hotspot" style="left:2.1%;top:69.1%;width:17.5%;height:8.3%" href="#module/research" data-zoom data-x="11" data-y="73" aria-label="Исследовать модель"><span>Исследовать модель</span></a>
+      <a class="hotspot" style="left:77.5%;top:59.3%;width:17.2%;height:3.6%" href="#voice/character" aria-label="Характер бренда"><span>Характер бренда</span></a>
+      <a class="hotspot" style="left:77.5%;top:63%;width:17.2%;height:3.6%" href="#voice/principles" aria-label="Принципы речи"><span>Принципы речи</span></a>
+      <a class="hotspot" style="left:77.5%;top:66.7%;width:17.2%;height:3.6%" href="#voice/intonation" aria-label="Интонации"><span>Интонации</span></a>
+      <a class="hotspot" style="left:77.5%;top:70.4%;width:17.2%;height:3.6%" href="#voice/vocabulary" aria-label="Словарь"><span>Словарь</span></a>
+      <a class="hotspot" style="left:77.5%;top:74.1%;width:17.2%;height:3.6%" href="#voice/examples" aria-label="Примеры коммуникации"><span>Примеры коммуникации</span></a>
+      <a class="hotspot" style="left:88%;top:81%;width:9.2%;height:5.5%" href="#voice/character" aria-label="Узнать больше о Tone of Voice"><span>Узнать больше</span></a>
+      <a class="hotspot" style="left:2%;top:88%;width:16%;height:7%" href="#voice/character" aria-label="Исследовать направления"><span>Исследовать направления</span></a>
+      <aside class="drawer" id="module-drawer" hidden aria-live="polite"></aside>
+      <aside class="drawer" id="general-drawer" hidden aria-live="polite"></aside>
+    </div>
+  </section>
+
+  <section class="screen" id="voice-screen" aria-label="Цифровая модель Tone of Voice">
+    <div class="visual-frame" id="voice-frame">
+      <img class="visual-image" src="https://www.dropbox.com/scl/fi/gr1eg6z0pz0k65cahq5nz/.png?rlkey=y0nlp718qayqzzghz3hjbxtct&raw=1" alt="Цифровой голос бренда — оригинальный визуал направления Tone of Voice" width="1672" height="941" loading="eager" draggable="false">
+      <a class="hotspot" style="left:2%;top:2.5%;width:16%;height:5.5%" href="#system" aria-label="На главную"><span>На главную</span></a>
+      <a class="hotspot" style="left:77.1%;top:3.1%;width:4.5%;height:4.2%" href="#system" aria-label="Проекты"><span>Проекты</span></a>
+      <a class="hotspot" style="left:82.8%;top:3.1%;width:4.5%;height:4.2%" href="#about" aria-label="О бюро"><span>О бюро</span></a>
+      <a class="hotspot" style="left:88.4%;top:3.1%;width:5.3%;height:4.2%" href="#contacts" aria-label="Контакты"><span>Контакты</span></a>
+      <a class="hotspot" style="left:40.5%;top:12.4%;width:14%;height:19.3%" href="#voice/character/details" data-zoom data-x="47" data-y="22" aria-label="Подробнее: характер бренда"><span>Характер бренда</span></a>
+      <a class="hotspot" style="left:21.8%;top:25.3%;width:13.3%;height:23.5%" href="#voice/principles" data-zoom data-x="28" data-y="36" aria-label="Принципы речи"><span>Принципы речи</span></a>
+      <a class="hotspot" style="left:65.1%;top:30.8%;width:12.2%;height:16%" href="#voice/intonation" data-zoom data-x="71" data-y="38" aria-label="Интонации"><span>Интонации</span></a>
+      <a class="hotspot" style="left:23.9%;top:57.6%;width:13.4%;height:19.5%" href="#voice/vocabulary" data-zoom data-x="31" data-y="67" aria-label="Словарь"><span>Словарь</span></a>
+      <a class="hotspot" style="left:56.4%;top:58.5%;width:13.1%;height:20%" href="#voice/examples" data-zoom data-x="63" data-y="68" aria-label="Примеры коммуникации"><span>Примеры коммуникации</span></a>
+      <a class="hotspot" style="left:2%;top:89.2%;width:13.7%;height:6.4%" href="#system" aria-label="Вернуться к системе"><span>Вернуться к системе</span></a>
+      <a class="hotspot" style="left:91.2%;top:19.3%;width:2.9%;height:5.5%" href="#voice/character" aria-label="Предыдущий элемент"><span>Предыдущий элемент</span></a>
+      <a class="hotspot" style="left:94.3%;top:19.3%;width:3.1%;height:5.5%" href="#voice/principles" aria-label="Следующий элемент"><span>Следующий элемент</span></a>
+      <aside class="drawer voice-drawer" id="voice-drawer" hidden aria-live="polite"></aside>
+    </div>
+  </section>
+</main>
 <script>
-const voiceParts={
-character:["Характер бренда","Его личность, ценности и ключевые качества. То, как он проявляется в коммуникации.",["Экспертный","Современный","Открытый","Вдумчивый","Амбициозный"]],
-principles:["Принципы речи","Правила, которые сохраняют узнаваемость бренда: ясность, точность, уважение к аудитории и отсутствие пустых обещаний.",["Ясно","Конкретно","Уважительно","Без штампов","По существу"]],
-intonation:["Интонации","Как бренд звучит в разных обстоятельствах: объясняет, убеждает, поддерживает, отвечает на вопросы и говорит о сложном.",["Уверенная","Спокойная","Живая","Доброжелательная","Аргументированная"]],
-vocabulary:["Словарь","Слова и формулировки, которые создают характер бренда. Отбираем точные выражения и исключаем клише и ненужный жаргон.",["Слова бренда","Предпочтительные формулировки","Нежелательные слова","Термины","Примеры замен"]],
-examples:["Примеры коммуникации","Проверяем голос бренда на практике: заголовки, описания продукта, письма, публикации и ответы клиентам.",["Заголовки","Описание продукта","Письмо клиенту","Публикация","Ответ на вопрос"]]
+const moduleData = {
+  research: {
+    number:"01 / 06", title:"Исследование",
+    lead:"Разбираемся в реальности бизнеса: изучаем продукт, рынок, конкурентов и аудиторию, чтобы решения опирались на факты.",
+    items:["Продукт и его свойства","Рынок и конкурентная среда","Аудитория и её мотивы","Сильные стороны и ограничения"]
+  },
+  position: {
+    number:"02 / 06", title:"Позиционирование",
+    lead:"Находим ясный образ продукта и формулируем, почему он важен именно своей аудитории.",
+    items:["Позиция на рынке","Ценностное предложение","Уникальные аргументы","Нейминг и концепция"]
+  },
+  content: {
+    number:"03 / 06", title:"Содержание",
+    lead:"Связываем факты, ценность продукта и сообщения в единую систему смыслов.",
+    items:["Ключевая идея","Иерархия смыслов","Аргументация","Логика раскрытия"]
+  },
+  packaging: {
+    number:"05 / 06", title:"Упаковка",
+    lead:"Собираем стратегию в материалы, с которыми бизнес выходит к клиенту: от структуры сайта до презентации и коммерческого предложения.",
+    items:["Сайты и лендинги","Презентации и предложения","Каталоги и буклеты","Смысловые задания дизайнерам"]
+  },
+  communication: {
+    number:"06 / 06", title:"Коммуникация",
+    lead:"Выстраиваем последовательный разговор бренда с аудиторией в редакционных материалах, PR, контенте и регулярных коммуникациях.",
+    items:["Редакционная стратегия","PR- и экспертные материалы","Контент и публикации","Tone of Voice и редполитика"]
+  }
 };
-const modules={
-research:{title:"Исследование",lead:"Разбираемся в реальности бизнеса: изучаем продукт, рынок, конкурентов и аудиторию, чтобы решения опирались на факты.",focus:"Контекст и фактура",parts:["Продукт и его свойства","Рынок и конкурентная среда","Аудитория и её мотивы","Сильные стороны и ограничения"]},
-position:{title:"Позиционирование",lead:"Находим ясный образ продукта и формулируем, почему он важен именно своей аудитории.",focus:"Образ и ценность",parts:["Позиция на рынке","Ценностное предложение","Уникальные аргументы","Нейминг и концепция"]},
-content:{title:"Содержание",lead:"Связываем факты, ценность продукта и сообщения в единую систему смыслов.",focus:"Смысловая архитектура",parts:["Ключевая идея","Иерархия смыслов","Аргументация","Логика раскрытия"]},
-packaging:{title:"Коммерческая упаковка",lead:"Собираем стратегию в материалы, с которыми бизнес выходит к клиенту: от структуры сайта до презентации и коммерческого предложения.",focus:"Материалы для клиента",parts:["Сайты и лендинги","Презентации и предложения","Каталоги и буклеты","Смысловые задания дизайнерам"]},
-communication:{title:"Коммуникация",lead:"Выстраиваем последовательный разговор бренда с аудиторией в редакционных материалах, PR, контенте и регулярных коммуникациях.",focus:"Голос и контакт",parts:["Редакционная стратегия","PR- и экспертные материалы","Контент и публикации","Tone of Voice и редполитика"]}
+const voiceData = {
+  character: {
+    number:"01 / 05", title:"Характер бренда",
+    lead:"Его личность, ценности и ключевые качества. То, как он проявляется в коммуникации.",
+    items:["Экспертный","Современный","Открытый","Вдумчивый","Амбициозный"]
+  },
+  principles: {
+    number:"02 / 05", title:"Принципы речи",
+    lead:"Правила, которые сохраняют узнаваемость бренда: ясность, точность, уважение к аудитории и отсутствие пустых обещаний.",
+    items:["Ясно","Конкретно","Уважительно","Без штампов","По существу"]
+  },
+  intonation: {
+    number:"03 / 05", title:"Интонации",
+    lead:"Как бренд звучит в разных обстоятельствах: объясняет, убеждает, поддерживает, отвечает на вопросы и говорит о сложном.",
+    items:["Уверенная","Спокойная","Живая","Доброжелательная","Аргументированная"]
+  },
+  vocabulary: {
+    number:"04 / 05", title:"Словарь",
+    lead:"Слова и формулировки, которые создают характер бренда. Отбираем точные выражения и исключаем клише и ненужный жаргон.",
+    items:["Слова бренда","Предпочтительные формулировки","Нежелательные слова","Термины","Примеры замен"]
+  },
+  examples: {
+    number:"05 / 05", title:"Примеры коммуникации",
+    lead:"Проверяем голос бренда на практике: заголовки, описания продукта, письма, публикации и ответы клиентам.",
+    items:["Заголовки","Описание продукта","Письмо клиенту","Публикация","Ответ на вопрос"]
+  }
 };
-let activePart="character",activeModule="research";
-function show(id){document.querySelectorAll(".screen").forEach(x=>x.classList.remove("active"));document.getElementById(id).classList.add("active");window.scrollTo({top:0,behavior:"smooth"})}
-function route(){const h=decodeURIComponent(location.hash||"#system");if(h==="#system"||h==="#"){show("system");return}if(h==="#voice"||h.startsWith("#voice/")){show("voice");const p=h.split("/")[1]||"character";setPart(p);return}if(h.startsWith("#module/")){showModule(h.split("/")[1]);return}show("system")}
-function go(h){if(location.hash!==h)history.pushState({},"",h);route()}
-function setPart(key){const p=voiceParts[key]||voiceParts.character;activePart=key in voiceParts?key:"character";document.querySelectorAll(".wave-card").forEach(x=>x.classList.toggle("active",x.dataset.part===activePart));document.getElementById("partNo").textContent=String(Object.keys(voiceParts).indexOf(activePart)+1).padStart(2,"0")+" / 05";document.getElementById("partTitle").innerHTML=p[0].replace(" ","<br>");document.getElementById("partText").textContent=p[1];document.getElementById("partTraits").innerHTML=p[2].map(x=>"<span>"+x+"</span>").join("")}
-function showModule(key){const m=modules[key];if(!m){show("system");return}activeModule=key;show("module");document.getElementById("moduleTitle").textContent=m.title;document.getElementById("moduleLead").textContent=m.lead;document.getElementById("moduleFocus").textContent=m.focus;document.getElementById("moduleNo").textContent="МОДУЛЬ　/　"+String(Object.keys(modules).indexOf(key)+1).padStart(2,"0")+" / 05";document.querySelectorAll(".module-node").forEach((b,i)=>{b.querySelector("b").textContent=m.parts[i];b.classList.toggle("active",i===0)});document.getElementById("moduleDetailTitle").textContent=m.parts[0];document.getElementById("moduleDetailText").textContent="Элемент «"+m.parts[0]+"» раскрывается как самостоятельная часть работы и связывается с общей задачей модуля.";document.getElementById("moduleList").innerHTML=m.parts.map(x=>"<li>"+x+"</li>").join("")}
-document.querySelectorAll("[data-route]").forEach(b=>b.addEventListener("click",()=>go(b.dataset.route)));
-document.querySelectorAll("[data-module]").forEach(b=>b.addEventListener("click",()=>go("#module/"+b.dataset.module)));
-document.querySelectorAll("[data-part]").forEach(b=>b.addEventListener("click",()=>go("#voice/"+b.dataset.part)));
-document.querySelectorAll("[data-step]").forEach(b=>b.addEventListener("click",()=>{const keys=Object.keys(voiceParts);let i=keys.indexOf(activePart)+Number(b.dataset.step);if(i<0)i=keys.length-1;if(i>=keys.length)i=0;go("#voice/"+keys[i])}));
-document.querySelectorAll("[data-node]").forEach(b=>b.addEventListener("click",()=>{const m=modules[activeModule],i=Number(b.dataset.node);document.querySelectorAll(".module-node").forEach(x=>x.classList.remove("active"));b.classList.add("active");document.getElementById("moduleDetailTitle").textContent=m.parts[i];document.getElementById("moduleDetailText").textContent="Элемент «"+m.parts[i]+"» прорабатывается в контексте задачи и становится частью общей смысловой системы."}));
-window.addEventListener("popstate",route);route();
+const order = ["character","principles","intonation","vocabulary","examples"];
+const systemScreen = document.getElementById("system-screen");
+const voiceScreen = document.getElementById("voice-screen");
+const moduleDrawer = document.getElementById("module-drawer");
+const generalDrawer = document.getElementById("general-drawer");
+const voiceDrawer = document.getElementById("voice-drawer");
+function listHTML(items){
+  return "<ul class='drawer-list'>" + items.map(item => "<li>" + item + "</li>").join("") + "</ul>";
+}
+function closeDrawers(){
+  [moduleDrawer,generalDrawer,voiceDrawer].forEach(el => { el.hidden = true; el.innerHTML = ""; });
+}
+function showSystem(){
+  closeDrawers();
+  voiceScreen.classList.remove("active");
+  systemScreen.classList.add("active");
+  window.scrollTo(0,0);
+}
+function showVoice(part,detail){
+  const data = voiceData[part] || voiceData.character;
+  closeDrawers();
+  systemScreen.classList.remove("active");
+  voiceScreen.classList.add("active");
+  if(part !== "character" || detail){
+    voiceDrawer.hidden = false;
+    voiceDrawer.innerHTML =
+      "<div class='drawer-top'><span>" + data.number + "</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
+      "<h2>" + data.title + "</h2><p>" + data.lead + "</p>" +
+      "<div class='drawer-label'>СОСТАВ ЭЛЕМЕНТА</div>" + listHTML(data.items) +
+      "<a class='drawer-action' href='#voice/" + part + "/details'><span class='arrow'>→</span>Подробнее</a>";
+  }
+  window.scrollTo(0,0);
+}
+function showModule(key){
+  const data = moduleData[key];
+  if(!data){showSystem();return;}
+  closeDrawers();
+  voiceScreen.classList.remove("active");
+  systemScreen.classList.add("active");
+  moduleDrawer.hidden = false;
+  moduleDrawer.innerHTML =
+    "<div class='drawer-top'><span>" + data.number + " / SYSTEM</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
+    "<h2>" + data.title + "</h2><p>" + data.lead + "</p>" +
+    "<div class='drawer-label'>СОСТАВ НАПРАВЛЕНИЯ</div>" + listHTML(data.items) +
+    "<a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a>";
+  window.scrollTo(0,0);
+}
+function showGeneral(kind){
+  closeDrawers();
+  voiceScreen.classList.remove("active");
+  systemScreen.classList.add("active");
+  generalDrawer.hidden = false;
+  const content = kind === "contacts"
+    ? {n:"CONTACT / 01",t:"Контакты",p:"Бюро стратегии и коммерческих коммуникаций.",items:["hello@soderzhatelno.ru"]}
+    : {n:"ABOUT / 01",t:"О бюро",p:"СОДЕРЖАТЕЛЬНО — бюро стратегии и коммерческих коммуникаций.",items:["Исследование","Стратегия и позиционирование","Содержание и коммуникация"]};
+  generalDrawer.innerHTML =
+    "<div class='drawer-top'><span>" + content.n + "</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
+    "<h2>" + content.t + "</h2><p>" + content.p + "</p><div class='drawer-label'>СОДЕРЖАТЕЛЬНО</div>" +
+    listHTML(content.items) + "<a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a>";
+  window.scrollTo(0,0);
+}
+function renderRoute(){
+  const raw = decodeURIComponent(location.hash || "#system");
+  const parts = raw.replace(/^#/,"").split("/");
+  const root = parts[0] || "system";
+  if(root === "voice"){
+    showVoice(parts[1] || "character", parts[2] === "details");
+  }else if(root === "module"){
+    showModule(parts[1]);
+  }else if(root === "about" || root === "contacts"){
+    showGeneral(root);
+  }else{
+    showSystem();
+  }
+}
+document.addEventListener("click",function(event){
+  const close = event.target.closest("[data-close]");
+  if(close){location.hash = close.closest("#voice-drawer") ? "#voice/character" : "#system";return;}
+  const link = event.target.closest("a[data-zoom]");
+  if(!link)return;
+  event.preventDefault();
+  const frame = link.closest(".visual-frame");
+  frame.style.setProperty("--focus-x",(link.dataset.x || 50) + "%");
+  frame.style.setProperty("--focus-y",(link.dataset.y || 50) + "%");
+  frame.classList.add("zoomed");
+  const target = link.getAttribute("href");
+  window.setTimeout(function(){
+    frame.classList.remove("zoomed");
+    location.hash = target;
+  },260);
+});
+window.addEventListener("hashchange",renderRoute);
+renderRoute();
 </script>
-</body></html>
+</body>
+</html>
