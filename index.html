@@ -54,7 +54,7 @@ button{cursor:pointer}
 .drawer-action{margin-top:auto;padding-top:12%;display:flex;align-items:center;gap:10px;color:var(--lime);font-size:clamp(9px,.7vw,12px)}
 .drawer-action .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#050505;font-size:18px;flex:none}
 .drawer.voice-drawer{left:81.1%;top:17.7%;width:16.1%;height:57.7%;padding:2% 1.8%;border-radius:8px}
-.voice-drawer h2{font-family:"Playfair Display",serif;font-size:clamp(19px,1.85vw,31px);font-weight:400;letter-spacing:-.045em;margin:15% 0 8%}
+.voice-drawer h2{font-family:Manrope,Arial,sans-serif;font-size:clamp(19px,1.85vw,31px);font-weight:300;letter-spacing:-.055em;margin:15% 0 8%}
 .voice-drawer p{font-size:clamp(9px,.76vw,13px);line-height:1.6}
 .voice-drawer .drawer-label{margin:12% 0 5%;padding-top:7%}
 .voice-drawer .drawer-action{margin-top:auto;padding-top:8%}
@@ -70,7 +70,7 @@ button{cursor:pointer}
   .drawer-list li{font-size:12px}
   .drawer-action{font-size:12px;padding-top:24px}
   .drawer.voice-drawer{left:auto;right:3vw;top:50%;width:min(78vw,360px);height:auto;max-height:78svh;padding:20px 18px}
-  .voice-drawer h2{font-size:27px;margin:25px 0 14px}
+  .voice-drawer h2{font-size:27px;font-weight:300;margin:25px 0 14px}
   .voice-drawer p{font-size:13px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
@@ -131,6 +131,34 @@ button{cursor:pointer}
  .service-node:nth-of-type(2){top:12%!important}.service-node:nth-of-type(3){top:30%!important}.service-node:nth-of-type(4){top:30%!important}.service-node:nth-of-type(5){top:68%!important}.service-node:nth-of-type(6){top:68%!important}.service-node:nth-of-type(7){top:87%!important}
  .service-foot{position:relative;left:auto;right:auto;bottom:auto;margin:0 22px 22px}
  .service-drawer,.service-summary{position:fixed;left:auto;right:3vw;top:50%;transform:translateY(-50%);width:min(88vw,380px);height:auto;max-height:80svh;padding:20px 18px}
+}
+
+
+/* One visual language across all service directions */
+.service-frame{background:#050505;isolation:isolate}
+.service-frame:before{display:none}
+.service-frame .visual-image{z-index:0}
+.service-frame .spatial-network{z-index:1}
+.service-frame .orbit-system{z-index:2}
+.service-frame .hotspot{z-index:5}
+.service-title-overlay{position:absolute;z-index:4;left:4.5%;top:12%;width:min(28%,390px);pointer-events:none;color:#f4f3ef;text-shadow:0 2px 18px #000}
+.service-title-overlay>span{font:9px var(--mono);letter-spacing:.1em;color:#b4b4a7}
+.service-title-overlay h1{font-family:Manrope,Arial,sans-serif;font-size:clamp(19px,2.15vw,34px);font-weight:300;line-height:1.12;letter-spacing:-.055em;margin:12px 0 0;max-width:100%}
+.service-voice-drawer{left:81.1%;top:17.7%;width:16.1%;height:57.7%;padding:2% 1.8%;border-radius:8px}
+.service-voice-drawer h2{font-family:Manrope,Arial,sans-serif;font-size:clamp(17px,1.55vw,26px);font-weight:300;line-height:1.18;letter-spacing:-.045em;margin:15% 0 8%}
+.service-voice-drawer p{font-family:Manrope,Arial,sans-serif;font-size:clamp(9px,.72vw,12px);font-weight:300;line-height:1.7;color:#d0d0ca}
+.service-voice-drawer .drawer-section strong{font-family:var(--mono);font-weight:400}
+.service-voice-drawer .drawer-section p{margin-top:8px}
+.service-voice-drawer .drawer-action{padding-top:8%;font-family:Manrope,Arial,sans-serif;font-weight:300}
+.service-bottom-label{position:absolute;z-index:4;left:14%;bottom:4%;color:#aaa;font:8px var(--mono);letter-spacing:.12em;text-shadow:0 1px 10px #000;pointer-events:none}
+.service-step{border-radius:50%}
+@media(max-width:720px){
+ .service-title-overlay{left:5%;top:12%;width:52%}
+ .service-title-overlay h1{font-size:clamp(16px,5vw,24px)}
+ .service-voice-drawer{left:auto;right:3vw;top:50%;width:min(78vw,360px);height:auto;max-height:78svh;padding:20px 18px}
+ .service-voice-drawer h2{font-size:27px;margin:25px 0 14px}
+ .service-voice-drawer p{font-size:13px}
+ .service-bottom-label{left:14%;bottom:2%;font-size:7px}
 }
 
 </style>
@@ -458,14 +486,28 @@ function showModule(key,itemIndex){
   serviceScreen.classList.add("active");
   const frame = document.getElementById("service-frame");
   const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
-  const layouts={research:[[50,23],[19,43],[81,43],[29,76],[71,76],[50,91]],position:[[50,20],[22,42],[78,42],[18,76],[50,84],[82,76]],content:[[50,18],[18,42],[82,42],[18,76],[50,85],[82,76]],editorial:[[50,18],[18,42],[82,42],[18,76],[50,85],[82,76]],packaging:[[50,18],[18,42],[82,42],[18,76],[50,85],[82,76]],communication:[[50,18],[18,42],[82,42],[18,76],[50,85],[82,76]]};
-  const nodes=data.items.map((item,i)=>({item,i,x:layouts[key][i]?.[0]??50,y:layouts[key][i]?.[1]??50}));
-  const scene=serviceScene(key);
-  const links = nodes.map(n=>"<path class='service-link' d='M500 280 Q"+(500+(n.x*10-500)*.55)+" "+(280+(n.y*5.62-280)*.45)+" "+(n.x*10)+" "+(n.y*5.62)+"'/>").join("");
-  const cards = nodes.map(n=>"<a class='service-node"+(hasItem&&itemIndex===n.i?" selected":"")+"' style='--x:"+n.x+"%;--y:"+n.y+"%' href='#module/"+key+"/item/"+n.i+"'><span class='node-index'>"+String(n.i+1).padStart(2,"0")+"</span><span class='node-name'>"+n.item+"</span><span class='node-dot'></span></a>").join("");
-  const selected = hasItem ? "<aside class='drawer service-drawer'><div class='drawer-top'><span>"+data.number+" / "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР / РАБОЧАЯ МОДЕЛЬ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>В СИСТЕМЕ НАПРАВЛЕНИЯ</strong><p>"+data.title+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К карте направления</a></aside>" : "";
-  frame.innerHTML = "<div class='service-heading'><a href='#system' class='service-back'>← Все направления</a><span class='service-kicker'>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1><p>"+data.lead+"</p></div><div class='service-map'><div class='service-art' aria-label='Объёмная 3D-модель направления'><canvas class='service-3d' id='service-3d'></canvas><div class='model-hint'>DRAG TO ROTATE · SCROLL TO ZOOM</div></div><svg class='service-connections' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'>"+links+"</svg><div class='service-core'><span>СОДЕРЖАТЕЛЬНО</span><strong>"+(key==="research"?"ФАКТЫ":key==="position"?"ЦЕННОСТЬ":key==="content"?"СМЫСЛ":key==="editorial"?"РЕДАКЦИЯ":key==="packaging"?"ПРОДУКТ":"ДИАЛОГ")+"</strong><small>ЦЕНТР НАПРАВЛЕНИЯ</small></div>"+cards+"</div><div class='service-foot'><span>"+(hasItem?"ВЫБРАН ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0"):"ВЫБЕРИТЕ УЗЕЛ, ЧТОБЫ ИЗУЧИТЬ ПОДРОБНОСТИ")+"</span><span>"+data.items.length+" ЭЛЕМЕНТОВ</span></div>"+(!hasItem?"<aside class='drawer service-drawer service-summary'><div class='drawer-top'><span>"+data.number+" / OVERVIEW</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.title+"</h2><p>"+data.lead+"</p><div class='drawer-section'><strong>ЧТО ВХОДИТ</strong><ul>"+data.items.map(x=>"<li>"+x+"</li>").join("")+"</ul></div><div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a></aside>":"")+selected;
-  if(window.renderBureauModel) window.renderBureauModel(key);
+  const spots = [[40.8,12.8,13.7,18.6],[21.9,25.3,13.0,23.0],[65.2,31.0,12.0,19.4],[24.2,57.7,12.8,19.0],[56.2,58.4,12.8,19.2],[72.5,62.0,10.0,16.0]];
+  const hotspots = data.items.map((item,i)=>{
+    const p=spots[i]||[43,76,13,16];
+    return "<a class='hotspot' style='left:"+p[0]+"%;top:"+p[1]+"%;width:"+p[2]+"%;height:"+p[3]+"%' href='#module/"+key+"/item/"+i+"'><span>"+item+"</span></a>";
+  }).join("");
+  const selected = hasItem
+    ? "<aside class='drawer voice-drawer service-voice-drawer'><div class='drawer-top'><span>"+data.number+" / ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР / РАБОЧАЯ МОДЕЛЬ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>НАПРАВЛЕНИЕ</strong><p>"+data.title+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К визуальной модели</a></aside>"
+    : "";
+  const previous = Object.keys(moduleData);
+  const currentIndex = previous.indexOf(key);
+  frame.innerHTML =
+    "<img class='visual-image' src='https://www.dropbox.com/scl/fi/gr1eg6z0pz0k65cahq5nz/.png?rlkey=y0nlp718qayqzzghz3hjbxtct&raw=1' alt='Общая визуальная модель бюро — единая композиция для всех направлений' width='1672' height='941' draggable='false'>" +
+    "<svg class='spatial-network' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'><path class='link' d='M455 105 Q500 160 665 185 T740 345 Q630 410 500 440 T335 350 Q280 270 345 185 Z'/><path class='link alt' d='M110 410 Q210 280 345 185 T500 280 T665 185 Q820 210 900 420'/><path class='link' d='M345 185 Q420 275 500 280 T665 185 M335 350 Q420 390 500 440 T665 345'/><circle class='signal' cx='500' cy='280' r='9'/><circle class='signal' cx='500' cy='280' r='9' style='animation-delay:2s'/><circle class='node' cx='455' cy='105' r='2.8'/><circle class='node' cx='345' cy='185' r='2.8'/><circle class='node' cx='665' cy='185' r='2.8'/><circle class='node' cx='335' cy='350' r='2.8'/><circle class='node' cx='665' cy='345' r='2.8'/><circle class='node' cx='500' cy='440' r='2.8'/></svg>" +
+    "<div class='orbit-system' aria-hidden='true'><i class='orbit'></i><i class='orbit'></i><i class='orbit'></i><i class='satellite'></i></div>" +
+    "<div class='service-title-overlay'><span>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1></div>" +
+    "<a class='hotspot' style='left:2%;top:2.5%;width:16%;height:5.5%' href='#system' aria-label='На главную'><span>На главную</span></a>" +
+    "<a class='hotspot' style='left:78%;top:3.6%;width:4%;height:3.4%' href='#projects' aria-label='Проекты'><span>Проекты</span></a><a class='hotspot' style='left:84%;top:3.6%;width:3.5%;height:3.4%' href='#about' aria-label='О бюро'><span>О бюро</span></a><a class='hotspot' style='left:89.3%;top:3.6%;width:3.7%;height:3.4%' href='#contacts' aria-label='Контакты'><span>Контакты</span></a>" +
+    hotspots +
+    "<a class='hotspot service-step' style='left:91.2%;top:19.4%;width:2%;height:4.4%' href='#module/"+key+"/item/"+((hasItem?(itemIndex-1+data.items.length):data.items.length-1)%data.items.length)+"' aria-label='Предыдущий элемент'><span>Предыдущий элемент</span></a>" +
+    "<a class='hotspot service-step' style='left:94.2%;top:19.4%;width:2%;height:4.4%' href='#module/"+key+"/item/"+((hasItem?(itemIndex+1):0)%data.items.length)+"' aria-label='Следующий элемент'><span>Следующий элемент</span></a>" +
+    "<a class='hotspot' style='left:2.3%;top:89.7%;width:9%;height:5.1%' href='#system' aria-label='Вернуться к системе'><span>Вернуться к системе</span></a>" +
+    "<div class='service-bottom-label'>"+(hasItem?String(itemIndex+1).padStart(2,"0")+" / ":"")+data.items.length+" ЭЛЕМЕНТОВ · ВЫБЕРИТЕ УЗЕЛ НА МОДЕЛИ</div>" + selected;
   installCameraControls();
   window.scrollTo(0,0);
 }
