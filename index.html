@@ -93,6 +93,70 @@ footer{background:#111;color:#f3f0e8}
 .service-name{font-weight:500}
 @media(max-width:850px){.hero{min-height:auto;grid-template-columns:1fr}.visual{min-height:510px;width:min(100%,560px);margin:28px auto 10px}.orbital{aspect-ratio:.9}.poster-word{font-size:clamp(70px,12vw,100px)}}
 @media(max-width:560px){.visual{min-height:390px}.orbital{width:88%;aspect-ratio:.83}.poster-word{font-size:clamp(56px,15vw,82px);top:14%}.poster-object{top:43%;height:40%}.poster-stamp{font-size:7px}.poster-caption{font-size:8px}.poster-side{font-size:6px}.visual-label{right:-3%;bottom:20%;font-size:8px}.hero h1{font-size:clamp(65px,17vw,96px)}}
+
+/* Lighter, quieter editorial direction */
+:root{--paper:#f7f5ef;--ink:#191816;--green:#292724;--acid:#e3262e;--line:rgba(25,24,22,.14)}
+body{background:#f7f5ef;color:#191816}
+header{background:rgba(247,245,239,.9);border-bottom-color:rgba(25,24,22,.12)}
+.brand-mark{background:#e3262e;color:#fff;border-radius:50%;font-family:var(--serif);font-style:italic}
+.nav{color:#66615a}.nav-cta{border-color:#bdb8ae;border-radius:99px}
+.hero{min-height:700px;padding-top:70px;padding-bottom:65px;gap:5vw}
+.hero h1{font-family:var(--sans);font-size:clamp(57px,7.8vw,108px);font-weight:700;line-height:.98;letter-spacing:-.085em;text-transform:none;margin:27px 0}
+.hero h1 em{font-family:var(--serif);font-style:italic;font-weight:500;color:#e3262e}
+.hero-copy{font-size:clamp(15px,1.2vw,18px);line-height:1.75;color:#68635c}
+.eyebrow:before{background:#e3262e}
+.button{border-radius:99px;padding:16px 21px;box-shadow:none}
+.visual{min-height:500px}
+.orbital{aspect-ratio:.92;background:#ebe8df;box-shadow:none;overflow:hidden}
+.orbital:before{inset:13px;border:1px solid rgba(25,24,22,.15)}
+.poster-word{left:7%;top:12%;font-size:clamp(46px,6.3vw,84px);line-height:.9;color:#191816}
+.poster-word i{color:#e3262e}
+.poster-dot{color:#e3262e}
+.poster-object{width:69%;height:38%;left:18%;top:43%;transform:rotate(-10deg);filter:drop-shadow(8px 11px 0 rgba(25,24,22,.1))}
+.object-disc{border-width:5px;box-shadow:inset 0 0 0 3px #ff777455,inset -12px -12px 20px #32080b55}
+.object-bar{border-width:3px;border-radius:5px}
+.object-bar.second{border-width:3px}
+.poster-stamp{color:#5f5a53}.poster-stamp span{color:#e3262e}
+.poster-caption{color:#5f5a53}
+.poster-side{color:#77716a}
+.visual-label{background:#e3262e;color:#fff;border:0;border-radius:99px;padding:11px 15px}
+.visual-note{color:#77716a}
+.marquee{background:#e3262e;padding:13px 0}
+.section{padding-top:clamp(75px,8vw,115px);padding-bottom:clamp(75px,8vw,115px)}
+.section-title{font-family:var(--sans);font-weight:650;letter-spacing:-.075em;text-transform:none;line-height:1.02}
+.section-title em{font-family:var(--serif);font-style:italic;font-weight:500;color:#e3262e}
+.audience{background:#eeece5}
+.services{background:#eeece5;color:#191816}
+.services .section-no{color:#77716a}
+.services .section-title em{color:#e3262e}
+.services .section-intro{color:#68635c}
+.service-list{border-color:rgba(25,24,22,.2)}
+.service{border-color:rgba(25,24,22,.2)}
+.service-num{color:#e3262e}
+.service-trigger{padding:30px 0}
+.service-name{font-size:clamp(22px,2.7vw,34px);font-weight:500}
+.service-trigger:hover .service-name{color:#e3262e}
+.service-plus{border-color:#bdb8ae;color:#191816}
+.service.open .service-plus{background:#e3262e;color:white;border-color:#e3262e}
+.service-detail p{color:#68635c}
+.service-detail ul{color:#3d3934}
+.service-detail li:before,.result b{color:#e3262e}
+.result{border-color:#e3262e;color:#3d3934}
+.cases{background:#eeece5}
+.case{background:#f7f5ef;border:1px solid rgba(25,24,22,.12);box-shadow:none}
+.case:hover{box-shadow:0 12px 28px rgba(25,24,22,.06)}
+.case-symbol,.case:nth-child(2) .case-symbol,.case:nth-child(3) .case-symbol{background:#eeece5}
+.case h3{font-family:var(--sans);font-size:22px;font-weight:650;text-transform:none;letter-spacing:-.055em;line-height:1.15}
+.principle-quote{font-family:var(--serif);font-weight:500;text-transform:none;letter-spacing:-.055em}
+.principle-quote em{font-style:italic;color:#e3262e}
+.contact{background:#eeece5;color:#191816}
+.contact .section-no,.contact-copy,.contact-note{color:#68635c}
+.contact .section-title em{color:#e3262e}
+.contact-link{border-color:rgba(25,24,22,.25)}
+.contact-link span{color:#e3262e}
+footer{background:#191816;color:#f7f5ef}
+@media(max-width:850px){.hero{min-height:auto}.visual{min-height:460px}.poster-word{font-size:clamp(60px,10vw,88px)}}
+@media(max-width:560px){.hero h1{font-size:clamp(54px,14vw,76px)}.visual{min-height:360px}.orbital{width:88%}.poster-word{font-size:clamp(52px,13vw,72px)}.poster-object{top:43%;height:38%}.section-title{font-size:clamp(40px,11vw,56px)}.service-trigger{padding:24px 0}}
 </style></head><body>
 <header><a class="brand" href="#top"><span class="brand-mark">с.</span><span>СОДЕРЖАТЕЛЬНО</span></a><button class="menu-toggle" aria-label="Открыть меню" aria-expanded="false">☰</button><nav class="nav"><a href="#about">Для кого</a><a href="#services">Услуги</a><a href="#process">Процесс</a><a href="#cases">Опыт</a><a class="nav-cta" href="#contact">Обсудить проект ↗</a></nav></header>
 <main id="top">
