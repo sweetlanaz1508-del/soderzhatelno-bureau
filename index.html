@@ -93,6 +93,45 @@ button{cursor:pointer}
 @media(max-width:720px){.spatial-network{opacity:.48}.visual-frame:after{opacity:.25}}
 @media(prefers-reduced-motion:reduce){.spatial-network .link,.spatial-network .node,.spatial-network .signal{animation:none!important}}
 
+
+/* Interactive service maps */
+.service-frame{background:radial-gradient(ellipse at 50% 50%,#172019 0%,#090c0a 38%,#050505 76%);color:#f4f3ef}
+.service-frame:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:5.5% 9.8%;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);pointer-events:none}
+.service-heading{position:absolute;z-index:4;left:4.5%;top:7%;width:min(42%,560px)}
+.service-back{display:inline-block;color:var(--lime);font:10px var(--mono);letter-spacing:.05em;margin-bottom:26px}
+.service-kicker,.service-foot{font:10px var(--mono);letter-spacing:.08em;color:#999}
+.service-heading h1{font-size:clamp(25px,3.2vw,52px);line-height:1.02;letter-spacing:-.065em;font-weight:400;margin:15px 0}
+.service-heading p{font-size:clamp(11px,.95vw,14px);line-height:1.6;color:#b9b9b9;max-width:510px}
+.service-map{position:absolute;inset:0;z-index:2}
+.service-connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
+.service-link{fill:none;stroke:#d8ff3566;stroke-width:1.2;stroke-dasharray:4 8;vector-effect:non-scaling-stroke;animation:linkFlow 17s linear infinite}
+.service-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(120px,17vw,240px);aspect-ratio:1;border:1px solid #d8ff3577;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle,#26301a 0%,#0a0d08 68%);box-shadow:0 0 60px #d8ff3515,inset 0 0 40px #d8ff3510;text-align:center}
+.service-core:before,.service-core:after{content:"";position:absolute;inset:-12%;border:1px solid #d8ff3528;border-radius:50%;animation:orbitSpin 35s linear infinite}
+.service-core:after{inset:-23%;border-style:dashed;animation:orbitReverse 50s linear infinite}
+.service-core span,.service-core small{font:8px var(--mono);color:#999;letter-spacing:.08em}
+.service-core strong{font:clamp(12px,1.2vw,18px) var(--mono);color:var(--lime);letter-spacing:.08em}
+.service-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(115px,15vw,205px);min-height:66px;padding:12px 14px;border:1px solid #ffffff35;background:#090b09eF;backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;gap:6px;transition:border-color .3s,background .3s,transform .4s cubic-bezier(.16,1,.3,1),box-shadow .3s}
+.service-node:hover,.service-node:focus-visible,.service-node.selected{border-color:var(--lime);background:#171d11;box-shadow:0 0 28px #d8ff3520;transform:translate(-50%,-50%) scale(1.055)}
+.service-node .node-index{font:9px var(--mono);color:var(--lime)}
+.service-node .node-name{font-size:clamp(10px,.8vw,12px);line-height:1.35;color:#eee}
+.service-node .node-dot{position:absolute;right:12px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.service-foot{position:absolute;z-index:4;bottom:4%;left:4.5%;right:4.5%;display:flex;justify-content:space-between;border-top:1px solid #ffffff25;padding-top:12px}
+.service-drawer{z-index:8;left:auto;right:3.5%;top:17%;width:min(29%,390px);height:68%;padding:22px 20px}
+.service-drawer h2{font-size:clamp(20px,1.7vw,28px);margin:22px 0 12px}
+.service-summary{left:auto;right:3.5%;top:17%;width:min(29%,390px);height:68%}
+.service-drawer .drawer-action{padding-top:18px}
+@media(max-width:720px){
+ .service-frame{min-height:100svh;aspect-ratio:auto;overflow:auto}
+ .service-heading{position:relative;left:auto;top:auto;width:auto;padding:24px 22px 10px}
+ .service-back{margin-bottom:18px}.service-heading h1{font-size:31px}.service-heading p{font-size:13px}
+ .service-map{position:relative;height:650px;min-height:650px}
+ .service-core{width:112px;top:48%}
+ .service-node{width:clamp(112px,42vw,170px);min-height:60px}
+ .service-node:nth-of-type(2){top:12%!important}.service-node:nth-of-type(3){top:30%!important}.service-node:nth-of-type(4){top:30%!important}.service-node:nth-of-type(5){top:68%!important}.service-node:nth-of-type(6){top:68%!important}.service-node:nth-of-type(7){top:87%!important}
+ .service-foot{position:relative;left:auto;right:auto;bottom:auto;margin:0 22px 22px}
+ .service-drawer,.service-summary{position:fixed;left:auto;right:3vw;top:50%;transform:translateY(-50%);width:min(88vw,380px);height:auto;max-height:80svh;padding:20px 18px}
+}
+
 </style>
 </head>
 <body>
@@ -149,56 +188,105 @@ button{cursor:pointer}
       <aside class="drawer voice-drawer" id="voice-drawer" hidden aria-live="polite"></aside>
     </div>
   </section>
+  <section class="screen" id="service-screen" aria-label="Интерактивная схема направления">
+    <div class="visual-frame service-frame" id="service-frame"></div>
+  </section>
 </main>
 <script>
 const moduleData = {
   research: {
-    number:"01 / 06", title:"Исследование",
-    lead:"Начинаем с задачи и фактуры: изучаем продукт, конкурентное окружение, аудиторию и её потребности. Сначала разбираемся — затем формулируем.",
-    label:"ЧТО ИССЛЕДУЕМ",
-    items:["Продукт и его особенности","Конкурентное окружение","Аудитория и её потребности","Исходные материалы и путь клиента"],
-    details:["Изучаем продукт, его свойства и особенности, чтобы определить, что важно объяснить клиенту.","Сопоставляем предложение с конкурентным окружением и контекстом рынка.","Исследуем потребности аудитории и то, что помогает ей оценить ценность продукта.","Изучаем исходные материалы, проводим интервью и анализируем маршрут обращения клиента."],
-    result:"Фактическая база, на которой строятся позиционирование, коммерческие сообщения и редакционные решения."
+    number:"01 / 06", title:"Исследование и рыночная стратегия",
+    lead:"Разбираемся в продукте, рынке и людях, для которых он создаётся. Исследование помогает увидеть реальные основания для отличия, а не придумывать преимущества без фактуры.",
+    label:"ИССЛЕДОВАТЕЛЬСКАЯ КАРТА",
+    items:["Продукт и конкурентная среда","Аудитория и сценарии выбора","Категории, локации и контекст спроса","Инсайты и точки отличия","Основания для позиционирования"],
+    details:[
+      "Изучаем продукт, его характеристики, преимущества, ограничения, модель предложения и факты, которые подтверждают его ценность.",
+      "Сопоставляем прямых и косвенных конкурентов: предложения, аргументы, визуальные и вербальные коды, сильные и слабые стороны.",
+      "Разбираем группы аудитории, мотивы, барьеры, критерии выбора и сценарии принятия решения. Для девелоперских проектов учитываем локацию, окружение и особенности территории.",
+      "Ищем незанятые или недостаточно раскрытые смысловые территории, выявляем содержательные отличия и возможности отстройки.",
+      "Собираем выводы в основу для позиционирования, УТП, сообщений и дальнейшей коммерческой упаковки."
+    ],
+    samples:["Сравнительная карта конкурентов: продукт, аудитория, обещание, аргументы, доказательства и тон коммуникации.","Карта аудиторий: кто выбирает, какую задачу решает, чего опасается и какие факты помогают принять решение.","Для проекта недвижимости: особенности локации, транспорт, инфраструктура, окружение и сценарии жизни — без подмены фактов рекламными обещаниями."],
+    result:"Исследовательская база, карта конкурентного поля, выводы об аудитории и обоснованные направления для позиционирования."
   },
   position: {
-    number:"02 / 06", title:"Позиционирование",
-    lead:"Помогаем точно определить, что представляет собой продукт, кому он нужен и в чём его ценность для покупателя.",
-    label:"ЧТО ФОРМУЛИРУЕМ",
-    items:["Позиционирование продукта","Уникальное торговое предложение","Ключевые сообщения и офферы","Аргументы для выбранной аудитории"],
-    details:["Формулируем ясный образ продукта и его место в восприятии аудитории.","Определяем, в чём состоит ценность и отличие предложения.","Готовим ключевые формулировки и офферы для выбранных каналов коммуникации.","Собираем аргументы, которые помогают понятно представить преимущества продукта."],
-    result:"Согласованное объяснение ценности продукта и набор опорных формулировок для коммуникации."
+    number:"02 / 06", title:"Позиционирование и ценностное предложение",
+    lead:"Переводим результаты исследования в ясный ответ на вопросы: что это за продукт, для кого он, какую задачу решает и почему его стоит рассмотреть.",
+    label:"АРХИТЕКТУРА ПОЗИЦИОНИРОВАНИЯ",
+    items:["Платформа позиционирования","Ценностное предложение и УТП","Аргументы и доказательства","Ключевые сообщения для аудиторий","Коммерческие офферы"],
+    details:[
+      "Формулируем роль продукта на рынке, его характер, целевую аудиторию и смысловую территорию. Проверяем, чтобы позиционирование опиралось на реальные свойства продукта.",
+      "Выделяем основную ценность и формулируем уникальное торговое предложение без голословных превосходных степеней.",
+      "Подбираем факты, характеристики, экспертные комментарии и другие подтверждения, которые делают обещание убедительным.",
+      "Создаём систему сообщений: что важно сказать каждой аудитории, в какой последовательности и с каким акцентом.",
+      "Переводим ценность в конкретные предложения и формулировки для сайта, презентации, рекламы и отдела продаж."
+    ],
+    samples:["Позиционирование: короткая формула продукта + аудитория + значимое отличие.","УТП: конкретная особенность предложения, важная для выбранного сегмента, и подтверждение этой особенности.","Матрица сообщений: основная мысль, аргументы, доказательства и адаптация для разных точек контакта."],
+    result:"Платформа позиционирования, формулировка ценностного предложения, УТП и согласованная система ключевых сообщений."
   },
   content: {
-    number:"03 / 06", title:"Содержание",
-    lead:"Переводим стратегию и экспертную фактуру в ясную структуру материалов — от логики сайта до коммерческих текстов.",
-    label:"ЧТО СОБИРАЕМ",
-    items:["Смысловая архитектура","Структура сайта, лендинга или презентации","Коммерческие тексты","Смысловые задания для дизайнеров"],
-    details:["Выстраиваем иерархию смыслов и логику раскрытия ценности продукта.","Проектируем последовательность и состав блоков для сайта, лендинга или презентации.","Готовим тексты, которые объясняют предложение и поддерживают коммерческую задачу.","Формулируем смысловые требования, чтобы дизайн точно передавал содержание."],
-    result:"Содержательная основа и готовые тексты для согласованных каналов коммуникации."
+    number:"03 / 06", title:"Смысловая архитектура и контент",
+    lead:"Проектируем содержание до того, как оно станет дизайном и публикациями: определяем логику, иерархию смыслов, структуру материалов и необходимые форматы.",
+    label:"КОНСТРУКТОР СОДЕРЖАНИЯ",
+    items:["Смысловая архитектура продукта или бренда","Структура сайта и лендинга","Архитектура презентаций и коммерческих материалов","Редакционные и экспертные тексты","Рассылки и контентные форматы","Смысловые задания дизайнерам"],
+    details:[
+      "Выстраиваем систему смыслов: главная идея, ключевые сообщения, аргументы, факты и порядок их раскрытия. Убираем повторы и смысловые разрывы.",
+      "Проектируем карту страниц и последовательность блоков: от первого контакта до аргументов, ответов на вопросы и целевого действия.",
+      "Собираем логику презентаций, каталогов, коммерческих предложений и других материалов под конкретную задачу и аудиторию.",
+      "Готовим тексты для сайта, лендинга, презентации, статьи, экспертного материала, пресс-релиза или коммерческого предложения.",
+      "Разрабатываем темы, структуру и сценарии писем и регулярных материалов с учётом цели, аудитории и этапа взаимодействия.",
+      "Передаём дизайнеру не абстрактное пожелание, а структуру, смысловые акценты, иерархию информации и требования к каждому блоку."
+    ],
+    samples:["Схема страницы: задача блока → ключевой тезис → аргумент → подтверждение → следующий шаг.","Структура презентации: контекст → задача клиента → решение → преимущества → доказательства → условия → действие.","Редакционный бриф: аудитория, цель, тезис, фактура, структура, формат, тон и критерии готовности."],
+    result:"Смысловая модель и комплект структур/текстов для согласованных каналов и носителей."
+  },
+  editorial: {
+    number:"04 / 06", title:"Редакционное управление",
+    lead:"Подключаемся как внешний главный редактор: задаём стандарты, организуем работу с экспертной информацией и отвечаем за связность и качество материалов.",
+    label:"РЕДАКЦИОННЫЙ КОНТУР",
+    items:["Редакционная политика и стандарты","Tone of Voice","Сбор и проверка экспертной фактуры","Редакционный план и постановка задач","Редактура и контроль качества","Работа с авторами и дизайнерами"],
+    details:[
+      "Фиксируем задачи коммуникации, темы, форматы, роли, этапы подготовки, правила согласования и критерии качества.",
+      "Определяем характер бренда, принципы речи, интонации, словарь и примеры для разных ситуаций.",
+      "Проводим интервью, собираем комментарии специалистов, уточняем термины и проверяем фактическую точность.",
+      "Формируем темы и приоритеты, готовим брифы и распределяем задачи в соответствии с целями компании.",
+      "Редактируем материалы на уровне структуры, аргументации, языка и фактов; проверяем единообразие и готовность к публикации.",
+      "Ставим задачи и сопровождаем работу участников процесса, помогая сохранять общий стандарт."
+    ],
+    samples:["Редакционный регламент: кто инициирует материал, кто даёт фактуру, кто проверяет и кто утверждает.","Редакторский чек-лист: точность, ясность, логика, доказательность, соответствие голосу бренда.","Бриф эксперту: тема, вопросы, необходимые факты, дедлайн и формат итогового материала."],
+    result:"Рабочая редакционная система, понятные правила и предсказуемое качество материалов."
   },
   packaging: {
     number:"05 / 06", title:"Коммерческая упаковка продукта",
-    lead:"Представляем продукт так, чтобы клиенту было понятно, что ему предлагают, в чём ценность решения и почему стоит обратить внимание именно на него.",
-    label:"СОСТАВ РАБОТ",
-    items:["Анализ продукта и конкурентного окружения","Изучение аудитории и её потребностей","Позиционирование, УТП, сообщения и офферы","Структура сайта, лендинга или презентации","Коммерческие тексты и задания дизайнерам"],
-    details:["Разбираем продукт и его окружение, чтобы определить, что именно важно выделить в предложении.","Изучаем запросы и потребности тех, кому адресован продукт.","Формулируем позиционирование, УТП, ключевые сообщения и коммерческие офферы.","Собираем архитектуру страницы или презентации: последовательность смыслов и аргументов.","Подготавливаем тексты и смысловые технические задания для дизайнеров."],
-    result:"Согласованная содержательная основа продукта и готовые тексты для выбранных каналов коммуникации."
-  },
-  editorial: {
-    number:"04 / 06", title:"Редакционная система и внешний главный редактор",
-    lead:"Выстраиваем управляемый редакционный процесс: от правил и Tone of Voice до подготовки материалов, работы с экспертами и контроля качества.",
-    label:"КАК УСТРОЕНА РЕДАКЦИОННАЯ СИСТЕМА",
-    items:["Редакционная политика","Tone of Voice и стандарты коммуникации","Сбор и проверка экспертной фактуры","Статьи, пресс-релизы и корпоративные материалы","Контентные концепции и задания авторам","Редактура, согласование и контроль качества"],
-    details:["Фиксируем цели, принципы, роли и правила подготовки материалов.","Определяем характер речи, принципы, интонации, словарь и примеры коммуникации.","Организуем получение экспертной информации, проверяем факты и уточняем формулировки.","Готовим и редактируем статьи, пресс-релизы и корпоративные материалы.","Разрабатываем концепции и понятные задания для авторов и дизайнеров.","Следим за логикой, точностью, единым голосом и качеством итоговых материалов."],
-    result:"Управляемый редакционный процесс и единое качество коммуникаций."
+    lead:"Собираем результаты исследования, позиционирования и работы с содержанием в цельное представление продукта для клиента. Это не отдельный набор текстов, а связанная коммерческая логика.",
+    label:"ПУТЬ КОММЕРЧЕСКОЙ УПАКОВКИ",
+    items:["Диагностика продукта и исходных материалов","Коммерческая идея и предложение","Сценарий знакомства с продуктом","Структура ключевых носителей","Тексты и аргументация","Передача в дизайн и производство"],
+    details:[
+      "Определяем, что уже есть, чего не хватает и какие материалы нужны для ясного представления продукта.",
+      "Собираем коммерческую идею, ценностное предложение, УТП и аргументы, значимые для покупателя.",
+      "Проектируем путь клиента: какие вопросы возникают на каждом этапе и какую информацию он должен получить.",
+      "Разрабатываем структуру сайта, лендинга, презентации, каталога, буклета или коммерческого предложения.",
+      "Пишем заголовки, описания, блоки преимуществ, ответы на возражения, офферы и другие согласованные тексты.",
+      "Готовим смысловые задания дизайнерам и передаём согласованную систему материалов. Дизайн и размещение выполняются отдельно, если это не включено в объём проекта."
+    ],
+    samples:["Для девелоперского проекта: конкурентный анализ → особенности проекта и локации → позиционирование → офферы → структура лендинга и презентации → тексты и задания дизайнерам.","Для B2B-продукта: задача клиента → предлагаемое решение → сценарии применения → аргументы и подтверждения → коммерческое предложение."],
+    result:"Цельная коммерческая концепция продукта и согласованный комплект структур, сообщений и текстов для выбранных носителей."
   },
   communication: {
-    number:"06 / 06", title:"PR- и коммуникационный аудит",
-    lead:"Исследуем, как компания представляет себя внешней аудитории и как устроена внутренняя работа с информацией.",
-    label:"СОСТАВ РАБОТ",
-    items:["Анализ внешних площадок и корпоративных материалов","Позиционирование и согласованность сообщений","Маршрут обращения клиента","Редакционные и согласовательные процессы","Рекомендации и приоритетный план изменений"],
-    details:["Изучаем, как компания представляет себя на внешних площадках и в корпоративных материалах.","Проверяем, насколько последовательно компания объясняет свою ценность в разных каналах.","Анализируем путь обращения клиента и возможные потери информации.","Изучаем редакционные правила и порядок согласования материалов.","Фиксируем проблемы, формулируем рекомендации и определяем приоритеты изменений."],
-    result:"Карта проблем, рекомендации и проект улучшенной коммуникационной системы."
+    number:"06 / 06", title:"PR и коммуникационная система",
+    lead:"Смотрим на коммуникацию целиком: что компания говорит, кому, через какие каналы, с какой регулярностью и насколько последовательно это работает.",
+    label:"КАРТА КОММУНИКАЦИЙ",
+    items:["Коммуникационный аудит","Аудит каналов и точек контакта","Карта аудиторий и сообщений","PR-направления и экспертная повестка","Маршрут обращения и передача информации","Рекомендации и план изменений"],
+    details:[
+      "Оцениваем корпоративные материалы, публичные сообщения, PR-активности и внутренние процессы подготовки информации.",
+      "Изучаем сайт, презентации, медиа, социальные площадки, рассылки и другие каналы: роль каждого и согласованность между ними.",
+      "Определяем ключевые аудитории, их информационные запросы и сообщения, которые компания должна доносить.",
+      "Выявляем темы и экспертные направления, которые могут стать основой для публикаций, комментариев и отраслевого присутствия. Публикации в СМИ не гарантируются.",
+      "Разбираем путь от первого контакта до ответа компании: где фиксируется запрос, кто отвечает и как передаётся информация.",
+      "Формируем приоритетные рекомендации, последовательность изменений и проектную карту коммуникационной системы."
+    ],
+    samples:["Матрица каналов: аудитория → задача канала → формат → сообщение → ответственный.","PR-карта: экспертная тема → спикер → фактура → подходящие типы площадок → формат комментария или материала.","Схема обращения: точка входа → фиксация запроса → ответственный → следующий шаг → контроль статуса."],
+    result:"Диагностика коммуникаций, карта аудиторий и каналов, рекомендации и приоритетный план развития."
   }
 };
 const voiceData = {
@@ -251,6 +339,7 @@ const voiceData = {
 const order = ["character","principles","intonation","vocabulary","examples"];
 const systemScreen = document.getElementById("system-screen");
 const voiceScreen = document.getElementById("voice-screen");
+const serviceScreen = document.getElementById("service-screen");
 const moduleDrawer = document.getElementById("module-drawer");
 const generalDrawer = document.getElementById("general-drawer");
 const voiceDrawer = document.getElementById("voice-drawer");
@@ -263,6 +352,7 @@ function closeDrawers(){
 function showSystem(){
   closeDrawers();
   voiceScreen.classList.remove("active");
+  serviceScreen.classList.remove("active");
   systemScreen.classList.add("active");
   window.scrollTo(0,0);
 }
@@ -270,6 +360,7 @@ function showVoice(part,detail,itemIndex){
   const data = voiceData[part] || voiceData.character;
   closeDrawers();
   systemScreen.classList.remove("active");
+  serviceScreen.classList.remove("active");
   voiceScreen.classList.add("active");
   const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
   if(part !== "character" || detail || hasItem){
@@ -294,22 +385,22 @@ function showModule(key,itemIndex){
   if(!data){showSystem();return;}
   closeDrawers();
   voiceScreen.classList.remove("active");
-  systemScreen.classList.add("active");
+  systemScreen.classList.remove("active");
+  serviceScreen.classList.add("active");
+  const frame = document.getElementById("service-frame");
   const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
-  const title = hasItem ? data.items[itemIndex] : data.title;
-  const lead = hasItem ? (data.details[itemIndex] || data.lead) : data.lead;
-  moduleDrawer.hidden = false;
-  moduleDrawer.innerHTML =
-    "<div class='drawer-top'><span>" + data.number + " / SYSTEM</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
-    "<h2>" + title + "</h2><p>" + lead + "</p>" +
-    (hasItem ? "<div class='drawer-section'><strong>НАПРАВЛЕНИЕ</strong><p>" + data.title + "</p></div>" : "<div class='drawer-label'>" + (data.label || "СОСТАВ НАПРАВЛЕНИЯ") + "</div>" + listHTML(data.items,"#module/" + key)) +
-    (!hasItem && data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
-    "<a class='drawer-action' href='" + (hasItem ? "#module/" + key : "#system") + "'><span class='arrow'>←</span>" + (hasItem ? "Вернуться к направлению" : "Вернуться к системе") + "</a>";
+  const nodes = data.items.map((item,i)=>({item,i,x:[50,24,76,31,69,50][i%6],y:[22,39,39,70,70,84][i%6]}));
+  const links = nodes.map(n=>"<path class='service-link' d='M500 280 Q"+(500+(n.x*10-500)*.55)+" "+(280+(n.y*5.62-280)*.45)+" "+(n.x*10)+" "+(n.y*5.62)+"'/>").join("");
+  const cards = nodes.map(n=>"<a class='service-node"+(hasItem&&itemIndex===n.i?" selected":"")+"' style='--x:"+n.x+"%;--y:"+n.y+"%' href='#module/"+key+"/item/"+n.i+"'><span class='node-index'>"+String(n.i+1).padStart(2,"0")+"</span><span class='node-name'>"+n.item+"</span><span class='node-dot'></span></a>").join("");
+  const selected = hasItem ? "<aside class='drawer service-drawer'><div class='drawer-top'><span>"+data.number+" / "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР / РАБОЧАЯ МОДЕЛЬ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>В СИСТЕМЕ НАПРАВЛЕНИЯ</strong><p>"+data.title+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К карте направления</a></aside>" : "";
+  frame.innerHTML = "<div class='service-heading'><a href='#system' class='service-back'>← Все направления</a><span class='service-kicker'>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1><p>"+data.lead+"</p></div><div class='service-map'><svg class='service-connections' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'>"+links+"</svg><div class='service-core'><span>СОДЕРЖАТЕЛЬНО</span><strong>"+(key==="research"?"ФАКТЫ":key==="position"?"ЦЕННОСТЬ":key==="content"?"СМЫСЛ":key==="editorial"?"РЕДАКЦИЯ":key==="packaging"?"ПРОДУКТ":"ДИАЛОГ")+"</strong><small>ЦЕНТР НАПРАВЛЕНИЯ</small></div>"+cards+"</div><div class='service-foot'><span>"+(hasItem?"ВЫБРАН ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0"):"ВЫБЕРИТЕ УЗЕЛ, ЧТОБЫ ИЗУЧИТЬ ПОДРОБНОСТИ")+"</span><span>"+data.items.length+" ЭЛЕМЕНТОВ</span></div>"+(!hasItem?"<aside class='drawer service-drawer service-summary'><div class='drawer-top'><span>"+data.number+" / OVERVIEW</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.title+"</h2><p>"+data.lead+"</p><div class='drawer-section'><strong>ЧТО ВХОДИТ</strong><ul>"+data.items.map(x=>"<li>"+x+"</li>").join("")+"</ul></div><div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a></aside>":"")+selected;
+  installCameraControls();
   window.scrollTo(0,0);
 }
 function showGeneral(kind){
   closeDrawers();
   voiceScreen.classList.remove("active");
+  serviceScreen.classList.remove("active");
   systemScreen.classList.add("active");
   generalDrawer.hidden = false;
   const top = "<div class='drawer-top'><span>" + (kind === "projects" ? "PROJECTS / 03" : kind === "contacts" ? "CONTACT / 01" : "ABOUT / 01") + "</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>";
