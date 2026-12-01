@@ -3,7 +3,7 @@ import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.m
 const host = document.getElementById("hero-3d-host");
 if (host) {
   const scene = new THREE.Scene();
-  const camera = new THREE.PerspectiveCamera(32, 1, 0.1, 100);
+  const camera = new THREE.PerspectiveCamera(30, 1, 0.1, 100);
   camera.position.set(0, 0.1, 12.4);
 
   const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:"high-performance" });
@@ -63,33 +63,85 @@ if (host) {
   add(torso,neckGeo,mat.pearl,[0,-.9,.02]);
   torus(torso,.34,.028,mat.champagne,[0,.27,.03]);
 
-  // Precision-machined recorder head.
-  const deck=new THREE.Group();deck.position.set(0,1.1,.12);deck.rotation.set(-.045,-.08,-.025);sculpture.add(deck);
-  rounded(deck,2.92,1.86,.62,.28,mat.pearl,[0,0,0],.075);
-  rounded(deck,2.78,1.72,.13,.23,mat.chrome,[0,0,.34],.04);
-  rounded(deck,2.67,1.61,.12,.2,mat.porcelain,[0,0,.42],.035);
-  rounded(deck,2.02,.91,.05,.12,mat.graphite,[0,.08,.505],.03);
-  rounded(deck,1.94,.83,.035,.1,mat.glass,[0,.08,.54],.02);
-  // Cassette reels with layered machined rings and central hubs.
-  for(const x of [-.55,.55]){
-    add(deck,new THREE.CylinderGeometry(.315,.315,.075,96),mat.champagne,[x,.1,.59],[Math.PI/2,0,0]);
-    torus(deck,.27,.023,mat.chrome,[x,.1,.635]);
-    add(deck,new THREE.CylinderGeometry(.19,.19,.035,72),mat.pearl,[x,.1,.65],[Math.PI/2,0,0]);
-    add(deck,new THREE.CylinderGeometry(.065,.065,.045,48),mat.graphite,[x,.1,.68],[Math.PI/2,0,0]);
-    for(let k=0;k<9;k++){
-      const a=k*Math.PI*2/9;
-      const slot=rounded(deck,.025,.095,.012,.012,mat.chrome,[x+Math.cos(a)*.135,.1+Math.sin(a)*.135,.69],.005);
-      slot.rotation.z=a;
-    }
+  // A period-inspired transparent valve radio receiver, not a modern computer.
+  // The enclosure is optically clear so the mechanical heart remains visible.
+  const deck=new THREE.Group();deck.position.set(0,1.12,.12);deck.rotation.set(-.035,-.08,-.02);sculpture.add(deck);
+  const caseGlass=new THREE.MeshPhysicalMaterial({color:0xd8e9e8,metalness:.08,roughness:.09,transmission:.9,thickness:.22,ior:1.46,transparent:true,opacity:.2,side:THREE.DoubleSide,clearcoat:1,depthWrite:false});
+  const smokedGlass=new THREE.MeshPhysicalMaterial({color:0x78949a,metalness:.22,roughness:.13,transmission:.48,thickness:.16,transparent:true,opacity:.25,side:THREE.DoubleSide,clearcoat:1,depthWrite:false});
+  const brass=new THREE.MeshStandardMaterial({color:0xb99b68,metalness:.82,roughness:.24});
+  const agedBrass=new THREE.MeshStandardMaterial({color:0x776344,metalness:.72,roughness:.34});
+  const bakelite=new THREE.MeshPhysicalMaterial({color:0x283638,metalness:.28,roughness:.24,clearcoat:.65});
+  const warmGlass=new THREE.MeshPhysicalMaterial({color:0xd6b77e,metalness:.08,roughness:.08,transmission:.78,thickness:.12,transparent:true,opacity:.55,clearcoat:1});
+  // Rounded transparent cabinet and its fine brass skeleton.
+  rounded(deck,2.88,1.92,.88,.28,caseGlass,[0,0,0],.055);
+  const framePoints=[
+    [[-1.35,-.84,.49],[1.35,-.84,.49],[1.35,.84,.49],[-1.35,.84,.49],[-1.35,-.84,.49]],
+    [[-1.35,-.84,-.43],[1.35,-.84,-.43],[1.35,.84,-.43],[-1.35,.84,-.43],[-1.35,-.84,-.43]]
+  ];
+  framePoints.forEach(p=>tube(deck,p,.018,brass,96));
+  for(const x of [-1.35,1.35])for(const y of [-.84,.84]){
+    tube(deck,[[x,y,-.43],[x,y,0],[x,y,.49]],.018,brass,24);
+    add(deck,new THREE.SphereGeometry(.045,20,16),brass,[x,y,.51]);
   }
-  tube(deck,[[-.55,.1,.71],[-.28,-.1,.71],[0,-.14,.71],[.28,-.1,.71],[.55,.1,.71]],.012,mat.champagne,64);
-  for(let i=0;i<5;i++) rounded(deck,.19,.075,.065,.03,i===2?mat.champagne:mat.chrome,[-.68+i*.34,-.59,.49],.015);
-  // Fine speaker grille, inset controls, and engraved line.
-  for(let row=0;row<3;row++)for(let col=0;col<12;col++){
-    add(deck,new THREE.CircleGeometry(.012,12),mat.graphite,[-1.12+col*.055,.65+row*.055,.495]);
+  // Internal chassis, hand-wound inductors and old radio components.
+  rounded(deck,2.48,1.54,.08,.12,bakelite,[0,0,-.32],.025);
+  for(let i=0;i<3;i++){
+    const x=-.72+i*.72;
+    add(deck,new THREE.CylinderGeometry(.105,.105,.38,48),warmGlass,[x,.12,-.02],[Math.PI/2,0,0]);
+    torus(deck,.108,.014,brass,[x,.12,.18]);
+    add(deck,new THREE.CylinderGeometry(.018,.018,.29,24),brass,[x,.12,-.02],[Math.PI/2,0,0]);
+    // glowing heater filament and tiny supports inside each glass valve
+    tube(deck,[[x-.035,.12-.1,.19],[x-.035,.12,.19],[x+.035,.12+.1,.19]],.008,mat.glow,20);
+    for(const dx of [-.055,.055])tube(deck,[[x+dx,-.12,-.16],[x+dx,.12,-.16],[x+dx,.28,-.12]],.009,brass,18);
   }
-  rounded(deck,.82,.018,.018,.008,mat.champagne,[0,.78,.5],.004);
-  for(const x of [-1.42,1.42])rounded(deck,.045,1.12,.12,.02,mat.champagne,[x,0,-.02],.012);
+  // Large copper tuning coil on the left, with visible wound turns.
+  const coil=new THREE.Group();coil.position.set(-1.02,-.12,.04);deck.add(coil);
+  add(coil,new THREE.CylinderGeometry(.22,.22,.48,48),mat.graphite,[0,0,0],[Math.PI/2,0,0]);
+  for(let i=0;i<19;i++){
+    const y=-.22+i*.024;
+    torus(coil,.225,.012,i%3===0?brass:agedBrass,[0,y,0],[Math.PI/2,0,0]);
+  }
+  // Capacitor plates and a ceramic resistor bank on the right.
+  const capacitor=new THREE.Group();capacitor.position.set(.98,-.14,.02);deck.add(capacitor);
+  for(let i=0;i<7;i++){
+    const x=-.18+i*.06;
+    rounded(capacitor,.018,.46,.18,.008,i%2?mat.chrome:brass,[x,0,0],.003);
+  }
+  for(let i=0;i<4;i++){
+    const x=.38+i*.12;
+    rounded(deck,.07,.28,.08,.025,mat.porcelain,[x,-.2,.12],.015);
+    for(let j=0;j<3;j++)rounded(deck,.012,.055,.012,.004,agedBrass,[x,-.26+j*.055,.17],.002);
+  }
+  // Front tuning scale: warm illuminated glass, fine frequency marks, no digital display.
+  rounded(deck,1.72,.34,.035,.07,smokedGlass,[0,.57,.49],.012);
+  rounded(deck,1.58,.22,.012,.04,warmGlass,[0,.57,.515],.008);
+  for(let i=0;i<31;i++){
+    const x=-.72+i*.048;
+    const h=i%5===0?.09:.042;
+    rounded(deck,.009,h,.009,.003,brass,[x,.57,.53],.002);
+  }
+  const needle=rounded(deck,.018,.18,.018,.006,mat.champagne,[.22,.57,.545],.004);
+  needle.rotation.z=.08;
+  // Two tactile bakelite tuning knobs on the front lower edge.
+  for(const x of [-.92,.92]){
+    add(deck,new THREE.CylinderGeometry(.16,.18,.13,64),brass,[x,-.62,.52],[Math.PI/2,0,0]);
+    add(deck,new THREE.CylinderGeometry(.13,.14,.15,64),bakelite,[x,-.62,.6],[Math.PI/2,0,0]);
+    torus(deck,.125,.012,brass,[x,-.62,.68]);
+    add(deck,new THREE.SphereGeometry(.018,12,10),mat.pearl,[x,-.62,.69]);
+  }
+  // Art-deco speaker grille, delicately etched into the lower left panel.
+  for(let row=0;row<5;row++)for(let col=0;col<15;col++){
+    const x=-.62+col*.045,y=-.22+row*.045;
+    add(deck,new THREE.SphereGeometry(.009,10,8),agedBrass,[x,y,.505]);
+  }
+  // Fine silk-covered wiring makes the inner construction legible.
+  tube(deck,[[-.72,-.12,.02],[-.48,-.32,.16],[-.22,-.24,.2],[.1,-.22,.12],[.42,-.2,.18]],.012,mat.champagne,64);
+  tube(deck,[[.72,.12,-.08],[.52,.34,-.12],[.28,.36,-.12],[.12,.2,-.08]],.009,mat.glow,48);
+  // A second, lightly tinted side pane gives the enclosure depth without hiding its contents.
+  rounded(deck,2.72,1.78,.025,.24,smokedGlass,[0,0,-.45],.012);
+  for(const x of [-1.18,1.18])for(const y of [-.67,.67]){
+    add(deck,new THREE.CylinderGeometry(.035,.035,.045,24),brass,[x,y,.54],[Math.PI/2,0,0]);
+  }
 
   // Magnetic tape unfolds into two flowing, translucent sculptural membranes.
   const ribbonGroup=new THREE.Group();sculpture.add(ribbonGroup);
