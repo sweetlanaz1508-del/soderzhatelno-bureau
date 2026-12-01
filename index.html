@@ -255,6 +255,13 @@ button{cursor:pointer}
 .hero-zoom{position:absolute;z-index:8;left:51%;bottom:7%;display:flex;gap:7px;transform:translateX(-50%)}
 .hero-zoom button{width:30px;height:30px;border:1px solid #a9bdc2;border-radius:50%;background:#f4f8f8c9;color:#53666e;font-size:17px;line-height:1;backdrop-filter:blur(8px);pointer-events:auto;transition:background .2s,border-color .2s}
 .hero-zoom button:hover{background:#fff;border-color:#6d9ca7}
+.hero-model-note{position:absolute;z-index:8;left:51%;bottom:12.2%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:4px;min-width:210px;padding:9px 16px;border:1px solid #b8c9cc70;border-radius:5px;background:#f5f9f9a8;backdrop-filter:blur(12px);color:#53666e;text-align:center;pointer-events:none;box-shadow:0 8px 28px #6e879018}
+.hero-model-note .hero-model-index{font:7px "Space Mono",monospace;letter-spacing:.14em;color:#82969b}
+.hero-model-note strong{font-size:12px;font-weight:500;letter-spacing:-.02em}
+.hero-model-note small{font-size:8px;color:#788b90}
+#hero-3d-host canvas{cursor:grab}
+@media(max-width:720px){.hero-model-note{display:none}.hero-zoom{bottom:39%;right:6%}}
+
 @media(max-width:720px){
  #system-screen{place-items:stretch}
  #system-frame{width:100vw;height:100svh;max-height:none;aspect-ratio:auto}
