@@ -187,12 +187,12 @@ if (host) {
 
   let zoom=12.8,targetZoom=12.8,dragging=false,lastX=0,lastY=0,rx=0,ry=0,targetX=0,targetY=0;
   const canvas=renderer.domElement;
-  const resize=()=>{const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
+  let mobileLayout=false;\n  const resize=()=>{const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;mobileLayout=w/h<.8;if(!dragging){zoom=targetZoom=mobileLayout?19.2:12.8;}camera.aspect=w/h;camera.position.z=zoom;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
   const down=e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;canvas.setPointerCapture(e.pointerId)};
   const move=e=>{if(!dragging)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.005;lastX=e.clientX;lastY=e.clientY};
   const up=()=>dragging=false;
-  const wheel=e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.006,8.2,17.5)};
+  const wheel=e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.006,mobileLayout?13.5:8.2,mobileLayout?25:17.5)};
   canvas.addEventListener("pointerdown",down);canvas.addEventListener("pointermove",move);canvas.addEventListener("pointerup",up);canvas.addEventListener("pointercancel",up);canvas.addEventListener("wheel",wheel,{passive:false});
   const reduced=window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clock=new THREE.Clock();let raf=0,alive=true;
@@ -216,8 +216,8 @@ if (host) {
   controls.innerHTML='<button type="button" aria-label="Приблизить объект">+</button><button type="button" aria-label="Отдалить объект">−</button>';
   host.appendChild(controls);
   const [plus,minus]=controls.querySelectorAll("button");
-  plus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom-1.3,8.2,17.5));
-  minus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom+1.3,8.2,17.5));
+  plus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom-1.3,mobileLayout?13.5:8.2,mobileLayout?25:17.5));
+  minus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom+1.3,mobileLayout?13.5:8.2,mobileLayout?25:17.5));
 
   window.addEventListener("beforeunload",()=>{alive=false;cancelAnimationFrame(raf);observer.disconnect();renderer.dispose()},{once:true});
 }
