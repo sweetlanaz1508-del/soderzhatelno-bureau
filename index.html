@@ -161,6 +161,57 @@ button{cursor:pointer}
  .service-bottom-label{left:14%;bottom:2%;font-size:7px}
 }
 
+
+/* Rebuilt service direction stage: separated typography and sculptural 3D objects */
+.service-frame{background:radial-gradient(ellipse at 54% 52%,#182018 0%,#0a0d0a 38%,#050505 76%);overflow:hidden}
+.service-frame:before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:5.5% 9.8%;mask-image:radial-gradient(ellipse at 55% 52%,#000 0%,transparent 78%)}
+.service-stage-head{position:absolute;z-index:7;left:4.5%;top:7%;width:min(32%,440px);pointer-events:none}
+.service-stage-head .service-back{pointer-events:auto;display:inline-block;color:var(--lime);font:10px var(--mono);letter-spacing:.08em;margin-bottom:30px}
+.service-stage-head .service-kicker{font:9px var(--mono);letter-spacing:.13em;color:#a4a99b}
+.service-stage-head h1{font-size:clamp(25px,3.05vw,48px);font-weight:300;line-height:1.05;letter-spacing:-.065em;margin:14px 0 13px;max-width:430px}
+.service-stage-head p{font-size:clamp(11px,.9vw,13px);line-height:1.65;color:#aaa;max-width:365px;margin:0}
+.service-art{position:absolute;z-index:2;left:25%;top:13%;width:62%;height:76%;display:grid;place-items:center;perspective:1300px;pointer-events:none}
+.service-model{width:100%;height:100%;overflow:visible;pointer-events:none;filter:drop-shadow(0 30px 50px #000b)}
+.service-model .model-rotor{transform-box:fill-box;transform-origin:center;animation:modelRotate 32s linear infinite}
+.service-model .model-float{animation:modelFloat 7s ease-in-out infinite}
+.service-model .model-float.delay{animation-delay:-3.5s}
+.service-model .model-glow{animation:glowPulse 4.5s ease-in-out infinite}
+.service-model .model-dash{stroke-dasharray:4 12;animation:modelDash 24s linear infinite}
+@keyframes modelRotate{to{transform:rotate(360deg)}}
+@keyframes modelFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+@keyframes glowPulse{50%{opacity:.35}}
+@keyframes modelDash{to{stroke-dashoffset:-180}}
+.service-hotspots{position:absolute;z-index:5;inset:0}
+.service-hotspot{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;transform:translate(-50%,-50%);border:1px solid #d8ff3590;border-radius:50%;background:#0b100bd9;box-shadow:0 0 0 5px #d8ff3510,0 0 22px #d8ff3525;display:grid;place-items:center;transition:transform .3s,background .3s,box-shadow .3s}
+.service-hotspot:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
+.service-hotspot:hover,.service-hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.28);background:#d8ff3525;box-shadow:0 0 0 9px #d8ff3512,0 0 30px #d8ff3560;outline:none}
+.service-hotspot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.service-stage-foot{position:absolute;z-index:6;left:4.5%;right:4.5%;bottom:4%;display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff25;padding-top:12px;color:#888;font:8px var(--mono);letter-spacing:.1em}
+.service-drawer{position:absolute;z-index:9;left:auto;right:3.5%;top:14%;width:min(29%,390px);height:72%;padding:22px 20px;border:1px solid #ffffff45;border-radius:9px;background:linear-gradient(145deg,#101410f7,#050705fa);box-shadow:0 20px 70px #000c;backdrop-filter:blur(22px);overflow:auto}
+.service-drawer h2{font-size:clamp(20px,1.7vw,28px);font-weight:300;line-height:1.1;letter-spacing:-.05em;margin:24px 0 14px}
+.service-drawer p{font-size:clamp(11px,.78vw,13px);line-height:1.65;color:#d0d0ca}
+.service-drawer .drawer-section{margin-top:18px;padding-top:14px;border-top:1px solid #ffffff27}
+.service-drawer .drawer-section strong{display:block;color:#a8ad9e;font:9px var(--mono);letter-spacing:.1em;margin-bottom:8px}
+.service-drawer .drawer-action{margin-top:auto;padding-top:24px}
+.service-stage-nav{position:absolute;z-index:7;right:4.5%;top:7%;display:flex;gap:18px;font:9px var(--mono);color:#999;letter-spacing:.08em}
+.service-stage-nav a:hover{color:var(--lime)}
+@media(max-width:720px){
+ .service-frame{height:auto;min-height:100svh;overflow:auto;display:block}
+ .service-stage-head{position:relative;left:auto;top:auto;width:auto;padding:24px 22px 0}
+ .service-stage-head .service-back{margin-bottom:20px}
+ .service-stage-head h1{font-size:32px;max-width:90%}
+ .service-stage-head p{font-size:13px;max-width:90%}
+ .service-stage-nav{display:none}
+ .service-art{position:relative;left:auto;top:auto;width:100%;height:440px;margin:0 auto}
+ .service-hotspots{position:absolute;inset:0}
+ .service-hotspot{width:27px;height:27px}
+ .service-stage-foot{position:relative;left:auto;right:auto;bottom:auto;margin:0 22px 22px}
+ .service-drawer{position:fixed;left:auto;right:3vw;top:50%;transform:translateY(-50%);width:min(88vw,380px);height:auto;max-height:80svh;padding:20px 18px}
+ .service-drawer h2{font-size:25px}
+ .service-drawer p{font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){.service-model .model-rotor,.service-model .model-float,.service-model .model-glow,.service-model .model-dash{animation:none!important}}
+
 </style>
 </head>
 <body>
@@ -477,39 +528,31 @@ function serviceScene(key){
  };
  return start+(scenes[key]||scenes.research)+"</svg>";
 }
+function serviceModelMarkup(key){
+ const commonStart = "<svg class='service-model' viewBox='0 0 900 620' role='img' aria-label='Объёмная интерактивная модель направления'><defs><linearGradient id='metalA' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#f2f1df'/><stop offset='.38' stop-color='#78816d'/><stop offset='1' stop-color='#20291e'/></linearGradient><linearGradient id='metalB' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#d8ff65'/><stop offset='.5' stop-color='#718b3e'/><stop offset='1' stop-color='#182315'/></linearGradient><linearGradient id='glass' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#d8ff35' stop-opacity='.55'/><stop offset='.45' stop-color='#9dbb70' stop-opacity='.12'/><stop offset='1' stop-color='#fff' stop-opacity='.04'/></linearGradient><radialGradient id='coreGlow'><stop stop-color='#d8ff35' stop-opacity='.34'/><stop offset='1' stop-color='#d8ff35' stop-opacity='0'/></radialGradient><filter id='softGlow' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='18'/></filter></defs><ellipse cx='470' cy='330' rx='300' ry='210' fill='url(#coreGlow)' filter='url(#softGlow)'/>";
+ const commonEnd = "<g class='model-rotor' fill='none' stroke='#d8ff35' stroke-opacity='.42'><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(-24 470 310)' stroke-width='1.2'/><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(32 470 310)' stroke-width='1' stroke-dasharray='3 12'/><circle cx='470' cy='310' r='250' stroke-opacity='.2' stroke-dasharray='2 14'/></g><g fill='#d8ff35'><circle cx='120' cy='220' r='4'/><circle cx='740' cy='130' r='3'/><circle cx='770' cy='430' r='4'/></g></svg>";
+ const models = {
+ research: "<g class='model-float'><path d='M455 115 585 190 585 340 455 415 325 340 325 190Z' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><path d='M455 115 455 265 325 340M455 265 585 190M455 265 585 340' fill='none' stroke='#e7f2cf' stroke-opacity='.6'/><path d='M455 265 520 303 520 378 455 415 390 378 390 303Z' fill='url(#metalB)' stroke='#d8ff35'/><path d='M455 265 455 340 390 378M455 340 520 303M455 340 520 378' fill='none' stroke='#f2f4e8' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35' stroke-opacity='.65'><path d='M200 205 260 170 320 205 260 240Z'/><path d='M200 205V275L260 310V240Z' fill='#303b2a'/><path d='M260 240 320 205V275L260 310Z' fill='#6b795c'/><path d='M625 400 685 365 745 400 685 435Z'/><path d='M625 400V470L685 505V435Z' fill='#303b2a'/><path d='M685 435 745 400V470L685 505Z' fill='#6b795c'/></g>",
+ position: "<g class='model-float'><path d='M465 105 640 205 465 305 290 205Z' fill='url(#metalA)' stroke='#e6edda' stroke-opacity='.8'/><path d='M290 205 465 305V485L290 385Z' fill='#34402d' stroke='#d8ff35' stroke-opacity='.7'/><path d='M465 305 640 205V385L465 485Z' fill='url(#metalB)' stroke='#d8ff35' stroke-opacity='.8'/><path d='M465 105V305' stroke='#fff' stroke-opacity='.55'/><path d='M375 205 465 257 555 205' fill='none' stroke='#fff' stroke-opacity='.55'/></g><g class='model-float delay'><path d='M465 185 535 225 465 265 395 225Z' fill='#d8ff35' fill-opacity='.2' stroke='#d8ff35'/><path d='M395 225V305L465 345V265Z' fill='#647a42' fill-opacity='.8' stroke='#d8ff35'/><path d='M465 265 535 225V305L465 345Z' fill='#182218' stroke='#d8ff35'/></g>",
+ content: "<g class='model-float' stroke='#d8ff35' stroke-width='1.4'><path d='M280 160 480 75 680 160 480 245Z' fill='url(#metalA)'/><path d='M280 160V390L480 480V245Z' fill='#273326'/><path d='M480 245 680 160V390L480 480Z' fill='url(#metalB)'/><path d='M335 205 480 143 625 205 480 267Z' fill='url(#glass)'/><path d='M335 205V365L480 430V267Z' fill='#172119' fill-opacity='.85'/><path d='M480 267 625 205V365L480 430Z' fill='#829b59' fill-opacity='.45'/></g><g class='model-float delay' fill='none' stroke='#f0f2e7' stroke-opacity='.7'><path d='M335 205 480 267 625 205M480 267V430'/><path d='M365 305 480 355 595 305' stroke-dasharray='4 8'/><path d='M365 345 480 395 595 345' stroke-dasharray='4 8'/></g>",
+ editorial: "<g class='model-rotor' fill='none' stroke='#d8ff35'><circle cx='465' cy='305' r='220' stroke-opacity='.35' stroke-width='2'/><circle cx='465' cy='305' r='170' stroke-opacity='.65' stroke-dasharray='3 10'/><circle cx='465' cy='305' r='115' stroke-opacity='.35'/></g><g class='model-float'><path d='M465 130 575 193 575 320 465 383 355 320 355 193Z' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><path d='M465 130V256L355 320M465 256 575 193M465 256 575 320' fill='none' stroke='#fff' stroke-opacity='.65'/><path d='M465 225 520 257 520 321 465 353 410 321 410 257Z' fill='url(#metalB)' stroke='#e8f2d8'/><path d='M465 225V289L410 321M465 289 520 257M465 289 520 321' fill='none' stroke='#fff' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35'><path d='M195 295 245 266 295 295 245 324Z'/><path d='M195 295V355L245 384V324Z' fill='#263124'/><path d='M245 324 295 295V355L245 384Z' fill='#758367'/><path d='M635 165 685 136 735 165 685 194Z'/><path d='M635 165V225L685 254V194Z' fill='#263124'/><path d='M685 194 735 165V225L685 254Z' fill='#758367'/></g>",
+ packaging: "<g class='model-float'><path d='M455 95 665 215 455 335 245 215Z' fill='url(#metalA)' stroke='#e8eedc' stroke-width='2'/><path d='M245 215 455 335V535L245 415Z' fill='#263326' stroke='#d8ff35' stroke-width='1.5'/><path d='M455 335 665 215V415L455 535Z' fill='url(#metalB)' stroke='#d8ff35' stroke-width='1.5'/><path d='M455 95V335M350 275 455 335 560 275' fill='none' stroke='#fff' stroke-opacity='.7'/><path d='M455 335V535' stroke='#fff' stroke-opacity='.3'/></g><g class='model-float delay' fill='none' stroke='#d8ff35' stroke-width='1.5'><path d='M245 215 455 95 665 215 665 415 455 535 245 415Z'/><path d='M315 255 455 175 595 255M315 365 455 445 595 365' stroke-opacity='.55'/><path d='M455 175V445' stroke-opacity='.5'/></g>",
+ communication: "<g class='model-float'><circle cx='465' cy='305' r='95' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><circle cx='465' cy='305' r='58' fill='url(#metalB)' stroke='#eaf2d8'/><circle cx='465' cy='305' r='20' fill='#d8ff35' class='model-glow'/></g><g class='model-rotor' fill='none' stroke='#d8ff35' stroke-width='2'><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(28 465 305)'/><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(-28 465 305)'/><ellipse cx='465' cy='305' rx='220' ry='220' stroke-opacity='.35' stroke-dasharray='3 12'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35' stroke-width='1.5'><path d='M465 45 520 77 520 141 465 173 410 141 410 77Z'/><path d='M705 185 760 217 760 281 705 313 650 281 650 217Z'/><path d='M655 390 710 422 710 486 655 518 600 486 600 422Z'/><path d='M275 390 330 422 330 486 275 518 220 486 220 422Z'/><path d='M225 185 280 217 280 281 225 313 170 281 170 217Z'/><path d='M465 445 520 477 520 541 465 573 410 541 410 477Z'/></g>"
+ };
+ return commonStart+(models[key]||models.research)+commonEnd;
+}
 function showModule(key,itemIndex){
-  const data = moduleData[key];
-  if(!data){showSystem();return;}
-  closeDrawers();
-  voiceScreen.classList.remove("active");
-  systemScreen.classList.remove("active");
-  serviceScreen.classList.add("active");
-  const frame = document.getElementById("service-frame");
-  const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
-  const spots = [[40.8,12.8,13.7,18.6],[21.9,25.3,13.0,23.0],[65.2,31.0,12.0,19.4],[24.2,57.7,12.8,19.0],[56.2,58.4,12.8,19.2],[72.5,62.0,10.0,16.0]];
-  const hotspots = data.items.map((item,i)=>{
-    const p=spots[i]||[43,76,13,16];
-    return "<a class='hotspot' style='left:"+p[0]+"%;top:"+p[1]+"%;width:"+p[2]+"%;height:"+p[3]+"%' href='#module/"+key+"/item/"+i+"'><span>"+item+"</span></a>";
-  }).join("");
-  const selected = hasItem
-    ? "<aside class='drawer voice-drawer service-voice-drawer'><div class='drawer-top'><span>"+data.number+" / ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР / РАБОЧАЯ МОДЕЛЬ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>НАПРАВЛЕНИЕ</strong><p>"+data.title+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К визуальной модели</a></aside>"
-    : "";
-  const previous = Object.keys(moduleData);
-  const currentIndex = previous.indexOf(key);
-  frame.innerHTML =
-    "<img class='visual-image' src='https://www.dropbox.com/scl/fi/gr1eg6z0pz0k65cahq5nz/.png?rlkey=y0nlp718qayqzzghz3hjbxtct&raw=1' alt='Общая визуальная модель бюро — единая композиция для всех направлений' width='1672' height='941' draggable='false'>" +
-    "<svg class='spatial-network' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'><path class='link' d='M455 105 Q500 160 665 185 T740 345 Q630 410 500 440 T335 350 Q280 270 345 185 Z'/><path class='link alt' d='M110 410 Q210 280 345 185 T500 280 T665 185 Q820 210 900 420'/><path class='link' d='M345 185 Q420 275 500 280 T665 185 M335 350 Q420 390 500 440 T665 345'/><circle class='signal' cx='500' cy='280' r='9'/><circle class='signal' cx='500' cy='280' r='9' style='animation-delay:2s'/><circle class='node' cx='455' cy='105' r='2.8'/><circle class='node' cx='345' cy='185' r='2.8'/><circle class='node' cx='665' cy='185' r='2.8'/><circle class='node' cx='335' cy='350' r='2.8'/><circle class='node' cx='665' cy='345' r='2.8'/><circle class='node' cx='500' cy='440' r='2.8'/></svg>" +
-    "<div class='orbit-system' aria-hidden='true'><i class='orbit'></i><i class='orbit'></i><i class='orbit'></i><i class='satellite'></i></div>" +
-    "<div class='service-title-overlay'><span>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1></div>" +
-    "<a class='hotspot' style='left:2%;top:2.5%;width:16%;height:5.5%' href='#system' aria-label='На главную'><span>На главную</span></a>" +
-    "<a class='hotspot' style='left:78%;top:3.6%;width:4%;height:3.4%' href='#projects' aria-label='Проекты'><span>Проекты</span></a><a class='hotspot' style='left:84%;top:3.6%;width:3.5%;height:3.4%' href='#about' aria-label='О бюро'><span>О бюро</span></a><a class='hotspot' style='left:89.3%;top:3.6%;width:3.7%;height:3.4%' href='#contacts' aria-label='Контакты'><span>Контакты</span></a>" +
-    hotspots +
-    "<a class='hotspot service-step' style='left:91.2%;top:19.4%;width:2%;height:4.4%' href='#module/"+key+"/item/"+((hasItem?(itemIndex-1+data.items.length):data.items.length-1)%data.items.length)+"' aria-label='Предыдущий элемент'><span>Предыдущий элемент</span></a>" +
-    "<a class='hotspot service-step' style='left:94.2%;top:19.4%;width:2%;height:4.4%' href='#module/"+key+"/item/"+((hasItem?(itemIndex+1):0)%data.items.length)+"' aria-label='Следующий элемент'><span>Следующий элемент</span></a>" +
-    "<a class='hotspot' style='left:2.3%;top:89.7%;width:9%;height:5.1%' href='#system' aria-label='Вернуться к системе'><span>Вернуться к системе</span></a>" +
-    "<div class='service-bottom-label'>"+(hasItem?String(itemIndex+1).padStart(2,"0")+" / ":"")+data.items.length+" ЭЛЕМЕНТОВ · ВЫБЕРИТЕ УЗЕЛ НА МОДЕЛИ</div>" + selected;
-  installCameraControls();
-  window.scrollTo(0,0);
+ const data=moduleData[key];
+ if(!data){showSystem();return;}
+ closeDrawers();voiceScreen.classList.remove("active");systemScreen.classList.remove("active");serviceScreen.classList.add("active");
+ const frame=document.getElementById("service-frame");
+ const hasItem=Number.isInteger(itemIndex)&&itemIndex>=0&&itemIndex<data.items.length;
+ const spots=[[50,23],[29,37],[72,36],[29,66],[69,68],[50,83]];
+ const hotspots=data.items.map((item,i)=>"<a class='service-hotspot' style='--x:"+spots[i%6][0]+"%;--y:"+spots[i%6][1]+"%' href='#module/"+key+"/item/"+i+"'><span>"+item+"</span></a>").join("");
+ const selected=hasItem?"<aside class='service-drawer drawer'><div class='drawer-top'><span>"+data.number+" / ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР РАБОТЫ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>РЕЗУЛЬТАТ НАПРАВЛЕНИЯ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К объёмной модели</a></aside>":"";
+ const nav="<nav class='service-stage-nav'><a href='#projects'>ПРОЕКТЫ</a><a href='#about'>О БЮРО</a><a href='#contacts'>КОНТАКТЫ</a></nav>";
+ frame.innerHTML="<header class='service-stage-head'><a class='service-back' href='#system'>← ВСЯ СИСТЕМА</a><div class='service-kicker'>"+data.number+" / НАПРАВЛЕНИЕ БЮРО</div><h1>"+data.title+"</h1><p>"+data.lead+"</p></header>"+nav+"<div class='service-art'>"+serviceModelMarkup(key)+"</div><div class='service-hotspots'>"+hotspots+"</div><div class='service-stage-foot'><span>"+data.items.length+" РАБОЧИХ ЭЛЕМЕНТОВ</span><span>ВЫБЕРИТЕ СВЕТЯЩУЮСЯ ТОЧКУ НА МОДЕЛИ</span><span>СОДЕРЖАТЕЛЬНО / 2026</span></div>"+selected;
+ installCameraControls();window.scrollTo(0,0);
 }
 function showGeneral(kind){
   closeDrawers();
