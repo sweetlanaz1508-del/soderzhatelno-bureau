@@ -745,8 +745,8 @@ function initMaterials(){
 }
 const mat=(c)=>new THREE.MeshStandardMaterial({color:c,metalness:.72,roughness:.28});
 function mesh(parent,geo,material,pos=[0,0,0],rot=[0,0,0]){const o=new THREE.Mesh(geo,material);o.position.set(...pos);o.rotation.set(...rot);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
-function torus(parent,r,t,material,rot=[0,0,0],pos=[0,0,0],scale=[1,1,1]){const o=mesh(parent,new THREE.TorusGeometry(r,t,12,80),material,pos,rot);o.scale.set(...scale);return o}
-function sphere(parent,r,material,pos){return mesh(parent,new THREE.SphereGeometry(r,24,18),material,pos)}
+function torus(parent,r,t,material,rot=[0,0,0],pos=[0,0,0],scale=[1,1,1]){const o=mesh(parent,new THREE.TorusGeometry(r,t,24,144),material,pos,rot);o.scale.set(...scale);return o}
+function sphere(parent,r,material,pos){return mesh(parent,new THREE.SphereGeometry(r,48,32),material,pos)}
 function box(parent,sz,material,pos,rot){return mesh(parent,new THREE.BoxGeometry(...sz),material,pos,rot)}
 function line(parent,a,b,material=warmMetal,r=.018){const curve=new THREE.LineCurve3(new THREE.Vector3(...a),new THREE.Vector3(...b));return mesh(parent,new THREE.TubeGeometry(curve,12,r,5,false),material)}
 const descriptions={
@@ -760,30 +760,119 @@ communication:["06 / СЕТЬ КОНТАКТОВ","Коммуникационн�
 function buildModel(key){
  const root=new THREE.Group(),outer=new THREE.Group(),middle=new THREE.Group(),inner=new THREE.Group();
  root.add(outer,middle,inner);
- // Outer shell: precision cage, sculptural rings and orbiting modules.
- torus(outer,2.65,.035,chrome,[.7,.25,.15],[0,0,0],[1,.72,1]);
- torus(outer,2.42,.018,warmMetal,[1.12,.35,.2],[0,0,0],[1,.82,1]);
- torus(outer,2.85,.012,chrome,[.3,.8,.1],[0,0,0],[1,.66,1]);
- for(let i=0;i<8;i++){const a=i*Math.PI/4;const p=[Math.cos(a)*2.45,Math.sin(a)*1.7,Math.sin(a*2)*.45];sphere(outer,i%3===0?.105:.055,i%3===0?glow:chrome,p);line(outer,[Math.cos(a)*2.15,Math.sin(a)*1.48,0],p, i%3===0?warmMetal:darkMetal,.012)}
- // Different middle structure per bureau discipline.
+ const addTube=(group,points,r,material,segments=48)=>{
+  const curve=new THREE.CatmullRomCurve3(points.map(p=>new THREE.Vector3(...p)));
+  return mesh(group,new THREE.TubeGeometry(curve,segments,r,10,false),material);
+ };
+ const roundedPlate=(group,w,h,depth,material,pos=[0,0,0],rot=[0,0,0],radius=.12)=>{
+  const x=w/2,y=h/2,r=Math.min(radius,x*.45,y*.45),shape=new THREE.Shape();
+  shape.moveTo(-x+r,-y);shape.lineTo(x-r,-y);shape.quadraticCurveTo(x,-y,x,-y+r);
+  shape.lineTo(x,y-r);shape.quadraticCurveTo(x,y,x-r,y);shape.lineTo(-x+r,y);
+  shape.quadraticCurveTo(-x,y,-x,y-r);shape.lineTo(-x,-y+r);shape.quadraticCurveTo(-x,-y,-x+r,-y);
+  const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:4,steps:1,bevelSize:.035,bevelThickness:.035,curveSegments:16});
+  return mesh(group,geo,material,pos,rot);
+ };
+ const gear=(group,r,teeth,depth,material,pos=[0,0,0])=>{
+  const shape=new THREE.Shape();
+  for(let i=0;i<teeth*4;i++){
+   const angle=i/(teeth*4)*Math.PI*2-Math.PI/2;
+   const k=i%4,rr=r*(k===1||k===2?1:.88),x=Math.cos(angle)*rr,y=Math.sin(angle)*rr;
+   if(i===0)shape.moveTo(x,y);else shape.lineTo(x,y);
+  }
+  shape.closePath();
+  const geo=new THREE.ExtrudeGeometry(shape,{depth,bevelEnabled:true,bevelSegments:3,bevelSize:.035,bevelThickness:.035,curveSegments:4});
+  return mesh(group,geo,material,[pos[0],pos[1],pos[2]-depth/2]);
+ };
+ const crystal=(group,r,material,pos=[0,0,0],detail=2)=>{
+  const o=mesh(group,new THREE.IcosahedronGeometry(r,detail),material,pos);
+  o.material=material.clone();o.material.flatShading=true;o.material.needsUpdate=true;
+  return o;
+ };
+ const contourDisc=(group,radius,level,material)=>{
+  const seg=112,rad=18,positions=[],indices=[];
+  for(let j=0;j<=rad;j++){
+   const rr=radius*j/rad;
+   for(let i=0;i<=seg;i++){
+    const a=i/seg*Math.PI*2;
+    const wave=Math.sin(a*3+level*.55)*.09+Math.cos(a*5-level*.8)*.045+Math.sin(rr*3.1+level)*.055;
+    positions.push(Math.cos(a)*rr,Math.sin(a)*rr,level*.17+wave*(rr/radius));
+   }
+  }
+  for(let j=0;j<rad;j++)for(let i=0;i<seg;i++){const n=j*(seg+1)+i;indices.push(n,n+1,n+seg+1,n+1,n+seg+2,n+seg+1)}
+  const geo=new THREE.BufferGeometry();geo.setAttribute("position",new THREE.Float32BufferAttribute(positions,3));geo.setIndex(indices);geo.computeVertexNormals();
+  const matl=material.clone();matl.side=THREE.DoubleSide;matl.transparent=true;matl.opacity=.82;
+  return mesh(group,geo,matl);
+ };
+ // Each direction is a distinct object with its own silhouette and construction.
  if(key==="research"){
-  for(let i=0;i<5;i++){let a=i*Math.PI*2/5;const g=new THREE.Group();g.position.set(Math.cos(a)*1.2,Math.sin(a)*.85,0);g.rotation.z=a;middle.add(g);sphere(g,.34,i%2?glass:chrome,[0,0,0]);torus(g,.48,.025,warmMetal,[.7,.2,0]);}
+  // A layered topographic specimen: market terrain, evidence strata and a precision lens.
+  for(let i=0;i<5;i++)contourDisc(outer,2.28-i*.22,i, i%2?warmMetal:chrome);
+  for(let i=0;i<9;i++){const a=i*Math.PI*2/9,r=1.8+(i%3)*.12;const p=[Math.cos(a)*r,Math.sin(a)*r,.52+Math.sin(a*3)*.12];sphere(outer,.075,i%3?chrome:glow,p)}
+  torus(outer,2.38,.022,warmMetal,[.08,.15,.05],[0,0,-.02]);
+  // Middle: a magnifying optic suspended above the terrain.
+  const lens=mesh(middle,new THREE.CylinderGeometry(.82,.82,.12,96,1,true),glass,[0,0,.4],[Math.PI/2,0,0]);
+  torus(middle,.86,.065,chrome,[Math.PI/2,0,0],[0,0,.4]);
+  addTube(middle,[[.58,-.58,.38],[1.05,-1.05,.32],[1.5,-1.48,.2]],.12,warmMetal,36);
+  for(let i=0;i<4;i++){const a=i*Math.PI/2;addTube(middle,[[Math.cos(a)*.28,Math.sin(a)*.28,.55],[Math.cos(a)*1.5,Math.sin(a)*1.5,.18]],.012,glow,28)}
+  // Inner: the evidence core and its measured reference points.
+  crystal(inner,.72,chrome,[0,0,.12],3);torus(inner,.98,.035,warmMetal,[.3,.5,.2]);
+  for(let i=0;i<7;i++){const a=i*Math.PI*2/7;const p=[Math.cos(a)*1.22,Math.sin(a)*1.22,.15];sphere(inner,.095,glow,p);addTube(inner,[[0,0,.12],p],.012,chrome,24)}
  }else if(key==="position"){
-  torus(middle,1.55,.16,chrome,[.25,.7,.1],[0,0,0],[1,.72,1]);torus(middle,1.18,.055,warmMetal,[1.15,.2,.4]);sphere(middle,.76,glass,[0,0,0]);sphere(middle,.36,glow,[0,0,.08]);for(let i=0;i<9;i++){let a=i*Math.PI*2/9;line(middle,[Math.cos(a)*2.05,Math.sin(a)*1.45,-.1],[0,0,0],warmMetal,.014)}
+  // A cut optical prism: many competing planes resolve into one clear axis.
+  crystal(outer,2.25,chrome,[0,0,0],2);
+  const wire=new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.28,2));
+  mesh(outer,wire,new THREE.LineBasicMaterial({color:0xffad42,transparent:true,opacity:.7}));
+  torus(outer,2.5,.025,warmMetal,[.55,.15,.3]);
+  for(let i=0;i<12;i++){const a=i*Math.PI/6;const p=[Math.cos(a)*2.35,Math.sin(a)*2.35,.2*Math.sin(a*2)];sphere(outer,.055,glow,p)}
+  crystal(middle,1.38,glass,[0,0,0],2);
+  const axis=mesh(middle,new THREE.CylinderGeometry(.045,.045,3.8,24),warmMetal,[0,0,0],[Math.PI/2,0,0]);
+  torus(middle,1.58,.045,chrome,[.2,.7,.1]);torus(middle,1.08,.025,glow,[.9,.3,.2]);
+  crystal(inner,.68,glow,[0,0,0],2);
+  for(let i=0;i<6;i++){const a=i*Math.PI/3;addTube(inner,[[0,0,0],[Math.cos(a)*1.3,Math.sin(a)*1.3,.1]],.018,chrome,30);sphere(inner,.1,warmMetal,[Math.cos(a)*1.3,Math.sin(a)*1.3,.1])}
  }else if(key==="content"){
-  for(let i=0;i<7;i++){let y=(i-3)*.34;box(middle,[2.25,.18,1.42],i%2?glass:chrome,[0,y,-y*.18],[.04,(i-3)*.025,.03]);}
-  torus(middle,1.65,.035,warmMetal,[.25,.3,.2],[0,0,.3],[1,.7,1]);
+  // A stack of individually machined editorial sheets and folded page layers.
+  for(let i=0;i<7;i++){
+   const w=2.55-i*.12,h=1.72-i*.09,z=(i-3)*.22;
+   roundedPlate(outer,w,h,.09,i%2?glass:chrome,[0,0,z],[.04,(i-3)*.018,.035],.14);
+   for(let j=0;j<3;j++)roundedPlate(outer,w*.48,h*.045,.025,j===0?warmMetal:darkMetal,[-w*.22,-h*.22+j*.22,z+.12],[0,0,.035],.025);
+  }
+  // Middle: the information hierarchy opens like a layered book.
+  for(let i=0;i<5;i++){const x=(i-2)*.42;roundedPlate(middle,1.12,2.12,.08,i%2?chrome:warmMetal,[x,0,(2-Math.abs(i))*-.12],[0,0,(i-2)*-.12],.1)}
+  addTube(middle,[[-1.35,-1.05,.4],[0,-1.25,.65],[1.35,-1.05,.4]],.025,glow);
+  roundedPlate(inner,1.55,2.18,.12,glass,[0,0,0],[0,0,-.08],.12);
+  for(let i=0;i<6;i++)roundedPlate(inner,.92,.055,.035,i===0?glow:chrome,[-.08,.72-i*.24,.09],[0,0,-.08],.02);
  }else if(key==="editorial"){
-  for(let i=0;i<4;i++){let a=i*Math.PI/2;torus(middle,.72,.12,i%2?chrome:warmMetal,[.65,a,.3],[Math.cos(a)*1.12,Math.sin(a)*1.12,0]);}
-  sphere(middle,.62,glass,[0,0,0]);sphere(middle,.25,glow,[0,0,.1]);torus(middle,1.9,.025,chrome,[.4,.3,.8]);
+  // A precision editorial mechanism: interlocking gears, shafts and a central flywheel.
+  gear(outer,1.55,18,.3,chrome,[-.58,.28,0]);gear(outer,1.08,12,.26,warmMetal,[.95,-.58,.16]);gear(outer,.76,10,.22,chrome,[.92,.98,-.12]);
+  torus(outer,2.25,.025,warmMetal,[.35,.6,.1]);
+  for(const p of [[-.58,.28,.22],[.95,-.58,.34],[.92,.98,.06]]){cylinder: mesh(outer,new THREE.CylinderGeometry(.13,.13,.42,48),darkMetal,[p[0],p[1],p[2]],[Math.PI/2,0,0]);sphere(outer,.19,glow,[p[0],p[1],p[2]+.25])}
+  gear(middle,1.5,20,.34,warmMetal,[0,0,0]);gear(middle,.72,12,.3,chrome,[0,0,.22]);
+  torus(middle,1.82,.035,chrome,[.5,.25,.3]);
+  gear(inner,.92,16,.3,chrome,[0,0,0]);sphere(inner,.38,glow,[0,0,.18]);torus(inner,1.12,.035,warmMetal,[.4,.8,.2]);
  }else if(key==="packaging"){
-  torus(middle,1.48,.18,chrome,[.55,.3,.2],[0,0,0],[1,.82,1]);torus(middle,1.12,.11,glass,[1.05,.25,.5],[0,0,0],[1,.8,1]);torus(middle,.72,.075,warmMetal,[.3,.8,.15]);sphere(middle,.42,glow,[0,0,0]);
+  // A premium product pack: formed body, lid seam, shoulder and ribbon-like band.
+  roundedPlate(outer,2.8,2.05,.92,darkMetal,[0,0,-.46],[.08,-.1,.06],.2);
+  roundedPlate(outer,2.88,2.1,.18,chrome,[0,0,.06],[.08,-.1,.06],.2);
+  roundedPlate(outer,2.92,.12,.14,warmMetal,[0,.82,.18],[.08,-.1,.06],.04);
+  addTube(outer,[[-1.42,-.92,.18],[-.9,-.2,.3],[0,.05,.42],[.9,-.2,.3],[1.42,-.92,.18]],.075,warmMetal,72);
+  torus(outer,.28,.045,glow,[0,0,0],[0,.05,.58]);
+  roundedPlate(middle,2.28,1.62,.22,glass,[0,0,0],[.12,.08,.05],.16);
+  roundedPlate(middle,1.9,.12,.1,warmMetal,[0,.58,.15],[.12,.08,.05],.04);
+  addTube(middle,[[-1.05,-.65,.24],[0,-.95,.3],[1.05,-.65,.24]],.05,chrome,56);
+  crystal(inner,.92,glow,[0,0,.15],2);
+  torus(inner,1.25,.055,chrome,[.5,.2,.4]);
  }else{
-  sphere(middle,.58,glass,[0,0,0]);sphere(middle,.24,glow,[0,0,0]);const pts=[];for(let i=0;i<10;i++){let a=i*Math.PI*2/10;let p=[Math.cos(a)*1.85,Math.sin(a)*1.38,Math.sin(a*3)*.4];pts.push(p);sphere(middle,.13,i%3?chrome:glow,p);line(middle,p,[0,0,0],warmMetal,.022)}for(let i=0;i<pts.length;i++)line(middle,pts[i],pts[(i+3)%pts.length],chrome,.012);
+  // A communication constellation: branching fibre-optic paths between weighted nodes.
+  const pts=[];
+  for(let i=0;i<12;i++){const a=i*Math.PI*2/12,r=1.65+(i%3)*.22;pts.push([Math.cos(a)*r,Math.sin(a)*r,Math.sin(a*2)*.48])}
+  for(let i=0;i<pts.length;i++){sphere(outer,i%4===0?.19:.105,i%4===0?glow:chrome,pts[i]);addTube(outer,[pts[i],pts[(i+1)%pts.length]],.025,warmMetal,20);if(i%2===0)addTube(outer,[pts[i],[0,0,0]],.018,chrome,30)}
+  torus(outer,2.22,.025,chrome,[.45,.25,.1]);
+  const branches=[[[-1.5,0,0],[-.7,.55,.2],[0,0,0],[.8,.65,.3],[1.55,.2,.1]],[[-1.2,-1,.2],[-.55,-.45,.15],[0,0,0],[.55,-.55,.2],[1.35,-1,.35]],[[0,1.7,.1],[0,.8,.2],[0,0,0],[0,-.8,.1],[0,-1.7,.3]]];
+  branches.forEach((p,i)=>addTube(middle,p,.07,i===1?warmMetal:chrome,80));
+  for(let i=0;i<9;i++){const a=i*Math.PI*2/9;const p=[Math.cos(a)*1.1,Math.sin(a)*1.1,.15];sphere(middle,.13,glow,p)}
+  crystal(inner,.52,glass,[0,0,0],2);
+  for(let i=0;i<8;i++){const a=i*Math.PI/4;const p=[Math.cos(a)*1.25,Math.sin(a)*1.25,.1];addTube(inner,[[0,0,0],p],.025,warmMetal,32);sphere(inner,.12,glow,p)}
  }
- // Inner detail is revealed only when the camera moves through the shell.
- torus(inner,.88,.055,chrome,[.6,.2,.3]);torus(inner,.62,.035,warmMetal,[1.1,.5,.2]);sphere(inner,.38,glass,[0,0,0]);sphere(inner,.19,glow,[0,0,.05]);
- for(let i=0;i<6;i++){let a=i*Math.PI/3;const p=[Math.cos(a)*.95,Math.sin(a)*.95,.1];sphere(inner,.075,glow,p);line(inner,[0,0,0],p,chrome,.012)}
  middle.visible=false;inner.visible=false;
  return {root,outer,middle,inner};
 }
@@ -795,8 +884,8 @@ async function mount(host,key){
  initMaterials();
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080706,.035);
  const camera=new THREE.PerspectiveCamera(38,1,.1,80);camera.position.set(0,0,9.2);
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:"low-power"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.25));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
  renderer.setClearColor(0x000000,0);host.replaceChildren(renderer.domElement);
  const {root,outer,middle,inner}=buildModel(key);scene.add(root);
  scene.add(new THREE.HemisphereLight(0xdce7f4,0x291608,1.8));
