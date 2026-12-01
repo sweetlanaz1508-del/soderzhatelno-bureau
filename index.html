@@ -22,8 +22,19 @@ button{cursor:pointer}
 .screen.active{display:grid;animation:screenIn .5s ease both}
 @keyframes screenIn{from{opacity:.72}to{opacity:1}}
 .visual-frame{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;background:#050505;isolation:isolate}
-.visual-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;transition:transform .38s cubic-bezier(.2,.75,.2,1),filter .38s ease;transform-origin:var(--focus-x,50%) var(--focus-y,50%)}
-.visual-frame.zoomed .visual-image{transform:scale(1.28);filter:brightness(.72)}
+.visual-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s ease;transform-origin:var(--focus-x,50%) var(--focus-y,50%);transform:perspective(1100px) translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) scale(var(--camera-zoom,1))}
+.visual-frame.zoomed .visual-image{filter:brightness(.72)}
+.orbit-system{position:absolute;z-index:2;left:50%;top:49%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.7;mix-blend-mode:screen}
+.orbit-system .orbit{position:absolute;inset:0;border:1px solid #d8ff3560;border-radius:50%;box-shadow:0 0 16px #d8ff3510;animation:orbitSpin 24s linear infinite}
+.orbit-system .orbit:nth-child(2){inset:9%;transform:rotateX(68deg) rotateZ(25deg);border-style:dashed;animation:orbitReverse 31s linear infinite}
+.orbit-system .orbit:nth-child(3){inset:18%;transform:rotateY(66deg) rotateZ(-25deg);border-color:#fff5;animation:orbitSpin 18s linear infinite}
+.orbit-system:before,.orbit-system:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);transform:translate(-50%,-50%)}
+.orbit-system:after{width:4px;height:4px;background:#fff;animation:corePulse 2.6s ease-in-out infinite}
+.orbit-system .satellite{position:absolute;left:50%;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;transform:translateX(-50%);animation:satellitePulse 3s ease-in-out infinite}
+@keyframes orbitSpin{to{rotate:360deg}}@keyframes orbitReverse{to{rotate:-360deg}}@keyframes corePulse{50%{opacity:.35;scale:.55}}@keyframes satellitePulse{50%{box-shadow:0 0 22px 5px #d8ff3580}}
+.visual-frame .hotspot{transition:background .35s,border-color .35s,box-shadow .35s}.visual-frame .hotspot:hover{background:#d8ff3510;box-shadow:0 0 28px #d8ff3528,inset 0 0 18px #d8ff350c}
+.screen.active{animation:screenIn .85s cubic-bezier(.16,1,.3,1) both}
+@keyframes screenIn{from{opacity:0;transform:scale(.965);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 .hero-value{position:absolute;z-index:3;left:2.4%;top:64.2%;width:23%;margin:0;color:#d0d0d0;font-size:clamp(8px,.68vw,11px);line-height:1.4;letter-spacing:-.01em;pointer-events:none;text-shadow:0 1px 8px #000}.hero-value span,.hero-value strong{display:block}.hero-value span{color:#999}.hero-value strong{margin-top:2px;font-weight:500;color:#eee}
 .hotspot{position:absolute;z-index:4;display:block;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;text-decoration:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .hotspot:hover,.hotspot:focus-visible{border-color:#d8ff35b8;box-shadow:0 0 0 1px #d8ff3533,0 0 22px #d8ff3533;background:#d8ff3508}
@@ -69,7 +80,7 @@ button{cursor:pointer}
 <main id="app">
   <section class="screen active" id="system-screen" aria-label="Цифровая система бюро">
     <div class="visual-frame" id="system-frame">
-      <img class="visual-image" src="https://www.dropbox.com/scl/fi/b3r8kh83mn86gg8i4kj6a/.png?rlkey=6yuuemka2nn2zrzm35uzf9xqi&raw=1" alt="Футуристическая система содержания бренда — оригинальный визуал главной страницы" width="1672" height="941" fetchpriority="high" draggable="false"><p class="hero-value"><span>Редакционно-коммуникационное бюро</span><strong>Помогаем бизнесу точно объяснять свою ценность.</strong></p>
+      <img class="visual-image" src="https://www.dropbox.com/scl/fi/b3r8kh83mn86gg8i4kj6a/.png?rlkey=6yuuemka2nn2zrzm35uzf9xqi&raw=1" alt="Футуристическая система содержания бренда — оригинальный визуал главной страницы" width="1672" height="941" fetchpriority="high" draggable="false"><div class="orbit-system" aria-hidden="true"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i><i class="satellite"></i></div><p class="hero-value"><span>Редакционно-коммуникационное бюро</span><strong>Помогаем бизнесу точно объяснять свою ценность.</strong></p>
       <a class="hotspot" style="left:2.2%;top:2.4%;width:16%;height:5.2%" href="#system" aria-label="На главную"><span>На главную</span></a>
       <a class="hotspot" style="left:78.0%;top:3.5%;width:4.0%;height:3.4%" href="#projects" aria-label="Проекты"><span>Проекты</span></a>
       <a class="hotspot" style="left:83.9%;top:3.5%;width:3.5%;height:3.4%" href="#about" aria-label="О бюро"><span>О бюро</span></a>
@@ -78,6 +89,7 @@ button{cursor:pointer}
       <a class="hotspot" style="left:27.4%;top:26%;width:11.4%;height:14.8%" href="#module/position" data-zoom data-x="34" data-y="37" aria-label="Позиционирование"><span>Позиционирование</span></a>
       <a class="hotspot" style="left:26.9%;top:52.8%;width:11.6%;height:16.1%" href="#module/content" data-zoom data-x="34" data-y="60" aria-label="Содержание"><span>Содержание</span></a>
       <a class="hotspot" style="left:60.1%;top:22.3%;width:13.8%;height:14.6%" href="#voice/character" data-zoom data-x="66" data-y="32" aria-label="Tone of Voice"><span>Tone of Voice</span></a>
+      <a class="hotspot" style="left:42.5%;top:42.5%;width:14.0%;height:12.0%" href="#module/editorial" data-zoom data-x="50" data-y="49" aria-label="Редакционная система и внешний главный редактор"><span>Редакционная система</span></a>
       <a class="hotspot" style="left:59.8%;top:53.8%;width:11.8%;height:20.0%" href="#module/packaging" data-zoom data-x="66" data-y="63" aria-label="Упаковка"><span>Упаковка</span></a>
       <a class="hotspot" style="left:42.7%;top:65.9%;width:13.8%;height:15.7%" href="#module/communication" data-zoom data-x="50" data-y="73" aria-label="Коммуникация"><span>Коммуникация</span></a>
       <a class="hotspot" style="left:2.3%;top:68.8%;width:18.2%;height:8.0%" href="#module/research" data-zoom data-x="11" data-y="73" aria-label="Исследовать модель"><span>Исследовать модель</span></a>
@@ -95,7 +107,7 @@ button{cursor:pointer}
 
   <section class="screen" id="voice-screen" aria-label="Цифровая модель Tone of Voice">
     <div class="visual-frame" id="voice-frame">
-      <img class="visual-image" src="https://www.dropbox.com/scl/fi/gr1eg6z0pz0k65cahq5nz/.png?rlkey=y0nlp718qayqzzghz3hjbxtct&raw=1" alt="Цифровой голос бренда — оригинальный визуал направления Tone of Voice" width="1672" height="941" loading="eager" draggable="false">
+      <img class="visual-image" src="https://www.dropbox.com/scl/fi/gr1eg6z0pz0k65cahq5nz/.png?rlkey=y0nlp718qayqzzghz3hjbxtct&raw=1" alt="Цифровой голос бренда — оригинальный визуал направления Tone of Voice" width="1672" height="941" loading="eager" draggable="false"><div class="orbit-system" aria-hidden="true"><i class="orbit"></i><i class="orbit"></i><i class="orbit"></i><i class="satellite"></i></div>
       <a class="hotspot" style="left:2%;top:2.5%;width:16%;height:5.5%" href="#system" aria-label="На главную"><span>На главную</span></a>
       <a class="hotspot" style="left:78.0%;top:3.6%;width:4.0%;height:3.4%" href="#projects" aria-label="Проекты"><span>Проекты</span></a>
       <a class="hotspot" style="left:84.0%;top:3.6%;width:3.5%;height:3.4%" href="#about" aria-label="О бюро"><span>О бюро</span></a>
@@ -147,6 +159,14 @@ const moduleData = {
     details:["Разбираем продукт и его окружение, чтобы определить, что именно важно выделить в предложении.","Изучаем запросы и потребности тех, кому адресован продукт.","Формулируем позиционирование, УТП, ключевые сообщения и коммерческие офферы.","Собираем архитектуру страницы или презентации: последовательность смыслов и аргументов.","Подготавливаем тексты и смысловые технические задания для дизайнеров."],
     result:"Согласованная содержательная основа продукта и готовые тексты для выбранных каналов коммуникации."
   },
+  editorial: {
+    number:"04 / 06", title:"Редакционная система и внешний главный редактор",
+    lead:"Выстраиваем управляемый редакционный процесс: от правил и Tone of Voice до подготовки материалов, работы с экспертами и контроля качества.",
+    label:"КАК УСТРОЕНА РЕДАКЦИОННАЯ СИСТЕМА",
+    items:["Редакционная политика","Tone of Voice и стандарты коммуникации","Сбор и проверка экспертной фактуры","Статьи, пресс-релизы и корпоративные материалы","Контентные концепции и задания авторам","Редактура, согласование и контроль качества"],
+    details:["Фиксируем цели, принципы, роли и правила подготовки материалов.","Определяем характер речи, принципы, интонации, словарь и примеры коммуникации.","Организуем получение экспертной информации, проверяем факты и уточняем формулировки.","Готовим и редактируем статьи, пресс-релизы и корпоративные материалы.","Разрабатываем концепции и понятные задания для авторов и дизайнеров.","Следим за логикой, точностью, единым голосом и качеством итоговых материалов."],
+    result:"Управляемый редакционный процесс и единое качество коммуникаций."
+  },
   communication: {
     number:"06 / 06", title:"PR- и коммуникационный аудит",
     lead:"Исследуем, как компания представляет себя внешней аудитории и как устроена внутренняя работа с информацией.",
@@ -162,6 +182,7 @@ const voiceData = {
     lead:"Определяем личность бренда и ключевые качества, которые должны считываться в его материалах и общении с аудиторией.",
     items:["Ценности и характер","Ключевые качества","Экспертность и открытость","Единый образ в коммуникации"],
     details:["Фиксируем качества, которые формируют личность бренда.","Определяем характеристики, которые должны считываться в его материалах.","Собираем баланс экспертности, открытости и других качеств, важных для бренда.","Проверяем, чтобы характер проявлялся последовательно в разных форматах."],
+    samples:["Например: интеллектуальный, точный, спокойный, открытый к диалогу.","В тексте чувствуется компетентность, но нет высокомерия и назидательности.","Сложное объясняем простым языком, не упрощая смысл.","Один характер сохраняется в презентации, письме, статье и разговоре."],
     detail:"Характер бренда становится ориентиром для редакционной политики, авторов, редакторов и внешних подрядчиков.",
     result:"Понятный ориентир для авторов, редакторов, маркетинга и внешних подрядчиков."
   },
@@ -170,6 +191,7 @@ const voiceData = {
     lead:"Фиксируем правила, которые помогают компании говорить последовательно и точно в разных каналах и ситуациях.",
     items:["Ясность и точность","Уважение к аудитории","Проверяемая фактура","Без пустых обещаний и штампов"],
     details:["Формулируем мысль понятно и без лишней сложности.","Учитываем знания, вопросы и контекст аудитории.","Опираемся на проверенную информацию и экспертные данные.","Исключаем неподтверждённые обещания, клише и пустые формулировки."],
+    samples:["Вместо длинного вводного абзаца — коротко называем задачу, решение и пользу для читателя.","Не говорим с аудиторией свысока: объясняем термин, если без него нельзя обойтись.","Любое число, характеристика или обещание сопровождаются проверяемым основанием.","Вместо «лучший продукт на рынке» — конкретное отличие, которое можно подтвердить."],
     detail:"Принципы речи закрепляются в редакционной политике и стандартах коммуникации компании.",
     result:"Редакционные правила и стандарты коммуникации."
   },
@@ -178,6 +200,7 @@ const voiceData = {
     lead:"Описываем, как бренд звучит в разных обстоятельствах: объясняет, убеждает, поддерживает, отвечает на вопросы и говорит о сложном.",
     items:["Экспертная и аргументированная","Спокойная и уверенная","Живая и доброжелательная","Адаптация к ситуации и каналу"],
     details:["Используем факты, объяснения и понятную аргументацию.","Сохраняем уверенность без давления и категоричности.","Поддерживаем человеческий, внимательный тон общения.","Соотносим интонацию с ситуацией, задачей и каналом коммуникации."],
+    samples:["Экспертное объяснение: «Разберём, из каких этапов складывается решение и почему каждый важен».","Уверенная подача: «Вот состав работ, сроки и результат, который вы получите».","Доброжелательный ответ: «Спасибо за вопрос. Покажем на примере, как это работает».","Для пресс-релиза — точная деловая интонация; для письма клиенту — более личная и спокойная."],
     detail:"Интонационные ориентиры помогают говорить о сложных вещах, убеждать, поддерживать и отвечать на вопросы без потери характера бренда.",
     result:"Ориентиры для выбора интонации без потери узнаваемого характера."
   },
@@ -186,6 +209,7 @@ const voiceData = {
     lead:"Собираем рабочий словарь бренда: предпочтительные формулировки, термины и слова, от которых лучше отказаться.",
     items:["Слова и выражения бренда","Предпочтительные формулировки","Нежелательные слова и клише","Термины и примеры замен"],
     details:["Собираем характерные для бренда слова и устойчивые выражения.","Фиксируем точные формулировки, которые стоит использовать.","Отмечаем слова, клише и обороты, которые размывают смысл или не подходят бренду.","Собираем терминологию и показываем, чем заменить неудачные выражения."],
+    samples:["Рабочие слова: «решение», «система», «экспертиза», «результат» — если они точно описывают продукт.","Предпочтительно: «помогаем разобраться» вместо «осуществляем комплексное сопровождение».","Исключаем «уникальный», «революционный», «номер один», если это нельзя доказать.","Термин «внедрение» не используем, если речь пока идёт только о проектировании."],
     detail:"Словарь помогает разным авторам и сотрудникам использовать общие слова и понятия в текстах и клиентских коммуникациях.",
     result:"Общий словарь для текстов, презентаций, публикаций и клиентских коммуникаций."
   },
@@ -194,6 +218,7 @@ const voiceData = {
     lead:"Проверяем голос бренда на практике и показываем, как принципы работают в реальных форматах.",
     items:["Заголовки и описания продукта","Письма клиентам","Статьи и пресс-релизы","Публикации и ответы на вопросы"],
     details:["Проверяем, как голос бренда работает в коротких и коммерчески важных формулировках.","Показываем, как бренд обращается к клиенту в личной коммуникации.","Применяем стандарты к экспертным материалам и PR-текстам.","Проверяем узнаваемость голоса в регулярных каналах и ответах аудитории."],
+    samples:["Заголовок: «Коммерческая упаковка продукта: от анализа до готовых текстов».","Письмо: «Подготовили структуру и тексты. Ниже — логика решения и вопросы для согласования».","Статья начинается с проблемы отрасли, затем раскрывает факты, позицию эксперта и вывод.","Ответ: «Уточним задачу и предложим состав работ после короткого разговора»."],
     detail:"Примеры коммуникации превращают правила Tone of Voice в практический ориентир для команды.",
     result:"Примеры, по которым команда может самостоятельно поддерживать единый стандарт речи."
   }
@@ -232,6 +257,7 @@ function showVoice(part,detail,itemIndex){
       "<h2>" + title + "</h2><p>" + lead + "</p>" +
       (hasItem ? "" : "<div class='drawer-label'>" + label + "</div>" + listHTML(data.items,"#voice/" + part)) +
       (hasItem ? "<div class='drawer-section'><strong>ЧАСТЬ ЕДИНОЙ СИСТЕМЫ</strong><p>Этот элемент работает вместе с остальными компонентами Tone of Voice и помогает поддерживать единый стандарт коммуникации.</p></div>" : "") +
+      (hasItem && data.samples && data.samples[itemIndex] ? "<div class='drawer-section'><strong>ПРИМЕР / ДЕМОНСТРАЦИЯ</strong><p>" + data.samples[itemIndex] + "</p></div>" : "") +
       (detail && data.detail ? "<div class='drawer-section'><strong>КАК ПРИМЕНЯЕТСЯ</strong><p>" + data.detail + "</p></div>" : "") +
       (!hasItem && data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
       "<a class='drawer-action' href='#voice/" + part + "'><span class='arrow'>←</span>Вернуться к модели</a>";
@@ -338,6 +364,31 @@ document.addEventListener("click",function(event){
     location.hash = target;
   },420);
 });
+function installCameraControls(){
+  document.querySelectorAll(".visual-frame").forEach(frame=>{
+    if(frame.dataset.cameraReady)return;frame.dataset.cameraReady="1";
+    let zoom=1,targetZoom=1,px=0,py=0,targetX=0,targetY=0,raf=0;
+    const reduced=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function paint(){
+      zoom+=(targetZoom-zoom)*.14;px+=(targetX-px)*.08;py+=(targetY-py)*.08;
+      frame.style.setProperty("--camera-zoom",zoom.toFixed(3));frame.style.setProperty("--parallax-x",px.toFixed(2)+"px");frame.style.setProperty("--parallax-y",py.toFixed(2)+"px");
+      if(Math.abs(targetZoom-zoom)>.002||Math.abs(targetX-px)>.08||Math.abs(targetY-py)>.08)raf=requestAnimationFrame(paint);else raf=0;
+    }
+    const animate=()=>{if(!raf)raf=requestAnimationFrame(paint);};
+    frame.addEventListener("wheel",event=>{
+      if(event.ctrlKey)return;event.preventDefault();const r=frame.getBoundingClientRect();
+      frame.style.setProperty("--focus-x",((event.clientX-r.left)/r.width*100)+"%");frame.style.setProperty("--focus-y",((event.clientY-r.top)/r.height*100)+"%");
+      targetZoom=Math.max(1,Math.min(2.35,targetZoom*Math.exp(-event.deltaY*.0012)));frame.classList.toggle("zoomed",targetZoom>1.03);animate();
+    },{passive:false});
+    frame.addEventListener("pointermove",event=>{
+      if(reduced||event.pointerType==="touch"||targetZoom>1.08)return;const r=frame.getBoundingClientRect();
+      targetX=((event.clientX-r.left)/r.width-.5)*-9;targetY=((event.clientY-r.top)/r.height-.5)*-7;animate();
+    });
+    frame.addEventListener("pointerleave",()=>{targetX=0;targetY=0;animate();});
+    frame.addEventListener("dblclick",event=>{if(event.target.closest("a,button"))return;targetZoom=1;frame.classList.remove("zoomed");animate();});
+  });
+}
+installCameraControls();
 window.addEventListener("hashchange",renderRoute);
 renderRoute();
 </script>
