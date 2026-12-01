@@ -736,8 +736,21 @@ window.mountService3D=(host,key)=>{
  const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);let t=clock.getElapsedTime();if(!down)ty+=.0014;rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;model.rotation.set(rx+Math.sin(t*.2)*.035,ry,Math.sin(t*.17)*.03);camera.position.z+=(targetZoom-camera.position.z)*.08;amberLight.intensity=92+Math.sin(t*1.2)*12;dust.rotation.y=t*.01;renderer.render(scene,camera);};animate();
  active.set(host,()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();el.removeEventListener("pointerdown",pd);el.removeEventListener("pointermove",pm);el.removeEventListener("pointerup",pu);el.removeEventListener("pointercancel",pu);el.removeEventListener("wheel",wh);scene.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});renderer.dispose();el.remove();});
 };
-const host=document.querySelector("#service-frame #service-3d-host");
-if(host)window.mountService3D(host,document.querySelector("#service-frame").dataset.serviceKey||"research");
+
+function bootServiceScene(){
+ const host=document.querySelector("#service-frame #service-3d-host");
+ const frame=document.querySelector("#service-frame");
+ if(host&&frame&&window.mountService3D){
+  if(host.dataset.mountedKey===frame.dataset.serviceKey)return;
+  host.dataset.mountedKey=frame.dataset.serviceKey||"research";
+  window.mountService3D(host,host.dataset.mountedKey);
+ }
+}
+window.addEventListener("hashchange",()=>requestAnimationFrame(bootServiceScene));
+const observer=new MutationObserver(()=>bootServiceScene());
+observer.observe(document.getElementById("service-frame")||document.body,{childList:true,subtree:true});
+bootServiceScene();
+
 </script>
 
 </body>
