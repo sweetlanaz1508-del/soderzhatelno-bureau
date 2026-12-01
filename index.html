@@ -212,6 +212,17 @@ button{cursor:pointer}
 }
 @media(prefers-reduced-motion:reduce){.service-model .model-rotor,.service-model .model-float,.service-model .model-glow,.service-model .model-dash{animation:none!important}}
 
+
+.service-art{pointer-events:none;z-index:3}
+.service-3d-host{position:absolute;inset:0;pointer-events:auto;touch-action:none;cursor:grab}
+.service-3d-host:active{cursor:grabbing}
+.service-3d-host canvas{display:block;width:100%;height:100%;outline:none}
+.service-model{display:none!important}
+.service-hotspots{pointer-events:none}
+.service-hotspot{pointer-events:auto}
+.service-stage-head,.service-stage-nav,.service-stage-foot,.service-drawer{z-index:8}
+.service-hotspots{z-index:7}
+@media(max-width:720px){.service-art{height:440px}.service-3d-host{inset:0}}
 </style>
 </head>
 <body>
@@ -551,8 +562,8 @@ function showModule(key,itemIndex){
  const hotspots=data.items.map((item,i)=>"<a class='service-hotspot' style='--x:"+spots[i%6][0]+"%;--y:"+spots[i%6][1]+"%' href='#module/"+key+"/item/"+i+"'><span>"+item+"</span></a>").join("");
  const selected=hasItem?"<aside class='service-drawer drawer'><div class='drawer-top'><span>"+data.number+" / ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР РАБОТЫ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>РЕЗУЛЬТАТ НАПРАВЛЕНИЯ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К объёмной модели</a></aside>":"";
  const nav="<nav class='service-stage-nav'><a href='#projects'>ПРОЕКТЫ</a><a href='#about'>О БЮРО</a><a href='#contacts'>КОНТАКТЫ</a></nav>";
- frame.innerHTML="<header class='service-stage-head'><a class='service-back' href='#system'>← ВСЯ СИСТЕМА</a><div class='service-kicker'>"+data.number+" / НАПРАВЛЕНИЕ БЮРО</div><h1>"+data.title+"</h1><p>"+data.lead+"</p></header>"+nav+"<div class='service-art'>"+serviceModelMarkup(key)+"</div><div class='service-hotspots'>"+hotspots+"</div><div class='service-stage-foot'><span>"+data.items.length+" РАБОЧИХ ЭЛЕМЕНТОВ</span><span>ВЫБЕРИТЕ СВЕТЯЩУЮСЯ ТОЧКУ НА МОДЕЛИ</span><span>СОДЕРЖАТЕЛЬНО / 2026</span></div>"+selected;
- installCameraControls();window.scrollTo(0,0);
+ frame.innerHTML="<header class='service-stage-head'><a class='service-back' href='#system'>← ВСЯ СИСТЕМА</a><div class='service-kicker'>"+data.number+" / НАПРАВЛЕНИЕ БЮРО</div><h1>"+data.title+"</h1><p>"+data.lead+"</p></header>"+nav+"<div class='service-art'><div class='service-3d-host' id='service-3d-host' aria-label='Интерактивная трёхмерная модель'></div></div><div class='service-hotspots'>"+hotspots+"</div><div class='service-stage-foot'><span>"+data.items.length+" РАБОЧИХ ЭЛЕМЕНТОВ</span><span>ВЫБЕРИТЕ СВЕТЯЩУЮСЯ ТОЧКУ НА МОДЕЛИ</span><span>СОДЕРЖАТЕЛЬНО / 2026</span></div>"+selected;
+ frame.dataset.serviceKey=key;if(window.mountService3D)window.mountService3D(frame.querySelector('#service-3d-host'),key);installCameraControls();window.scrollTo(0,0);
 }
 function showGeneral(kind){
   closeDrawers();
