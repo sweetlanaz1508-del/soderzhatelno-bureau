@@ -821,7 +821,7 @@ function buildModel(key){
   // A cut optical prism: many competing planes resolve into one clear axis.
   crystal(outer,2.25,chrome,[0,0,0],2);
   const wire=new THREE.EdgesGeometry(new THREE.IcosahedronGeometry(2.28,2));
-  mesh(outer,wire,new THREE.LineBasicMaterial({color:0xffad42,transparent:true,opacity:.7}));
+  outer.add(new THREE.LineSegments(wire,new THREE.LineBasicMaterial({color:0xffad42,transparent:true,opacity:.7})));
   torus(outer,2.5,.025,warmMetal,[.55,.15,.3]);
   for(let i=0;i<12;i++){const a=i*Math.PI/6;const p=[Math.cos(a)*2.35,Math.sin(a)*2.35,.2*Math.sin(a*2)];sphere(outer,.055,glow,p)}
   crystal(middle,1.38,glass,[0,0,0],2);
@@ -845,7 +845,7 @@ function buildModel(key){
   // A precision editorial mechanism: interlocking gears, shafts and a central flywheel.
   gear(outer,1.55,18,.3,chrome,[-.58,.28,0]);gear(outer,1.08,12,.26,warmMetal,[.95,-.58,.16]);gear(outer,.76,10,.22,chrome,[.92,.98,-.12]);
   torus(outer,2.25,.025,warmMetal,[.35,.6,.1]);
-  for(const p of [[-.58,.28,.22],[.95,-.58,.34],[.92,.98,.06]]){cylinder: mesh(outer,new THREE.CylinderGeometry(.13,.13,.42,48),darkMetal,[p[0],p[1],p[2]],[Math.PI/2,0,0]);sphere(outer,.19,glow,[p[0],p[1],p[2]+.25])}
+  for(const p of [[-.58,.28,.22],[.95,-.58,.34],[.92,.98,.06]]){mesh(outer,new THREE.CylinderGeometry(.13,.13,.42,48),darkMetal,[p[0],p[1],p[2]],[Math.PI/2,0,0]);sphere(outer,.19,glow,[p[0],p[1],p[2]+.25])}
   gear(middle,1.5,20,.34,warmMetal,[0,0,0]);gear(middle,.72,12,.3,chrome,[0,0,.22]);
   torus(middle,1.82,.035,chrome,[.5,.25,.3]);
   gear(inner,.92,16,.3,chrome,[0,0,0]);sphere(inner,.38,glow,[0,0,.18]);torus(inner,1.12,.035,warmMetal,[.4,.8,.2]);
