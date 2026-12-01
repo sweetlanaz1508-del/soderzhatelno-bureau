@@ -94,7 +94,7 @@ button{cursor:pointer}
 @media(prefers-reduced-motion:reduce){.spatial-network .link,.spatial-network .node,.spatial-network .signal{animation:none!important}}
 
 
-.service-art{position:absolute;inset:15% 5% 5%;display:grid;place-items:center;opacity:.94;pointer-events:none}.scene-svg{width:min(84%,980px);height:100%;overflow:visible;filter:drop-shadow(0 0 28px #d8ff3518);transform:translateZ(24px);animation:sceneReveal 1.1s cubic-bezier(.16,1,.3,1) both}@keyframes sceneReveal{from{opacity:0;transform:translateY(18px) scale(.94) translateZ(24px);filter:blur(8px)}to{opacity:1;transform:translateY(0) scale(1) translateZ(24px);filter:blur(0)}}.service-node{z-index:3}.service-core{z-index:2;backdrop-filter:blur(3px)}@media(max-width:720px){.service-art{inset:16% 0 10%;height:430px}.scene-svg{width:100%}}
+.service-art{position:absolute;inset:13% 13% 5% 10%;display:grid;place-items:center;opacity:1;pointer-events:none;perspective:1200px}.service-3d{display:block;width:100%;height:100%;pointer-events:auto;touch-action:none;cursor:grab;outline:none;filter:drop-shadow(0 22px 50px #000b);animation:modelReveal 1.25s cubic-bezier(.16,1,.3,1) both}.service-3d:active{cursor:grabbing}.model-hint{position:absolute;left:50%;bottom:2%;transform:translateX(-50%);font:9px var(--mono);letter-spacing:.14em;color:#8e967c;white-space:nowrap;pointer-events:none;opacity:.75}@keyframes modelReveal{from{opacity:0;transform:translateY(26px) scale(.84);filter:blur(10px)}to{opacity:1;transform:translateY(0) scale(1);filter:blur(0)}}.service-node{z-index:3}.service-core{z-index:2;backdrop-filter:blur(3px)}@media(max-width:720px){.service-art{inset:18% 0 12%;height:430px}.model-hint{font-size:7px}}
 /* Interactive service maps */
 .service-frame{background:radial-gradient(ellipse at 50% 50%,#172019 0%,#090c0a 38%,#050505 76%);color:#f4f3ef}
 .service-frame:before{content:"";position:absolute;inset:0;background:linear-gradient(#ffffff08 1px,transparent 1px),linear-gradient(90deg,#ffffff08 1px,transparent 1px);background-size:5.5% 9.8%;mask-image:radial-gradient(ellipse at center,#000 0%,transparent 78%);pointer-events:none}
@@ -464,7 +464,8 @@ function showModule(key,itemIndex){
   const links = nodes.map(n=>"<path class='service-link' d='M500 280 Q"+(500+(n.x*10-500)*.55)+" "+(280+(n.y*5.62-280)*.45)+" "+(n.x*10)+" "+(n.y*5.62)+"'/>").join("");
   const cards = nodes.map(n=>"<a class='service-node"+(hasItem&&itemIndex===n.i?" selected":"")+"' style='--x:"+n.x+"%;--y:"+n.y+"%' href='#module/"+key+"/item/"+n.i+"'><span class='node-index'>"+String(n.i+1).padStart(2,"0")+"</span><span class='node-name'>"+n.item+"</span><span class='node-dot'></span></a>").join("");
   const selected = hasItem ? "<aside class='drawer service-drawer'><div class='drawer-top'><span>"+data.number+" / "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР / РАБОЧАЯ МОДЕЛЬ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>В СИСТЕМЕ НАПРАВЛЕНИЯ</strong><p>"+data.title+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К карте направления</a></aside>" : "";
-  frame.innerHTML = "<div class='service-heading'><a href='#system' class='service-back'>← Все направления</a><span class='service-kicker'>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1><p>"+data.lead+"</p></div><div class='service-map'><div class='service-art' aria-hidden='true'>" + scene + "</div><svg class='service-connections' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'>"+links+"</svg><div class='service-core'><span>СОДЕРЖАТЕЛЬНО</span><strong>"+(key==="research"?"ФАКТЫ":key==="position"?"ЦЕННОСТЬ":key==="content"?"СМЫСЛ":key==="editorial"?"РЕДАКЦИЯ":key==="packaging"?"ПРОДУКТ":"ДИАЛОГ")+"</strong><small>ЦЕНТР НАПРАВЛЕНИЯ</small></div>"+cards+"</div><div class='service-foot'><span>"+(hasItem?"ВЫБРАН ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0"):"ВЫБЕРИТЕ УЗЕЛ, ЧТОБЫ ИЗУЧИТЬ ПОДРОБНОСТИ")+"</span><span>"+data.items.length+" ЭЛЕМЕНТОВ</span></div>"+(!hasItem?"<aside class='drawer service-drawer service-summary'><div class='drawer-top'><span>"+data.number+" / OVERVIEW</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.title+"</h2><p>"+data.lead+"</p><div class='drawer-section'><strong>ЧТО ВХОДИТ</strong><ul>"+data.items.map(x=>"<li>"+x+"</li>").join("")+"</ul></div><div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a></aside>":"")+selected;
+  frame.innerHTML = "<div class='service-heading'><a href='#system' class='service-back'>← Все направления</a><span class='service-kicker'>"+data.number+" / СИСТЕМА БЮРО</span><h1>"+data.title+"</h1><p>"+data.lead+"</p></div><div class='service-map'><div class='service-art' aria-label='Объёмная 3D-модель направления'><canvas class='service-3d' id='service-3d'></canvas><div class='model-hint'>DRAG TO ROTATE · SCROLL TO ZOOM</div></div><svg class='service-connections' viewBox='0 0 1000 562' preserveAspectRatio='none' aria-hidden='true'>"+links+"</svg><div class='service-core'><span>СОДЕРЖАТЕЛЬНО</span><strong>"+(key==="research"?"ФАКТЫ":key==="position"?"ЦЕННОСТЬ":key==="content"?"СМЫСЛ":key==="editorial"?"РЕДАКЦИЯ":key==="packaging"?"ПРОДУКТ":"ДИАЛОГ")+"</strong><small>ЦЕНТР НАПРАВЛЕНИЯ</small></div>"+cards+"</div><div class='service-foot'><span>"+(hasItem?"ВЫБРАН ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0"):"ВЫБЕРИТЕ УЗЕЛ, ЧТОБЫ ИЗУЧИТЬ ПОДРОБНОСТИ")+"</span><span>"+data.items.length+" ЭЛЕМЕНТОВ</span></div>"+(!hasItem?"<aside class='drawer service-drawer service-summary'><div class='drawer-top'><span>"+data.number+" / OVERVIEW</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.title+"</h2><p>"+data.lead+"</p><div class='drawer-section'><strong>ЧТО ВХОДИТ</strong><ul>"+data.items.map(x=>"<li>"+x+"</li>").join("")+"</ul></div><div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a></aside>":"")+selected;
+  if(window.renderBureauModel) window.renderBureauModel(key);
   installCameraControls();
   window.scrollTo(0,0);
 }
@@ -590,6 +591,106 @@ function installCameraControls(){
 installCameraControls();
 window.addEventListener("hashchange",renderRoute);
 renderRoute();
+</script>
+
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+(() => {
+ let renderer,scene,camera,root,raf=0,observer,activeCanvas;
+ const lime=0xd8ff35, white=0xe8edda, dark=0x10160d;
+ const mat=(color,metalness=.72,roughness=.24,transparent=false,opacity=1)=>new THREE.MeshPhysicalMaterial({color,metalness,roughness,transparent,opacity,clearcoat:.9,clearcoatRoughness:.16,side:THREE.DoubleSide});
+ const wire=(color=lime,opacity=.55)=>new THREE.MeshBasicMaterial({color,wireframe:true,transparent:true,opacity});
+ const group=()=>new THREE.Group();
+ function addMesh(g,geo,m,x=0,y=0,z=0){const o=new THREE.Mesh(geo,m);o.position.set(x,y,z);g.add(o);return o}
+ function rod(g,a,b,r=.012,m=mat(lime,.8,.25)){const v=new THREE.Vector3(...a),w=new THREE.Vector3(...b),d=w.clone().sub(v);const o=addMesh(g,new THREE.CylinderGeometry(r,r,d.length(),12),m);o.position.copy(v.add(w).multiplyScalar(.5));o.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),d.normalize());return o}
+ function torus(g,r,tube,rotation=[0,0,0],m=mat(lime,.8,.25,.5,.65)){const o=addMesh(g,new THREE.TorusGeometry(r,tube,12,120),m);o.rotation.set(...rotation);return o}
+ function sphere(g,r,x,y,z,m){return addMesh(g,new THREE.SphereGeometry(r,40,28),m,x,y,z)}
+ function box(g,x,y,z,px,py,pz,m,edges=true){const o=addMesh(g,new THREE.BoxGeometry(x,y,z),m,px,py,pz);if(edges){const e=new THREE.LineSegments(new THREE.EdgesGeometry(o.geometry),new THREE.LineBasicMaterial({color:lime,transparent:true,opacity:.6}));o.add(e)}return o}
+ function cylinder(g,r1,r2,h,x,y,z,m){return addMesh(g,new THREE.CylinderGeometry(r1,r2,h,64,1,true),m,x,y,z)}
+ function octa(g,r,x,y,z,m){return addMesh(g,new THREE.OctahedronGeometry(r,1),m,x,y,z)}
+ function makeModel(key){
+  const g=group(),glass=mat(0xb9d68b,.35,.12,true,.26),metal=mat(0x68764d,.9,.22),glow=mat(lime,.65,.16),ceramic=mat(0x252d1d,.8,.2),light=mat(white,.4,.18);
+  if(key==='research'){
+   // Precision optical instrument: lens, iris, nested rings and sample prisms.
+   cylinder(g,1.05,1.05,.12,0,0,0,metal);torus(g,1.02,.035,[0,0,0],glow);
+   const lens=addMesh(g,new THREE.SphereGeometry(.83,64,48,0,Math.PI*2,0,Math.PI),glass,0,.1,.12);lens.scale.y=.48;
+   torus(g,.83,.025,[Math.PI/2,0,0],light);torus(g,.65,.018,[Math.PI/2,0,0],glow);
+   for(let i=0;i<12;i++){const a=i*Math.PI/6;const p=[Math.cos(a)*.72,Math.sin(a)*.72,.24];rod(g,[Math.cos(a)*.92,Math.sin(a)*.92,.1],p,.018,light);sphere(g,.045,...p,glow)}
+   cylinder(g,.26,.38,.32,0,0,-.22,ceramic);sphere(g,.19,0,0,.36,glow);
+   for(let i=0;i<3;i++){const o=octa(g,.23,-1.28+i*1.28,.75-i*.35,-.1,glass);o.rotation.set(.3*i,.5*i,.2)}
+   torus(g,1.45,.008,[.8,.4,.2],wire(lime,.6));torus(g,1.62,.006,[1.1,.2,.6],wire(white,.32));
+  } else if(key==='position'){
+   // A precise beacon/compass locating a single differentiated point.
+   cylinder(g,1.1,1.1,.12,0,-.48,0,metal);torus(g,1.08,.035,[0,0,0],glow);
+   const base=addMesh(g,new THREE.ConeGeometry(.9,.95,6,1,true),glass,0,.05,0);base.rotation.y=Math.PI/6;
+   const ring=torus(g,.72,.025,[Math.PI/2,0,0],light);ring.position.y=.12;
+   torus(g,1.28,.012,[.4,.1,.2],wire(lime,.7));torus(g,1.48,.008,[1.2,.3,.1],wire(white,.4));
+   const needle=addMesh(g,new THREE.OctahedronGeometry(.42,0),glow,0,.72,0);needle.scale.set(.5,2.1,.45);
+   rod(g,[0,-.7,0],[0,1.48,0],.025,light);sphere(g,.12,0,.2,0,light);
+   for(let i=0;i<4;i++){const a=i*Math.PI/2;const p=[Math.cos(a)*1.12,.02,Math.sin(a)*1.12];rod(g,[0,.02,0],p,.009,glow);sphere(g,.065,...p,light)}
+   const ticks=group();for(let i=0;i<36;i++){const a=i*Math.PI/18;rod(ticks,[Math.cos(a)*1.35,-.49,Math.sin(a)*1.35],[Math.cos(a)*(i%3===0?1.48:1.41),-.49,Math.sin(a)*(i%3===0?1.48:1.41)],.008,i%3===0?glow:metal)}g.add(ticks);
+  } else if(key==='content'){
+   // An architectural stack: idea, information hierarchy, editorial modules.
+   const levels=[{y:.72,w:1.72,d:1.25,h:.2},{y:.27,w:1.38,d:1.02,h:.18},{y:-.17,w:1.05,d:.8,h:.16},{y:-.57,w:.72,d:.55,h:.14}];
+   levels.forEach((v,i)=>{const slab=box(g,v.w,v.h,v.d,0,v.y,0,i===0?glass:mat(0x28331c,.8,.22,.22,.65));slab.rotation.y=i%2?.08:-.06;const frame=new THREE.LineSegments(new THREE.EdgesGeometry(slab.geometry),new THREE.LineBasicMaterial({color:lime,transparent:true,opacity:.85}));slab.add(frame);for(let j=0;j<3+i;j++){const xx=(j-(2+i)/2)*.18;box(g,.09,.025,.06,xx,v.y+v.h/2+.025,0,glow,false)}});
+   for(let i=0;i<3;i++){const x=-.82+i*.82;rod(g,[x,1.2,0],[x,.9,0],.012,light);sphere(g,.06,x,1.23,0,glow)}
+   for(let i=0;i<4;i++){const y=.7-i*.42;rod(g,[.95,y,0],[1.28,y-.12,0],.008,light);sphere(g,.035,1.3,y-.12,0,glow)}
+   torus(g,1.55,.009,[Math.PI/2,0,0],wire(lime,.5));
+  } else if(key==='editorial'){
+   // A small kinetic typesetting / editing machine with rollers and feed path.
+   box(g,1.65,.18,1.05,0,-.55,0,metal);
+   for(let i=0;i<3;i++){const x=-.48+i*.48;const roller=addMesh(g,new THREE.CylinderGeometry(.16,.16,.9,48),metal,x,-.15,0);roller.rotation.z=Math.PI/2;torus(g,.16,.018,[0,Math.PI/2,0],glow).position.x=x}
+   const paper=box(g,1.1,.025,.72,0,.22,0,glass,false);paper.rotation.x=-.12;
+   for(let i=0;i<5;i++){rod(g,[-.42,.25-i*.07,.38],[.35,.25-i*.07,.38],.012,i===1?glow:light)}
+   const arm=group();rod(arm,[0,0,0],[.0,.62,0],.045,light);rod(arm,[0,.62,0],[.52,.62,.05],.035,glow);sphere(arm,.09,.52,.62,.05,light);arm.position.set(-.35,.28,-.35);g.add(arm);
+   for(let i=0;i<3;i++){const gear=addMesh(g,new THREE.TorusGeometry(.23,.045,8,12),metal,.83-i*.05,-.25,-.28+i*.25);gear.rotation.x=Math.PI/2;const hub=sphere(g,.065,.83-i*.05,-.25,-.28+i*.25,glow)}
+   const lamp=addMesh(g,new THREE.ConeGeometry(.16,.35,24),glow,.62,.58,.2);lamp.rotation.z=Math.PI;
+   torus(g,1.4,.009,[.8,.2,0],wire(lime,.4));
+  } else if(key==='packaging'){
+   // Exploded product case: lid, walls, inner object and folded information layers.
+   const s=1.05;
+   const floor=box(g,1.55,.12,1.35,0,-.42,0,metal);
+   const walls=[box(g,1.55,.72,.07,0,-.02,-.64,glass),box(g,1.55,.72,.07,0,-.02,.64,glass),box(g,.07,.72,1.22,-.74,-.02,0,glass),box(g,.07,.72,1.22,.74,-.02,0,glass)];
+   walls.forEach((w,i)=>w.rotation.y+=(i%2?.03:-.03));
+   const lid=box(g,1.72,.12,1.48,0,.78,0,metal);lid.rotation.x=-.13;
+   for(let i=0;i<3;i++){const y=.35+i*.17;const p=box(g,1.12,.035,.92,0,y,0,i===2?glow:glass);p.rotation.y=.12*i}
+   const jewel=octa(g,.38,0,.12,0,glow);jewel.scale.set(.9,1.35,.9);
+   for(let i=0;i<4;i++){const a=i*Math.PI/2;const p=[Math.cos(a)*1.15,.42,Math.sin(a)*1.15];rod(g,[p[0],.1,p[2]],[p[0]*1.18,.85,p[2]*1.18],.012,light)}
+   torus(g,1.55,.01,[.5,.3,.1],wire(lime,.45));
+  } else {
+   // A communication constellation: central signal core and satellite nodes.
+   sphere(g,.55,0,0,0,ceramic);sphere(g,.36,0,0,0,glow);sphere(g,.16,0,0,0,light);
+   for(let i=0;i<8;i++){const a=i*Math.PI/4,rad=i%2?1.45:1.85,y=(i%3-1)*.52;const p=[Math.cos(a)*rad,y,Math.sin(a)*rad];rod(g,[0,0,0],p,.012,glow);const node=octa(g,i%2?.2:.26,...p,i%3===0?glass:metal);node.rotation.set(a,.3,a/2);sphere(g,.065,...p,glow);const satellite=torus(g,.31,.012,[a,.6,a]);satellite.position.set(...p)}
+   torus(g,1.1,.012,[Math.PI/2,0,0],wire(lime,.5));torus(g,1.85,.009,[.5,.7,.2],wire(white,.35));torus(g,2.1,.006,[1.1,.2,.6],wire(lime,.25));
+  }
+  return g;
+ }
+ function init(key){
+  const canvas=document.getElementById('service-3d');if(!canvas)return;
+  if(raf)cancelAnimationFrame(raf);if(observer)observer.disconnect();
+  activeCanvas=canvas;scene=new THREE.Scene();scene.background=null;
+  camera=new THREE.PerspectiveCamera(34,1,.1,100);camera.position.set(0,0,6.6);
+  renderer=new THREE.WebGLRenderer({canvas,alpha:true,antialias:true,powerPreference:'high-performance'});
+  renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.setClearColor(0x000000,0);
+  renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.35;
+  scene.add(new THREE.AmbientLight(0xb8c99a,1.2));
+  const keyLight=new THREE.DirectionalLight(0xf4ffd8,3.2);keyLight.position.set(-3,4,5);scene.add(keyLight);
+  const limeLight=new THREE.PointLight(lime,48,8);limeLight.position.set(3,1,2);scene.add(limeLight);
+  const rim=new THREE.PointLight(0x91aa58,24,8);rim.position.set(-3,-2,-3);scene.add(rim);
+  root=makeModel(key);scene.add(root);
+  let dragging=false,px=0,py=0,rx=-.12,ry=-.35,zoom=1;
+  canvas.onpointerdown=e=>{dragging=true;px=e.clientX;py=e.clientY;canvas.setPointerCapture(e.pointerId)};
+  canvas.onpointermove=e=>{if(!dragging)return;ry+=(e.clientX-px)*.009;rx+=(e.clientY-py)*.008;rx=Math.max(-1.25,Math.min(1.25,rx));px=e.clientX;py=e.clientY};
+  canvas.onpointerup=canvas.onpointercancel=()=>dragging=false;
+  canvas.onwheel=e=>{e.preventDefault();zoom=Math.max(.72,Math.min(1.55,zoom-e.deltaY*.001));camera.position.z=6.6/zoom};
+  observer=new ResizeObserver(()=>{if(!canvas.isConnected)return;const w=canvas.clientWidth,h=canvas.clientHeight;if(!w||!h)return;renderer.setSize(w,h,false);camera.aspect=w/h;camera.updateProjectionMatrix()});
+  observer.observe(canvas);
+  const clock=new THREE.Clock();
+  const animate=()=>{raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();if(root){root.rotation.x=rx+Math.sin(t*.22)*.035;root.rotation.y=ry+t*.12;root.position.y=Math.sin(t*.7)*.035;root.children.forEach((o,i)=>{if(o.userData.float)o.position.y+=Math.sin(t+i)*.001})}renderer.render(scene,camera)};
+  animate();
+ }
+ window.renderBureauModel=init;
+})();
 </script>
 </body>
 </html>
