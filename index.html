@@ -35,7 +35,7 @@ button{cursor:pointer}
 .drawer-top{display:flex;align-items:center;justify-content:space-between;color:#aaa;font:clamp(8px,.65vw,11px) var(--mono);letter-spacing:.04em}
 .drawer-close{width:24px;height:24px;border:1px solid #777;border-radius:50%;display:grid;place-items:center;background:transparent;color:#ccc;font-size:14px}
 .drawer h2{font-size:clamp(18px,1.8vw,29px);font-weight:400;line-height:1.06;letter-spacing:-.06em;margin:13% 0 5%}
-.drawer p{font-size:clamp(9px,.78vw,13px);line-height:1.55;color:#c4c4c4;margin:0}.drawer .lead{color:#f2f2f2;font-size:clamp(11px,.9vw,15px);line-height:1.45}.drawer .sublead{margin-top:8px;color:#aaa}.drawer .drawer-section{margin-top:15px;padding-top:12px;border-top:1px solid #ffffff30}.drawer .drawer-section strong{display:block;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);font-weight:400;letter-spacing:.04em;margin-bottom:7px}.drawer .drawer-section p{margin-top:6px}.drawer .drawer-section ul{list-style:none;margin:7px 0 0;padding:0;display:grid;gap:6px}.drawer .drawer-section li{font-size:clamp(9px,.7vw,11px);line-height:1.4;color:#dedede}.drawer .note{font-size:clamp(8px,.62vw,10px);color:#888;line-height:1.45}
+.drawer p{font-size:clamp(9px,.78vw,13px);line-height:1.55;color:#c4c4c4;margin:0}.drawer .lead{color:#f2f2f2;font-size:clamp(11px,.9vw,15px);line-height:1.45}.drawer .sublead{margin-top:8px;color:#aaa}.drawer .drawer-section{margin-top:15px;padding-top:12px;border-top:1px solid #ffffff30}.drawer .drawer-section strong{display:block;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);font-weight:400;letter-spacing:.04em;margin-bottom:7px}.drawer .drawer-section p{margin-top:6px}.drawer .drawer-section ul,.drawer .drawer-section ol{margin:7px 0 0;padding-left:15px;display:grid;gap:6px}.drawer .drawer-section li{font-size:clamp(9px,.7vw,11px);line-height:1.4;color:#dedede}.drawer .drawer-section ul{list-style:none;padding-left:0}.drawer .drawer-section ol{padding-left:17px}.drawer .note{font-size:clamp(8px,.62vw,10px);color:#888;line-height:1.45}
 .drawer-label{margin:12% 0 5%;padding-top:7%;border-top:1px solid #ffffff35;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);letter-spacing:.04em}
 .drawer-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
 .drawer-list li{font-size:clamp(9px,.72vw,12px);line-height:1.35;color:#dedede}
@@ -251,15 +251,23 @@ function showGeneral(kind){
     body = "<h2>Помогаем бизнесу точно объяснять свою ценность.</h2>" +
       "<p class='lead'>СОДЕРЖАТЕЛЬНО — редакционно-коммуникационное бюро.</p>" +
       "<p class='sublead'>Позиционирование, коммерческая упаковка, PR-коммуникации и редакционные системы.</p>" +
-      "<div class='drawer-section'><strong>ДЛЯ КОГО РАБОТАЕМ</strong><p>Для компаний и проектов, которым недостаточно просто публиковать контент. Им важно понятно представлять продукт, доносить его преимущества и выстраивать последовательную коммуникацию с клиентами.</p></div>" +
-      "<div class='drawer-section'><strong>ТРИ ОСНОВНЫЕ УСЛУГИ</strong><ul>" +
-      "<li><b>Коммерческая упаковка продукта</b> — позиционирование, УТП, ключевые сообщения, офферы, структура сайта или презентации и коммерческие тексты.</li>" +
-      "<li><b>PR- и коммуникационный аудит</b> — анализ площадок, материалов, сообщений, клиентского маршрута и редакционных процессов.</li>" +
-      "<li><b>Внешний главный редактор</b> — редакционная политика, Tone of Voice, работа с экспертной фактурой, подготовка и редактура материалов, контроль качества.</li>" +
+      "<div class='drawer-section'><strong>ДЛЯ КОГО РАБОТАЕМ</strong><p>Для компаний и проектов, которым недостаточно просто публиковать контент. Им важно понятно представлять продукт, доносить его преимущества и выстраивать последовательную коммуникацию с клиентами.</p><ul>" +
+      "<li>Продукт сложный, и его ценность трудно объяснить покупателю.</li>" +
+      "<li>Компания выросла, но коммуникации остались разрозненными.</li>" +
+      "<li>Сайт и презентации не отражают реальную ценность предложения.</li>" +
+      "<li>Маркетинг, PR и продажи используют разные формулировки.</li>" +
+      "<li>Экспертную информацию трудно превращать в качественные материалы.</li>" +
+      "<li>Руководителю приходится лично контролировать каждый текст.</li>" +
       "</ul></div>" +
-      "<div class='drawer-section'><strong>КАК РАБОТАЕМ</strong><p>Изучаем задачу и материалы, проводим интервью, исследуем продукт и аудиторию, разрабатываем содержательную концепцию, согласовываем решения и передаём готовые материалы.</p></div>" +
-      "<div class='drawer-section'><strong>НАШ ПОДХОД</strong><p>Не создаём публикации ради количества. Проверяем факты и логику; финальное содержание проверяет редактор. Не обещаем гарантированный рост продаж или публикации в СМИ.</p></div>";
-  }
+      "<div class='drawer-section'><strong>ТРИ ОСНОВНЫЕ УСЛУГИ</strong><ul>" +
+      "<li><b>Коммерческая упаковка продукта</b> — анализ продукта и аудитории, позиционирование, УТП, сообщения и офферы, структура сайта или презентации, коммерческие тексты и задания дизайнерам.</li>" +
+      "<li><b>PR- и коммуникационный аудит</b> — анализ площадок, корпоративных материалов, сообщений, маршрута клиента и редакционных процессов; рекомендации и план изменений.</li>" +
+      "<li><b>Внешний главный редактор</b> — редакционная политика и Tone of Voice, сбор экспертной фактуры, статьи и пресс-релизы, контентные концепции, задания авторам и дизайнерам, контроль качества.</li>" +
+      "</ul></div>" +
+      "<div class='drawer-section'><strong>КАК СТРОИТСЯ РАБОТА</strong><ol>" +
+      "<li>Изучаем задачу и исходные материалы.</li><li>Проводим интервью и собираем необходимую информацию.</li><li>Исследуем аудиторию, продукт и контекст задачи.</li><li>Разрабатываем структуру и содержательную концепцию.</li><li>Согласовываем решения с заказчиком.</li><li>Готовим итоговые материалы и передаём их в работу.</li>" +
+      "</ol><p>Каждый проект начинается с определения задачи, объёма работ и ожидаемого результата.</p></div>" +
+      "<div class='drawer-section'><strong>НАШ ПОДХОД</strong><p>Сначала разобраться — затем формулировать. Не создаём материалы ради количества публикаций. Используем современные цифровые инструменты и ИИ в исследовании и организации работы; финальное содержание проверяется редактором.</p><p>Не обещаем гарантированный рост продаж или публикации в СМИ. Отвечаем за согласованный объём работ и качество передаваемых материалов.</p></div>";
   generalDrawer.innerHTML = top + body + "<a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a>";
   window.scrollTo(0,0);
 }
