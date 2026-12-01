@@ -24,7 +24,7 @@ button{cursor:pointer}
 .visual-frame{position:relative;width:min(100vw,177.68vh);aspect-ratio:1672/941;max-height:100svh;overflow:hidden;background:#050505;isolation:isolate}
 .visual-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;transition:transform .38s cubic-bezier(.2,.75,.2,1),filter .38s ease;transform-origin:var(--focus-x,50%) var(--focus-y,50%)}
 .visual-frame.zoomed .visual-image{transform:scale(1.28);filter:brightness(.72)}
-.hero-value{position:absolute;z-index:3;left:2.4%;top:65.1%;width:23%;margin:0;color:#d0d0d0;font-size:clamp(8px,.68vw,11px);line-height:1.4;letter-spacing:-.01em;pointer-events:none;text-shadow:0 1px 8px #000}
+.hero-value{position:absolute;z-index:3;left:2.4%;top:64.2%;width:23%;margin:0;color:#d0d0d0;font-size:clamp(8px,.68vw,11px);line-height:1.4;letter-spacing:-.01em;pointer-events:none;text-shadow:0 1px 8px #000}.hero-value span,.hero-value strong{display:block}.hero-value span{color:#999}.hero-value strong{margin-top:2px;font-weight:500;color:#eee}
 .hotspot{position:absolute;z-index:4;display:block;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;text-decoration:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
 .hotspot:hover,.hotspot:focus-visible{border-color:#d8ff35b8;box-shadow:0 0 0 1px #d8ff3533,0 0 22px #d8ff3533;background:#d8ff3508}
 .hotspot:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
@@ -69,7 +69,7 @@ button{cursor:pointer}
 <main id="app">
   <section class="screen active" id="system-screen" aria-label="Цифровая система бюро">
     <div class="visual-frame" id="system-frame">
-      <img class="visual-image" src="https://www.dropbox.com/scl/fi/b3r8kh83mn86gg8i4kj6a/.png?rlkey=6yuuemka2nn2zrzm35uzf9xqi&raw=1" alt="Футуристическая система содержания бренда — оригинальный визуал главной страницы" width="1672" height="941" fetchpriority="high" draggable="false"><p class="hero-value">Помогаем бизнесу точно объяснять свою ценность.</p>
+      <img class="visual-image" src="https://www.dropbox.com/scl/fi/b3r8kh83mn86gg8i4kj6a/.png?rlkey=6yuuemka2nn2zrzm35uzf9xqi&raw=1" alt="Футуристическая система содержания бренда — оригинальный визуал главной страницы" width="1672" height="941" fetchpriority="high" draggable="false"><p class="hero-value"><span>Редакционно-коммуникационное бюро</span><strong>Помогаем бизнесу точно объяснять свою ценность.</strong></p>
       <a class="hotspot" style="left:2.2%;top:2.4%;width:16%;height:5.2%" href="#system" aria-label="На главную"><span>На главную</span></a>
       <a class="hotspot" style="left:78.0%;top:3.5%;width:4.0%;height:3.4%" href="#projects" aria-label="Проекты"><span>Проекты</span></a>
       <a class="hotspot" style="left:83.9%;top:3.5%;width:3.5%;height:3.4%" href="#about" aria-label="О бюро"><span>О бюро</span></a>
@@ -243,7 +243,7 @@ function showGeneral(kind){
     body = "<h2>Опыт и проекты</h2>" +
       "<div class='drawer-section'><strong>ДЕВЕЛОПМЕНТ</strong><p><b>Коммерческая упаковка жилых кварталов.</b> Конкурентный анализ, позиционирование и УТП, офферы, структуры лендингов и презентаций, тексты для сайтов, каталогов, лифлетов и рекламы, сценарии видео и аудио, задания дизайнерам.</p></div>" +
       "<div class='drawer-section'><strong>ОТРАСЛЕВОЕ МЕДИА</strong><p><b>Редакционный и издательский цикл.</b> Координация выпуска научно-практического журнала, литературная редактура и корректура, проверка специализированной фактуры, предпечатная подготовка, пресс-релизы и корпоративные новости.</p></div>" +
-      "<div class='drawer-section'><strong>B2B-КОММУНИКАЦИИ</strong><p><b>Проектирование PR-системы.</b> Коммуникационный аудит, структура интерактивного PR-Dashboard, объединение карты аудитории, УТП, медиакарты и обращений, архитектура Telegram-бота для сбора экспертной информации.</p><p class='note'>В этом кейсе описаны спроектированные решения. Результаты внедрения не заявляются.</p></div>";
+      "<div class='drawer-section'><strong>B2B-КОММУНИКАЦИИ</strong><p><b>Проектирование PR-системы.</b> Коммуникационный аудит, структура интерактивного PR-Dashboard, объединение карты аудитории, УТП, медиакарты и обращений, архитектура Telegram-бота для сбора экспертной информации, цепочка фиксации обращений после мероприятий и онлайн-активностей.</p><p class='note'>В этом кейсе описаны спроектированные решения. Результаты внедрения не заявляются.</p></div>";
   } else if(kind === "contacts"){
     body = "<h2>Обсудить проект</h2><p class='lead'>Нужна коммерческая упаковка продукта, редакционная поддержка или аудит коммуникаций?</p><p class='sublead'>Напишите нам — обсудим задачу, объём работ и ожидаемый результат.</p>" +
       "<div class='drawer-section'><strong>ДЛЯ ПРОЕКТОВ</strong><p><a href='mailto:hello@soderzhatelno.ru'>hello@soderzhatelno.ru</a></p></div>";
