@@ -4,13 +4,13 @@ const host = document.getElementById("hero-3d-host");
 if (host) {
   const scene = new THREE.Scene();
   const camera = new THREE.PerspectiveCamera(32, 1, .1, 100);
-  camera.position.set(0, .15, 12.8);
+  camera.position.set(0, .12, 9.25);
 
   const renderer = new THREE.WebGLRenderer({ antialias:true, alpha:true, powerPreference:"high-performance" });
   renderer.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
   renderer.outputColorSpace = THREE.SRGBColorSpace;
   renderer.toneMapping = THREE.ACESFilmicToneMapping;
-  renderer.toneMappingExposure = 1.16;
+  renderer.toneMappingExposure = 1.28;
   renderer.setClearColor(0x000000, 0);
   host.appendChild(renderer.domElement);
 
@@ -20,13 +20,13 @@ if (host) {
   world.add(sculpture);
 
   const mat = {
-    marble: new THREE.MeshStandardMaterial({color:0xd9c9b2, roughness:.43, metalness:.04}),
-    marbleLight: new THREE.MeshStandardMaterial({color:0xf0dfc6, roughness:.34}),
-    shadow: new THREE.MeshStandardMaterial({color:0x9a8069, roughness:.56}),
+    marble: new THREE.MeshStandardMaterial({color:0xe3d5c0, roughness:.31, metalness:.04}),
+    marbleLight: new THREE.MeshStandardMaterial({color:0xf4e7d2, roughness:.28}),
+    shadow: new THREE.MeshStandardMaterial({color:0xb8a28a, roughness:.62}),
     gold: new THREE.MeshStandardMaterial({color:0xb8793f, metalness:.86, roughness:.22}),
     goldLight: new THREE.MeshStandardMaterial({color:0xe0a66a, metalness:.78, roughness:.18}),
-    glass: new THREE.MeshPhysicalMaterial({color:0xe6a66c, metalness:.08, roughness:.08, transmission:.72, thickness:.35, ior:1.45, transparent:true, opacity:.43, side:THREE.DoubleSide, clearcoat:1, depthWrite:false}),
-    glassPale: new THREE.MeshPhysicalMaterial({color:0xf3d8b7, metalness:.04, roughness:.09, transmission:.58, thickness:.2, transparent:true, opacity:.35, side:THREE.DoubleSide, clearcoat:1, depthWrite:false}),
+    glass: new THREE.MeshPhysicalMaterial({color:0xe6a66c, metalness:.08, roughness:.08, transmission:.9, thickness:.5, ior:1.48, transparent:true, opacity:.24, side:THREE.DoubleSide, clearcoat:1, depthWrite:false}),
+    glassPale: new THREE.MeshPhysicalMaterial({color:0xf3d8b7, metalness:.04, roughness:.09, transmission:.82, thickness:.32, transparent:true, opacity:.19, side:THREE.DoubleSide, clearcoat:1, depthWrite:false}),
     crystal: new THREE.MeshPhysicalMaterial({color:0xffd7ad, metalness:.04, roughness:.035, transmission:.92, thickness:.8, ior:1.48, transparent:true, opacity:.75, clearcoat:1}),
     paper: new THREE.MeshStandardMaterial({color:0xc9a27e, roughness:.84, side:THREE.DoubleSide}),
     ink: new THREE.MeshStandardMaterial({color:0x795c43, roughness:.8})
@@ -65,32 +65,44 @@ if (host) {
   const bust=add(sculpture,new THREE.SphereGeometry(1,80,48),mat.marble,[0,-1.62,-.04]);
   bust.scale.set(1.15,.42,.58);
 
-  // Nose bridge and tip, lips, chin and ears give the face a sculptural profile.
-  const nose=add(sculpture,new THREE.ConeGeometry(.16,.68,48),mat.marbleLight,[0,.42,.79],[Math.PI,0,0]);
-  nose.scale.set(.78,1,.72);
-  add(sculpture,new THREE.SphereGeometry(.13,32,24),mat.marbleLight,[0,.13,.91]).scale.set(1,.62,.75);
-  const upperLip=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.shadow,[0,-.02,.77]);
-  upperLip.scale.set(.22,.045,.055);
-  const lowerLip=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marbleLight,[0,-.105,.775]);
-  lowerLip.scale.set(.19,.052,.06);
-  const chin=add(sculpture,new THREE.SphereGeometry(1,48,32),mat.marble,[0,-.32,.66]);
-  chin.scale.set(.31,.19,.18);
+  // Refined facial planes: tapered bridge, softly modeled nostrils, lips and chin.
+  const noseGeo=(()=>{
+    const rings=[[.56,.085,.69],[.40,.105,.78],[.20,.14,.88],[.08,.19,.91],[-.015,.12,.86]];
+    const verts=[],idx=[],n=48;
+    rings.forEach(([y,w,z],ri)=>{for(let i=0;i<n;i++){const a=i/n*Math.PI*2;verts.push(Math.cos(a)*w,y,z+Math.sin(a)*w*.48)}});
+    for(let r=0;r<rings.length-1;r++)for(let i=0;i<n;i++){const a=r*n+i,b=r*n+(i+1)%n,c=(r+1)*n+i,d=(r+1)*n+(i+1)%n;idx.push(a,b,c,b,d,c)}
+    const g=new THREE.BufferGeometry();g.setAttribute("position",new THREE.Float32BufferAttribute(verts,3));g.setIndex(idx);g.computeVertexNormals();return g;
+  })();
+  add(sculpture,noseGeo,mat.marbleLight,[0,0,0]);
+  const tip=add(sculpture,new THREE.SphereGeometry(1,48,32),mat.marbleLight,[0,.075,.88]);tip.scale.set(.145,.105,.13);
   for(const side of [-1,1]){
-    const ear=add(sculpture,new THREE.SphereGeometry(1,48,32),mat.marble,[side*.83,.12,.02]);
-    ear.scale.set(.17,.28,.13);
-    const eye=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.shadow,[side*.34,.35,.63]);
-    eye.scale.set(.19,.055,.035);
-    const brow=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marbleLight,[side*.34,.48,.65]);
-    brow.scale.set(.24,.075,.08);brow.rotation.z=side*.12;
-    // Hair ringlets: individually curled marble strands, concentrated around crown.
-    for(let j=0;j<15;j++){
-      const a=(j/15)*Math.PI*2 + (side>0?.08:0);
-      const x=Math.cos(a)*(.73+(j%3)*.045);
-      const z=Math.sin(a)*(.56+(j%4)*.025)-.03;
-      const y=.92+(j%4)*.085;
-      const curl=new THREE.Group();curl.position.set(x,y,z);curl.rotation.set(.25*Math.sin(a),a, .35*Math.cos(a));sculpture.add(curl);
-      torus(curl,.105+(j%3)*.012,.045,mat.marbleLight,[0,0,0],[.4,0,0]);
-      tube(curl,[[0,.04,0],[.07,.12,.015],[.02,.2,.025],[-.07,.18,.02]],.035,mat.marble,28);
+    const ala=add(sculpture,new THREE.SphereGeometry(1,32,24),mat.marble,[side*.12,.015,.83]);ala.scale.set(.09,.065,.08);
+  }
+  const upperLip=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marbleLight,[0,-.105,.795]);
+  upperLip.scale.set(.205,.048,.075);
+  const lowerLip=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marble,[0,-.185,.79]);
+  lowerLip.scale.set(.18,.055,.065);
+  const chin=add(sculpture,new THREE.SphereGeometry(1,48,32),mat.marble,[0,-.34,.67]);
+  chin.scale.set(.30,.17,.17);
+  for(const side of [-1,1]){
+    const ear=add(sculpture,new THREE.SphereGeometry(1,48,32),mat.marble,[side*.82,.08,.015]);
+    ear.scale.set(.16,.25,.12);
+    // Recessed eyes with a sculpted upper lid; avoid dark graphic-looking eye patches.
+    const eye=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.shadow,[side*.33,.31,.625]);
+    eye.scale.set(.155,.045,.025);
+    const lid=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marbleLight,[side*.33,.365,.645]);
+    lid.scale.set(.205,.065,.052);lid.rotation.z=side*.08;
+    const lower=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marble,[side*.33,.265,.638]);
+    lower.scale.set(.17,.028,.035);
+    const brow=add(sculpture,new THREE.SphereGeometry(1,48,24),mat.marbleLight,[side*.34,.47,.64]);
+    brow.scale.set(.24,.075,.075);brow.rotation.z=side*.1;
+    // Dense, restrained curls form a continuous classical hair silhouette.
+    for(let j=0;j<18;j++){
+      const a=(j/18)*Math.PI*2;
+      const x=Math.cos(a)*(.72+(j%3)*.025),z=Math.sin(a)*(.57+(j%4)*.018)-.025,y=.82+(j%4)*.065;
+      const curl=new THREE.Group();curl.position.set(x,y,z);curl.rotation.set(.25*Math.sin(a),a,.3*Math.cos(a));sculpture.add(curl);
+      torus(curl,.095+(j%3)*.009,.035,mat.marbleLight,[0,0,0],[.4,0,0]);
+      tube(curl,[[0,.03,0],[.06,.10,.015],[.02,.17,.02],[-.06,.15,.015]],.027,mat.marble,24);
     }
   }
   // Additional swept locks across the top silhouette.
@@ -115,24 +127,24 @@ if (host) {
     return panel;
   }
   const architecture=new THREE.Group();sculpture.add(architecture);
-  curvedPanel(architecture,1.72,1.42,-.2,-.25,Math.PI*1.6,mat.glass,-.52);
-  curvedPanel(architecture,1.35,1.9,-.65,.2,Math.PI*1.75,mat.glassPale,.15);
-  curvedPanel(architecture,1.9,1.1,.48,Math.PI*.95,Math.PI*1.92,mat.glass,.05);
+  curvedPanel(architecture,1.62,1.35,-.42,-.18,Math.PI*1.58,mat.glass,-.5);
+  curvedPanel(architecture,1.48,1.72,-.72,.28,Math.PI*1.72,mat.glassPale,.12);
+  curvedPanel(architecture,1.78,1.12,.22,Math.PI*.95,Math.PI*1.88,mat.glass,.05);
 
   // Fine orbital brass lines, not a mechanical enclosure.
   const orbitGroup=new THREE.Group();sculpture.add(orbitGroup);
-  torus(orbitGroup,2.35,.012,mat.gold,[0,.1,-.3],[.45,.15,.22]);
-  torus(orbitGroup,2.72,.009,mat.goldLight,[0,.05,-.55],[1.05,-.38,.1]);
-  torus(orbitGroup,1.92,.008,mat.gold,[0,.1,.25],[1.35,.6,-.2]);
+  torus(orbitGroup,2.18,.009,mat.gold,[0,.1,-.3],[.45,.15,.22]);
+  torus(orbitGroup,2.48,.007,mat.goldLight,[0,.05,-.55],[1.05,-.38,.1]);
+  torus(orbitGroup,1.78,.006,mat.gold,[0,.1,.25],[1.35,.6,-.2]);
   const satellite=add(orbitGroup,new THREE.SphereGeometry(.095,40,32),mat.crystal,[2.18,.72,-.12]);
   const glassOrb=add(sculpture,new THREE.SphereGeometry(.48,72,56),mat.crystal,[1.1,-1.05,.85]);
   torus(sculpture,.49,.012,mat.goldLight,[1.1,-1.05,.85],[.3,.2,.1]);
 
   // A small fan of floating editorial sheets to the right of the head.
-  const sheets=new THREE.Group();sheets.position.set(1.42,.48,-.28);sculpture.add(sheets);
-  for(let i=0;i<6;i++){
+  const sheets=new THREE.Group();sheets.position.set(1.34,.43,-.48);sculpture.add(sheets);
+  for(let i=0;i<5;i++){
     const g=new THREE.Group();g.position.set(i*.075,i*.11,-i*.045);g.rotation.set(-.12,.06,-.16+i*.035);sheets.add(g);
-    const page=add(g,new THREE.PlaneGeometry(.72,1.12),mat.paper,[0,0,0]);
+    const page=add(g,new THREE.PlaneGeometry(.62,.96),mat.paper,[0,0,0]);
     page.position.z=i*.002;
     for(let k=0;k<5;k++){
       const y=.32-k*.13;
@@ -169,7 +181,7 @@ if (host) {
   note.innerHTML='<span class="hero-model-index">АРТ-ОБЪЕКТ / 01</span><strong>Архитектура смыслов</strong><small>Потяните, чтобы вращать · колесо — приблизить</small>';
   host.appendChild(note);
 
-  let zoom=12.8,targetZoom=12.8,drag=false,lastX=0,lastY=0,rx=0,ry=0,targetX=0,targetY=0;
+  let zoom=9.25,targetZoom=9.25,drag=false,lastX=0,lastY=0,rx=0,ry=0,targetX=0,targetY=0;
   const canvas=renderer.domElement;
   const resize=()=>{const w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;camera.aspect=w/h;camera.position.z=zoom;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};
   const observer=new ResizeObserver(resize);observer.observe(host);resize();
@@ -177,9 +189,9 @@ if (host) {
   canvas.addEventListener("pointermove",e=>{if(!drag)return;targetY+=(e.clientX-lastX)*.006;targetX+=(e.clientY-lastY)*.005;lastX=e.clientX;lastY=e.clientY});
   const stop=()=>drag=false;
   canvas.addEventListener("pointerup",stop);canvas.addEventListener("pointercancel",stop);
-  canvas.addEventListener("wheel",e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.006,8.2,17.5)},{passive:false});
-  plus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom-1.25,8.2,17.5));
-  minus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom+1.25,8.2,17.5));
+  canvas.addEventListener("wheel",e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.005,7.2,13.5)},{passive:false});
+  plus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom-1.0,7.2,13.5));
+  minus.addEventListener("click",()=>targetZoom=THREE.MathUtils.clamp(targetZoom+1.0,7.2,13.5));
 
   const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;
   const clock=new THREE.Clock();let alive=true,raf=0;
@@ -190,7 +202,7 @@ if (host) {
     zoom+=(targetZoom-zoom)*.075;camera.position.z=zoom;
     rx+=(targetX-rx)*.065;ry+=(targetY-ry)*.065;
     sculpture.rotation.x=rx+(reduced?0:Math.sin(t*.22)*.018);
-    sculpture.rotation.y=ry+(reduced?0:t*.018);
+    sculpture.rotation.y=ry-.22+(reduced?0:t*.012);
     sculpture.rotation.z=reduced?0:Math.sin(t*.17)*.012;
     architecture.rotation.y=reduced?0:Math.sin(t*.2)*.035;
     orbitGroup.rotation.z=reduced?0:t*.018;
