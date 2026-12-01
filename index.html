@@ -563,7 +563,7 @@ function showModule(key,itemIndex){
  const selected=hasItem?"<aside class='service-drawer drawer'><div class='drawer-top'><span>"+data.number+" / ЭЛЕМЕНТ "+String(itemIndex+1).padStart(2,"0")+"</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div><h2>"+data.items[itemIndex]+"</h2><p>"+data.details[itemIndex]+"</p>"+(data.samples&&data.samples[itemIndex]?"<div class='drawer-section'><strong>ПРИМЕР РАБОТЫ</strong><p>"+data.samples[itemIndex]+"</p></div>":"")+"<div class='drawer-section'><strong>РЕЗУЛЬТАТ НАПРАВЛЕНИЯ</strong><p>"+data.result+"</p></div><a class='drawer-action' href='#module/"+key+"'><span class='arrow'>←</span>К объёмной модели</a></aside>":"";
  const nav="<nav class='service-stage-nav'><a href='#projects'>ПРОЕКТЫ</a><a href='#about'>О БЮРО</a><a href='#contacts'>КОНТАКТЫ</a></nav>";
  frame.innerHTML="<header class='service-stage-head'><a class='service-back' href='#system'>← ВСЯ СИСТЕМА</a><div class='service-kicker'>"+data.number+" / НАПРАВЛЕНИЕ БЮРО</div><h1>"+data.title+"</h1><p>"+data.lead+"</p></header>"+nav+"<div class='service-art'><div class='service-3d-host' id='service-3d-host' aria-label='Интерактивная трёхмерная модель'></div></div><div class='service-hotspots'>"+hotspots+"</div><div class='service-stage-foot'><span>"+data.items.length+" РАБОЧИХ ЭЛЕМЕНТОВ</span><span>ВЫБЕРИТЕ СВЕТЯЩУЮСЯ ТОЧКУ НА МОДЕЛИ</span><span>СОДЕРЖАТЕЛЬНО / 2026</span></div>"+selected;
- frame.dataset.serviceKey=key;if(window.mountService3D)window.mountService3D(frame.querySelector('#service-3d-host'),key);installCameraControls();window.scrollTo(0,0);
+ frame.dataset.serviceKey=key;const host=frame.querySelector('#service-3d-host');if(host){host.dataset.mountedKey=key;if(window.mountService3D)window.mountService3D(host,key);}installCameraControls();window.scrollTo(0,0);
 }
 function showGeneral(kind){
   closeDrawers();
@@ -730,13 +730,19 @@ renderRoute();
 </style>
 <script type="module">
 let THREE;
+let chrome,warmMetal,darkMetal,glass,glow;
+let materialsReady=false;
 
 const amber=0xffad42;
-const chrome=new THREE.MeshPhysicalMaterial({color:0xbcc3c8,metalness:.94,roughness:.19,clearcoat:.8});
-const warmMetal=new THREE.MeshPhysicalMaterial({color:0xd18a3e,metalness:.86,roughness:.22,clearcoat:1});
-const darkMetal=new THREE.MeshStandardMaterial({color:0x27221d,metalness:.9,roughness:.27});
-const glass=new THREE.MeshStandardMaterial({color:0x9b7651,metalness:.58,roughness:.24,transparent:true,opacity:.72});
-const glow=new THREE.MeshStandardMaterial({color:amber,emissive:amber,emissiveIntensity:2.2,metalness:.45,roughness:.2});
+function initMaterials(){
+ if(materialsReady)return;
+ chrome=new THREE.MeshPhysicalMaterial({color:0xbcc3c8,metalness:.94,roughness:.19,clearcoat:.8});
+ warmMetal=new THREE.MeshPhysicalMaterial({color:0xd18a3e,metalness:.86,roughness:.22,clearcoat:1});
+ darkMetal=new THREE.MeshStandardMaterial({color:0x27221d,metalness:.9,roughness:.27});
+ glass=new THREE.MeshStandardMaterial({color:0x9b7651,metalness:.58,roughness:.24,transparent:true,opacity:.72});
+ glow=new THREE.MeshStandardMaterial({color:amber,emissive:amber,emissiveIntensity:2.2,metalness:.45,roughness:.2});
+ materialsReady=true;
+}
 const mat=(c)=>new THREE.MeshStandardMaterial({color:c,metalness:.72,roughness:.28});
 function mesh(parent,geo,material,pos=[0,0,0],rot=[0,0,0]){const o=new THREE.Mesh(geo,material);o.position.set(...pos);o.rotation.set(...rot);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
 function torus(parent,r,t,material,rot=[0,0,0],pos=[0,0,0],scale=[1,1,1]){const o=mesh(parent,new THREE.TorusGeometry(r,t,12,80),material,pos,rot);o.scale.set(...scale);return o}
@@ -786,6 +792,7 @@ async function mount(host,key){
  if(!host)return;active.get(host)?.();
  if(!THREE){THREE=await import("https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js");}
  if(!host.isConnected)return;
+ initMaterials();
  const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080706,.035);
  const camera=new THREE.PerspectiveCamera(38,1,.1,80);camera.position.set(0,0,9.2);
  const renderer=new THREE.WebGLRenderer({alpha:true,antialias:false,powerPreference:"low-power"});
@@ -831,8 +838,11 @@ const mo=new MutationObserver(()=>boot());mo.observe(document.body,{childList:tr
 <style>
 /* Cohesive warm editorial art direction + lighter 3D runtime */
 :root{--lime:#ffad42;--amber:#ffad42;--fg:#f2eee8;--muted:#a69a8b}
-body,#app,.screen{background:#050403}
-.visual-frame{background:#050403}
+html,body,#app,.screen,.visual-frame{background:#050403}
+#service-frame{background:radial-gradient(ellipse at 50% 48%,#21170f 0%,#0b0907 43%,#030303 82%)!important;color:var(--fg)}
+#service-frame .service-stage-head,#service-frame .service-stage-nav,#service-frame .service-stage-foot{font-family:Manrope,Arial,sans-serif}
+#service-frame .service-stage-head h1{font-family:Manrope,Arial,sans-serif;font-weight:300}
+#service-frame .service-stage-head p{font-family:Manrope,Arial,sans-serif;font-weight:300;color:#c2b8ac}
 .visual-frame .orbit-system .orbit{border-color:#ffad4260}
 .service-frame{background:radial-gradient(ellipse at 50% 48%,#21170f 0%,#0b0907 43%,#030303 82%)!important}
 .service-frame .service-stage-head,.service-frame .service-stage-nav,.service-frame .service-stage-foot{font-family:Manrope,Arial,sans-serif}
