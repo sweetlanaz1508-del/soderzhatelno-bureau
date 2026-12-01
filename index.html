@@ -38,7 +38,7 @@ button{cursor:pointer}
 .drawer p{font-size:clamp(9px,.78vw,13px);line-height:1.55;color:#c4c4c4;margin:0}.drawer .lead{color:#f2f2f2;font-size:clamp(11px,.9vw,15px);line-height:1.45}.drawer .sublead{margin-top:8px;color:#aaa}.drawer .drawer-section{margin-top:15px;padding-top:12px;border-top:1px solid #ffffff30}.drawer .drawer-section strong{display:block;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);font-weight:400;letter-spacing:.04em;margin-bottom:7px}.drawer .drawer-section p{margin-top:6px}.drawer .drawer-section ul,.drawer .drawer-section ol{margin:7px 0 0;padding-left:15px;display:grid;gap:6px}.drawer .drawer-section li{font-size:clamp(9px,.7vw,11px);line-height:1.4;color:#dedede}.drawer .drawer-section ul{list-style:none;padding-left:0}.drawer .drawer-section ol{padding-left:17px}.drawer .note{font-size:clamp(8px,.62vw,10px);color:#888;line-height:1.45}
 .drawer-label{margin:12% 0 5%;padding-top:7%;border-top:1px solid #ffffff35;color:#aaa;font:clamp(8px,.6vw,10px) var(--mono);letter-spacing:.04em}
 .drawer-list{list-style:none;margin:0;padding:0;display:grid;gap:9px}
-.drawer-list li{font-size:clamp(9px,.72vw,12px);line-height:1.35;color:#dedede}
+.drawer-list li{font-size:clamp(9px,.72vw,12px);line-height:1.35;color:#dedede}.drawer-list a{display:block;color:#dedede;text-decoration:none}.drawer-list a:hover,.drawer-list a:focus-visible{color:var(--lime)}
 .drawer-list li:before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--lime);margin:0 9px 1px 0}
 .drawer-action{margin-top:auto;padding-top:12%;display:flex;align-items:center;gap:10px;color:var(--lime);font-size:clamp(9px,.7vw,12px)}
 .drawer-action .arrow{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--lime);color:#050505;font-size:18px;flex:none}
@@ -120,6 +120,7 @@ const moduleData = {
     lead:"Начинаем с задачи и фактуры: изучаем продукт, конкурентное окружение, аудиторию и её потребности. Сначала разбираемся — затем формулируем.",
     label:"ЧТО ИССЛЕДУЕМ",
     items:["Продукт и его особенности","Конкурентное окружение","Аудитория и её потребности","Исходные материалы и путь клиента"],
+    details:["Изучаем продукт, его свойства и особенности, чтобы определить, что важно объяснить клиенту.","Сопоставляем предложение с конкурентным окружением и контекстом рынка.","Исследуем потребности аудитории и то, что помогает ей оценить ценность продукта.","Изучаем исходные материалы, проводим интервью и анализируем маршрут обращения клиента."],
     result:"Фактическая база, на которой строятся позиционирование, коммерческие сообщения и редакционные решения."
   },
   position: {
@@ -127,6 +128,7 @@ const moduleData = {
     lead:"Помогаем точно определить, что представляет собой продукт, кому он нужен и в чём его ценность для покупателя.",
     label:"ЧТО ФОРМУЛИРУЕМ",
     items:["Позиционирование продукта","Уникальное торговое предложение","Ключевые сообщения и офферы","Аргументы для выбранной аудитории"],
+    details:["Формулируем ясный образ продукта и его место в восприятии аудитории.","Определяем, в чём состоит ценность и отличие предложения.","Готовим ключевые формулировки и офферы для выбранных каналов коммуникации.","Собираем аргументы, которые помогают понятно представить преимущества продукта."],
     result:"Согласованное объяснение ценности продукта и набор опорных формулировок для коммуникации."
   },
   content: {
@@ -134,6 +136,7 @@ const moduleData = {
     lead:"Переводим стратегию и экспертную фактуру в ясную структуру материалов — от логики сайта до коммерческих текстов.",
     label:"ЧТО СОБИРАЕМ",
     items:["Смысловая архитектура","Структура сайта, лендинга или презентации","Коммерческие тексты","Смысловые задания для дизайнеров"],
+    details:["Выстраиваем иерархию смыслов и логику раскрытия ценности продукта.","Проектируем последовательность и состав блоков для сайта, лендинга или презентации.","Готовим тексты, которые объясняют предложение и поддерживают коммерческую задачу.","Формулируем смысловые требования, чтобы дизайн точно передавал содержание."],
     result:"Содержательная основа и готовые тексты для согласованных каналов коммуникации."
   },
   packaging: {
@@ -141,6 +144,7 @@ const moduleData = {
     lead:"Представляем продукт так, чтобы клиенту было понятно, что ему предлагают, в чём ценность решения и почему стоит обратить внимание именно на него.",
     label:"СОСТАВ РАБОТ",
     items:["Анализ продукта и конкурентного окружения","Изучение аудитории и её потребностей","Позиционирование, УТП, сообщения и офферы","Структура сайта, лендинга или презентации","Коммерческие тексты и задания дизайнерам"],
+    details:["Разбираем продукт и его окружение, чтобы определить, что именно важно выделить в предложении.","Изучаем запросы и потребности тех, кому адресован продукт.","Формулируем позиционирование, УТП, ключевые сообщения и коммерческие офферы.","Собираем архитектуру страницы или презентации: последовательность смыслов и аргументов.","Подготавливаем тексты и смысловые технические задания для дизайнеров."],
     result:"Согласованная содержательная основа продукта и готовые тексты для выбранных каналов коммуникации."
   },
   communication: {
@@ -148,6 +152,7 @@ const moduleData = {
     lead:"Исследуем, как компания представляет себя внешней аудитории и как устроена внутренняя работа с информацией.",
     label:"СОСТАВ РАБОТ",
     items:["Анализ внешних площадок и корпоративных материалов","Позиционирование и согласованность сообщений","Маршрут обращения клиента","Редакционные и согласовательные процессы","Рекомендации и приоритетный план изменений"],
+    details:["Изучаем, как компания представляет себя на внешних площадках и в корпоративных материалах.","Проверяем, насколько последовательно компания объясняет свою ценность в разных каналах.","Анализируем путь обращения клиента и возможные потери информации.","Изучаем редакционные правила и порядок согласования материалов.","Фиксируем проблемы, формулируем рекомендации и определяем приоритеты изменений."],
     result:"Карта проблем, рекомендации и проект улучшенной коммуникационной системы."
   }
 };
@@ -156,30 +161,40 @@ const voiceData = {
     number:"01 / 05", title:"Характер бренда",
     lead:"Определяем личность бренда и ключевые качества, которые должны считываться в его материалах и общении с аудиторией.",
     items:["Ценности и характер","Ключевые качества","Экспертность и открытость","Единый образ в коммуникации"],
+    details:["Фиксируем качества, которые формируют личность бренда.","Определяем характеристики, которые должны считываться в его материалах.","Собираем баланс экспертности, открытости и других качеств, важных для бренда.","Проверяем, чтобы характер проявлялся последовательно в разных форматах."],
+    detail:"Характер бренда становится ориентиром для редакционной политики, авторов, редакторов и внешних подрядчиков.",
     result:"Понятный ориентир для авторов, редакторов, маркетинга и внешних подрядчиков."
   },
   principles: {
     number:"02 / 05", title:"Принципы речи",
     lead:"Фиксируем правила, которые помогают компании говорить последовательно и точно в разных каналах и ситуациях.",
     items:["Ясность и точность","Уважение к аудитории","Проверяемая фактура","Без пустых обещаний и штампов"],
+    details:["Формулируем мысль понятно и без лишней сложности.","Учитываем знания, вопросы и контекст аудитории.","Опираемся на проверенную информацию и экспертные данные.","Исключаем неподтверждённые обещания, клише и пустые формулировки."],
+    detail:"Принципы речи закрепляются в редакционной политике и стандартах коммуникации компании.",
     result:"Редакционные правила и стандарты коммуникации."
   },
   intonation: {
     number:"03 / 05", title:"Интонации",
     lead:"Описываем, как бренд звучит в разных обстоятельствах: объясняет, убеждает, поддерживает, отвечает на вопросы и говорит о сложном.",
     items:["Экспертная и аргументированная","Спокойная и уверенная","Живая и доброжелательная","Адаптация к ситуации и каналу"],
+    details:["Используем факты, объяснения и понятную аргументацию.","Сохраняем уверенность без давления и категоричности.","Поддерживаем человеческий, внимательный тон общения.","Соотносим интонацию с ситуацией, задачей и каналом коммуникации."],
+    detail:"Интонационные ориентиры помогают говорить о сложных вещах, убеждать, поддерживать и отвечать на вопросы без потери характера бренда.",
     result:"Ориентиры для выбора интонации без потери узнаваемого характера."
   },
   vocabulary: {
     number:"04 / 05", title:"Словарь",
     lead:"Собираем рабочий словарь бренда: предпочтительные формулировки, термины и слова, от которых лучше отказаться.",
     items:["Слова и выражения бренда","Предпочтительные формулировки","Нежелательные слова и клише","Термины и примеры замен"],
+    details:["Собираем характерные для бренда слова и устойчивые выражения.","Фиксируем точные формулировки, которые стоит использовать.","Отмечаем слова, клише и обороты, которые размывают смысл или не подходят бренду.","Собираем терминологию и показываем, чем заменить неудачные выражения."],
+    detail:"Словарь помогает разным авторам и сотрудникам использовать общие слова и понятия в текстах и клиентских коммуникациях.",
     result:"Общий словарь для текстов, презентаций, публикаций и клиентских коммуникаций."
   },
   examples: {
     number:"05 / 05", title:"Примеры коммуникации",
     lead:"Проверяем голос бренда на практике и показываем, как принципы работают в реальных форматах.",
     items:["Заголовки и описания продукта","Письма клиентам","Статьи и пресс-релизы","Публикации и ответы на вопросы"],
+    details:["Проверяем, как голос бренда работает в коротких и коммерчески важных формулировках.","Показываем, как бренд обращается к клиенту в личной коммуникации.","Применяем стандарты к экспертным материалам и PR-текстам.","Проверяем узнаваемость голоса в регулярных каналах и ответах аудитории."],
+    detail:"Примеры коммуникации превращают правила Tone of Voice в практический ориентир для команды.",
     result:"Примеры, по которым команда может самостоятельно поддерживать единый стандарт речи."
   }
 };
@@ -189,8 +204,8 @@ const voiceScreen = document.getElementById("voice-screen");
 const moduleDrawer = document.getElementById("module-drawer");
 const generalDrawer = document.getElementById("general-drawer");
 const voiceDrawer = document.getElementById("voice-drawer");
-function listHTML(items){
-  return "<ul class='drawer-list'>" + items.map(item => "<li>" + item + "</li>").join("") + "</ul>";
+function listHTML(items,routeBase){
+  return "<ul class='drawer-list'>" + items.map((item,index) => "<li><a href='" + routeBase + "/item/" + index + "'>" + item + "</a></li>").join("") + "</ul>";
 }
 function closeDrawers(){
   [moduleDrawer,generalDrawer,voiceDrawer].forEach(el => { el.hidden = true; el.innerHTML = ""; });
@@ -201,35 +216,44 @@ function showSystem(){
   systemScreen.classList.add("active");
   window.scrollTo(0,0);
 }
-function showVoice(part,detail){
+function showVoice(part,detail,itemIndex){
   const data = voiceData[part] || voiceData.character;
   closeDrawers();
   systemScreen.classList.remove("active");
   voiceScreen.classList.add("active");
-  if(part !== "character" || detail){
+  const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
+  if(part !== "character" || detail || hasItem){
+    const title = hasItem ? data.items[itemIndex] : data.title;
+    const lead = hasItem ? (data.details[itemIndex] || data.lead) : data.lead;
+    const label = hasItem ? "ЭЛЕМЕНТ / " + String(itemIndex + 1).padStart(2,"0") : "СОСТАВ ЭЛЕМЕНТА";
     voiceDrawer.hidden = false;
     voiceDrawer.innerHTML =
       "<div class='drawer-top'><span>" + data.number + "</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
-      "<h2>" + data.title + "</h2><p>" + data.lead + "</p>" +
-      "<div class='drawer-label'>СОСТАВ ЭЛЕМЕНТА</div>" + listHTML(data.items) +
-      (data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
-      "<a class='drawer-action' href='#voice/" + part + "/details'><span class='arrow'>→</span>Подробнее</a>";
+      "<h2>" + title + "</h2><p>" + lead + "</p>" +
+      (hasItem ? "" : "<div class='drawer-label'>" + label + "</div>" + listHTML(data.items,"#voice/" + part)) +
+      (hasItem ? "<div class='drawer-section'><strong>ЧАСТЬ ЕДИНОЙ СИСТЕМЫ</strong><p>Этот элемент работает вместе с остальными компонентами Tone of Voice и помогает поддерживать единый стандарт коммуникации.</p></div>" : "") +
+      (detail && data.detail ? "<div class='drawer-section'><strong>КАК ПРИМЕНЯЕТСЯ</strong><p>" + data.detail + "</p></div>" : "") +
+      (!hasItem && data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
+      "<a class='drawer-action' href='#voice/" + part + "'><span class='arrow'>←</span>Вернуться к модели</a>";
   }
   window.scrollTo(0,0);
 }
-function showModule(key){
+function showModule(key,itemIndex){
   const data = moduleData[key];
   if(!data){showSystem();return;}
   closeDrawers();
   voiceScreen.classList.remove("active");
   systemScreen.classList.add("active");
+  const hasItem = Number.isInteger(itemIndex) && itemIndex >= 0 && itemIndex < data.items.length;
+  const title = hasItem ? data.items[itemIndex] : data.title;
+  const lead = hasItem ? (data.details[itemIndex] || data.lead) : data.lead;
   moduleDrawer.hidden = false;
   moduleDrawer.innerHTML =
     "<div class='drawer-top'><span>" + data.number + " / SYSTEM</span><button class='drawer-close' type='button' data-close aria-label='Закрыть'>×</button></div>" +
-    "<h2>" + data.title + "</h2><p>" + data.lead + "</p>" +
-    "<div class='drawer-label'>" + (data.label || "СОСТАВ НАПРАВЛЕНИЯ") + "</div>" + listHTML(data.items) +
-    (data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
-    "<a class='drawer-action' href='#system'><span class='arrow'>←</span>Вернуться к системе</a>";
+    "<h2>" + title + "</h2><p>" + lead + "</p>" +
+    (hasItem ? "<div class='drawer-section'><strong>НАПРАВЛЕНИЕ</strong><p>" + data.title + "</p></div>" : "<div class='drawer-label'>" + (data.label || "СОСТАВ НАПРАВЛЕНИЯ") + "</div>" + listHTML(data.items,"#module/" + key)) +
+    (!hasItem && data.result ? "<div class='drawer-section'><strong>РЕЗУЛЬТАТ</strong><p>" + data.result + "</p></div>" : "") +
+    "<a class='drawer-action' href='" + (hasItem ? "#module/" + key : "#system") + "'><span class='arrow'>←</span>" + (hasItem ? "Вернуться к направлению" : "Вернуться к системе") + "</a>";
   window.scrollTo(0,0);
 }
 function showGeneral(kind){
@@ -277,9 +301,11 @@ function renderRoute(){
   const parts = raw.replace(/^#/,"").split("/");
   const root = parts[0] || "system";
   if(root === "voice"){
-    showVoice(parts[1] || "character", parts[2] === "details");
+    if(parts[2] === "item") showVoice(parts[1] || "character", false, Number(parts[3]));
+    else showVoice(parts[1] || "character", parts[2] === "details");
   }else if(root === "module"){
-    showModule(parts[1]);
+    if(parts[2] === "item") showModule(parts[1], Number(parts[3]));
+    else showModule(parts[1]);
   }else if(root === "about" || root === "contacts" || root === "projects"){
     showGeneral(root);
   }else{
