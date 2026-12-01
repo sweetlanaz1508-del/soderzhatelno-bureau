@@ -10,7 +10,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--bg:#050505;--fg:#f4f3ef;--muted:#9b9b9b;--line:#ffffff42;--lime:#d8ff35;--mono:"Space Mono",monospace}
+:root{color-scheme:dark;--bg:#050505;--fg:#f4f3ef;--muted:#9b9b9b;--line:#ffffff42;--lime:#ffad42;--mono:"Space Mono",monospace}
 *{box-sizing:border-box}
 html,body{margin:0;min-height:100%;background:var(--bg);color:var(--fg);font-family:Manrope,Arial,sans-serif}
 body{overflow:hidden}
@@ -25,19 +25,19 @@ button{cursor:pointer}
 .visual-image{display:block;position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none;transition:transform .8s cubic-bezier(.16,1,.3,1),filter .8s ease;transform-origin:var(--focus-x,50%) var(--focus-y,50%);transform:perspective(1100px) translate3d(var(--parallax-x,0px),var(--parallax-y,0px),0) scale(var(--camera-zoom,1))}
 .visual-frame.zoomed .visual-image{filter:brightness(.72)}
 .orbit-system{position:absolute;z-index:2;left:50%;top:49%;width:36%;aspect-ratio:1;transform:translate(-50%,-50%);pointer-events:none;opacity:.7;mix-blend-mode:screen}
-.orbit-system .orbit{position:absolute;inset:0;border:1px solid #d8ff3560;border-radius:50%;box-shadow:0 0 16px #d8ff3510;animation:orbitSpin 24s linear infinite}
+.orbit-system .orbit{position:absolute;inset:0;border:1px solid #ffad4260;border-radius:50%;box-shadow:0 0 16px #ffad4210;animation:orbitSpin 24s linear infinite}
 .orbit-system .orbit:nth-child(2){inset:9%;transform:rotateX(68deg) rotateZ(25deg);border-style:dashed;animation:orbitReverse 31s linear infinite}
 .orbit-system .orbit:nth-child(3){inset:18%;transform:rotateY(66deg) rotateZ(-25deg);border-color:#fff5;animation:orbitSpin 18s linear infinite}
 .orbit-system:before,.orbit-system:after{content:"";position:absolute;left:50%;top:50%;width:7px;height:7px;border-radius:50%;background:var(--lime);box-shadow:0 0 14px var(--lime);transform:translate(-50%,-50%)}
 .orbit-system:after{width:4px;height:4px;background:#fff;animation:corePulse 2.6s ease-in-out infinite}
 .orbit-system .satellite{position:absolute;left:50%;top:0;width:5px;height:5px;border-radius:50%;background:#fff;box-shadow:0 0 12px #fff;transform:translateX(-50%);animation:satellitePulse 3s ease-in-out infinite}
-@keyframes orbitSpin{to{rotate:360deg}}@keyframes orbitReverse{to{rotate:-360deg}}@keyframes corePulse{50%{opacity:.35;scale:.55}}@keyframes satellitePulse{50%{box-shadow:0 0 22px 5px #d8ff3580}}
-.visual-frame .hotspot{transition:background .35s,border-color .35s,box-shadow .35s}.visual-frame .hotspot:hover{background:#d8ff3510;box-shadow:0 0 28px #d8ff3528,inset 0 0 18px #d8ff350c}
+@keyframes orbitSpin{to{rotate:360deg}}@keyframes orbitReverse{to{rotate:-360deg}}@keyframes corePulse{50%{opacity:.35;scale:.55}}@keyframes satellitePulse{50%{box-shadow:0 0 22px 5px #ffad4280}}
+.visual-frame .hotspot{transition:background .35s,border-color .35s,box-shadow .35s}.visual-frame .hotspot:hover{background:#ffad4210;box-shadow:0 0 28px #ffad4228,inset 0 0 18px #ffad420c}
 .screen.active{animation:screenIn .85s cubic-bezier(.16,1,.3,1) both}
 @keyframes screenIn{from{opacity:0;transform:scale(.965);filter:blur(10px)}to{opacity:1;transform:scale(1);filter:blur(0)}}
 .hero-value{position:absolute;z-index:3;left:2.4%;top:64.2%;width:23%;margin:0;color:#d0d0d0;font-size:clamp(8px,.68vw,11px);line-height:1.4;letter-spacing:-.01em;pointer-events:none;text-shadow:0 1px 8px #000}.hero-value span,.hero-value strong{display:block}.hero-value span{color:#999}.hero-value strong{margin-top:2px;font-weight:500;color:#eee}
 .hotspot{position:absolute;z-index:4;display:block;margin:0;padding:0;border:1px solid transparent;border-radius:2px;background:transparent;text-decoration:none;cursor:pointer;outline:none;-webkit-tap-highlight-color:transparent}
-.hotspot:hover,.hotspot:focus-visible{border-color:#d8ff35b8;box-shadow:0 0 0 1px #d8ff3533,0 0 22px #d8ff3533;background:#d8ff3508}
+.hotspot:hover,.hotspot:focus-visible{border-color:#ffad42b8;box-shadow:0 0 0 1px #ffad4233,0 0 22px #ffad4233;background:#ffad4208}
 .hotspot:focus-visible{outline:2px solid var(--lime);outline-offset:2px}
 .hotspot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 .drawer{position:absolute;z-index:8;display:flex;flex-direction:column;left:76.2%;top:18.7%;width:20.4%;height:66%;padding:2.2% 2%;border:1px solid #ffffff83;border-radius:7px;background:linear-gradient(145deg,#0b0b0bf5,#050505f8);box-shadow:0 16px 55px #000b;backdrop-filter:blur(16px);overflow:auto;animation:drawerIn .32s ease both}
@@ -79,11 +79,11 @@ button{cursor:pointer}
 .visual-frame{perspective:1400px;transform-style:preserve-3d;--depth:0px}
 .visual-frame:after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(ellipse at 50% 48%,transparent 36%,#0003 100%);opacity:.55}
 .spatial-network{position:absolute;z-index:2;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible;opacity:.78;mix-blend-mode:screen}
-.spatial-network .link{fill:none;stroke:#d8ff3548;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 8;animation:linkFlow 18s linear infinite}
+.spatial-network .link{fill:none;stroke:#ffad4248;stroke-width:1;vector-effect:non-scaling-stroke;stroke-dasharray:3 8;animation:linkFlow 18s linear infinite}
 .spatial-network .link.alt{stroke:#fff3;stroke-dasharray:1 11;animation-duration:25s}
-.spatial-network .node{fill:#d8ff35;filter:drop-shadow(0 0 5px #d8ff35);transform-box:fill-box;transform-origin:center;animation:nodeBreathe 3.6s ease-in-out infinite}
+.spatial-network .node{fill:#ffad42;filter:drop-shadow(0 0 5px #ffad42);transform-box:fill-box;transform-origin:center;animation:nodeBreathe 3.6s ease-in-out infinite}
 .spatial-network .node:nth-of-type(2n){animation-delay:-1.4s}
-.spatial-network .signal{fill:none;stroke:#d8ff35;stroke-width:1;opacity:.65;transform-box:fill-box;transform-origin:center;animation:signalPulse 4s ease-out infinite}
+.spatial-network .signal{fill:none;stroke:#ffad42;stroke-width:1;opacity:.65;transform-box:fill-box;transform-origin:center;animation:signalPulse 4s ease-out infinite}
 @keyframes linkFlow{to{stroke-dashoffset:-110}}
 @keyframes nodeBreathe{50%{opacity:.35;transform:scale(.62)}}
 @keyframes signalPulse{0%{opacity:.65;transform:scale(.3)}100%{opacity:0;transform:scale(3.2)}}
@@ -105,14 +105,14 @@ button{cursor:pointer}
 .service-heading p{font-size:clamp(11px,.95vw,14px);line-height:1.6;color:#b9b9b9;max-width:510px}
 .service-map{position:absolute;inset:0;z-index:2}
 .service-connections{position:absolute;inset:0;width:100%;height:100%;overflow:visible;pointer-events:none}
-.service-link{fill:none;stroke:#d8ff3566;stroke-width:1.2;stroke-dasharray:4 8;vector-effect:non-scaling-stroke;animation:linkFlow 17s linear infinite}
-.service-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(120px,17vw,240px);aspect-ratio:1;border:1px solid #d8ff3577;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle,#26301a 0%,#0a0d08 68%);box-shadow:0 0 60px #d8ff3515,inset 0 0 40px #d8ff3510;text-align:center}
-.service-core:before,.service-core:after{content:"";position:absolute;inset:-12%;border:1px solid #d8ff3528;border-radius:50%;animation:orbitSpin 35s linear infinite}
+.service-link{fill:none;stroke:#ffad4266;stroke-width:1.2;stroke-dasharray:4 8;vector-effect:non-scaling-stroke;animation:linkFlow 17s linear infinite}
+.service-core{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:clamp(120px,17vw,240px);aspect-ratio:1;border:1px solid #ffad4277;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:9px;background:radial-gradient(circle,#26301a 0%,#0a0d08 68%);box-shadow:0 0 60px #ffad4215,inset 0 0 40px #ffad4210;text-align:center}
+.service-core:before,.service-core:after{content:"";position:absolute;inset:-12%;border:1px solid #ffad4228;border-radius:50%;animation:orbitSpin 35s linear infinite}
 .service-core:after{inset:-23%;border-style:dashed;animation:orbitReverse 50s linear infinite}
 .service-core span,.service-core small{font:8px var(--mono);color:#999;letter-spacing:.08em}
 .service-core strong{font:clamp(12px,1.2vw,18px) var(--mono);color:var(--lime);letter-spacing:.08em}
 .service-node{position:absolute;left:var(--x);top:var(--y);transform:translate(-50%,-50%);width:clamp(115px,15vw,205px);min-height:66px;padding:12px 14px;border:1px solid #ffffff35;background:#090b09eF;backdrop-filter:blur(12px);display:flex;flex-direction:column;justify-content:center;gap:6px;transition:border-color .3s,background .3s,transform .4s cubic-bezier(.16,1,.3,1),box-shadow .3s}
-.service-node:hover,.service-node:focus-visible,.service-node.selected{border-color:var(--lime);background:#171d11;box-shadow:0 0 28px #d8ff3520;transform:translate(-50%,-50%) scale(1.055)}
+.service-node:hover,.service-node:focus-visible,.service-node.selected{border-color:var(--lime);background:#171d11;box-shadow:0 0 28px #ffad4220;transform:translate(-50%,-50%) scale(1.055)}
 .service-node .node-index{font:9px var(--mono);color:var(--lime)}
 .service-node .node-name{font-size:clamp(10px,.8vw,12px);line-height:1.35;color:#eee}
 .service-node .node-dot{position:absolute;right:12px;top:14px;width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
@@ -182,9 +182,9 @@ button{cursor:pointer}
 @keyframes glowPulse{50%{opacity:.35}}
 @keyframes modelDash{to{stroke-dashoffset:-180}}
 .service-hotspots{position:absolute;z-index:5;inset:0}
-.service-hotspot{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;transform:translate(-50%,-50%);border:1px solid #d8ff3590;border-radius:50%;background:#0b100bd9;box-shadow:0 0 0 5px #d8ff3510,0 0 22px #d8ff3525;display:grid;place-items:center;transition:transform .3s,background .3s,box-shadow .3s}
+.service-hotspot{position:absolute;left:var(--x);top:var(--y);width:30px;height:30px;transform:translate(-50%,-50%);border:1px solid #ffad4290;border-radius:50%;background:#0b100bd9;box-shadow:0 0 0 5px #ffad4210,0 0 22px #ffad4225;display:grid;place-items:center;transition:transform .3s,background .3s,box-shadow .3s}
 .service-hotspot:before{content:"";width:5px;height:5px;border-radius:50%;background:var(--lime);box-shadow:0 0 10px var(--lime)}
-.service-hotspot:hover,.service-hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.28);background:#d8ff3525;box-shadow:0 0 0 9px #d8ff3512,0 0 30px #d8ff3560;outline:none}
+.service-hotspot:hover,.service-hotspot:focus-visible{transform:translate(-50%,-50%) scale(1.28);background:#ffad4225;box-shadow:0 0 0 9px #ffad4212,0 0 30px #ffad4260;outline:none}
 .service-hotspot span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .service-stage-foot{position:absolute;z-index:6;left:4.5%;right:4.5%;bottom:4%;display:flex;justify-content:space-between;gap:16px;border-top:1px solid #ffffff25;padding-top:12px;color:#888;font:8px var(--mono);letter-spacing:.1em}
 .service-drawer{position:absolute;z-index:9;left:auto;right:3.5%;top:14%;width:min(29%,390px);height:72%;padding:22px 20px;border:1px solid #ffffff45;border-radius:9px;background:linear-gradient(145deg,#101410f7,#050705fa);box-shadow:0 20px 70px #000c;backdrop-filter:blur(22px);overflow:auto}
@@ -473,9 +473,9 @@ function showVoice(part,detail,itemIndex){
 }
 function serviceScene(key){
  const start = `<svg class="scene-svg" viewBox="0 0 1000 562" preserveAspectRatio="xMidYMid meet" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Интерактивная смысловая визуализация направления"><defs>
- <radialGradient id="aura"><stop stop-color="#d8ff35" stop-opacity=".2"/><stop offset="1" stop-color="#d8ff35" stop-opacity="0"/></radialGradient>
- <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4dc" stop-opacity=".65"/><stop offset=".35" stop-color="#d8ff35" stop-opacity=".18"/><stop offset="1" stop-color="#d8ff35" stop-opacity=".02"/></linearGradient>
- <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ff35" stop-opacity=".24"/><stop offset=".5" stop-color="#d8ff35" stop-opacity=".025"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
+ <radialGradient id="aura"><stop stop-color="#ffad42" stop-opacity=".2"/><stop offset="1" stop-color="#ffad42" stop-opacity="0"/></radialGradient>
+ <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#f4f4dc" stop-opacity=".65"/><stop offset=".35" stop-color="#ffad42" stop-opacity=".18"/><stop offset="1" stop-color="#ffad42" stop-opacity=".02"/></linearGradient>
+ <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffad42" stop-opacity=".24"/><stop offset=".5" stop-color="#ffad42" stop-opacity=".025"/><stop offset="1" stop-color="#fff" stop-opacity=".12"/></linearGradient>
  <filter id="glow"><feGaussianBlur stdDeviation="7" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
  <filter id="soft"><feGaussianBlur stdDeviation="18"/></filter>
  </defs><style>
@@ -485,10 +485,10 @@ function serviceScene(key){
  .float2{transform-box:fill-box;transform-origin:center;animation:sceneFloat 7.5s ease-in-out -2s infinite}
  .pulse{animation:scenePulse 3.8s ease-in-out infinite}
  .dash{stroke-dasharray:5 10;animation:linkFlow 22s linear infinite}
- .metal{fill:url(#metal);stroke:#d8ff35;stroke-opacity:.72;stroke-width:1.2}
- .hair{fill:none;stroke:#d8ff35;stroke-opacity:.5;stroke-width:1}
+ .metal{fill:url(#metal);stroke:#ffad42;stroke-opacity:.72;stroke-width:1.2}
+ .hair{fill:none;stroke:#ffad42;stroke-opacity:.5;stroke-width:1}
  .micro{font:10px monospace;letter-spacing:2px;fill:#aeb39d}
- .tag{font:12px monospace;letter-spacing:2px;fill:#d8ff35}
+ .tag{font:12px monospace;letter-spacing:2px;fill:#ffad42}
  @keyframes sceneFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-9px)}}
  @keyframes scenePulse{0%,100%{opacity:.55}50%{opacity:1}}
  </style>`;
@@ -496,59 +496,59 @@ function serviceScene(key){
  research:`<ellipse cx="500" cy="292" rx="340" ry="210" fill="url(#aura)" filter="url(#soft)"/>
  <g class="orbit"><ellipse cx="500" cy="282" rx="330" ry="112" class="hair" transform="rotate(-19 500 282)"/><ellipse cx="500" cy="282" rx="300" ry="165" class="hair" transform="rotate(32 500 282)"/><path d="M170 280Q500 20 830 280Q500 540 170 280Z" class="hair dash"/></g>
  <g opacity=".65" stroke="#fff" stroke-opacity=".22"><path d="M500 55V510M150 282H850M260 95L740 470M740 95L260 470"/></g>
- <g class="float"><path d="M500 140L620 210L620 350L500 420L380 350L380 210Z" fill="url(#glass)" stroke="#d8ff35" stroke-opacity=".8"/><path d="M500 140L500 280L620 350M500 280L380 350M500 280L620 210L500 140L380 210Z" class="hair"/><circle cx="500" cy="280" r="73" fill="#080b06" stroke="#d8ff35" stroke-width="1.5"/><circle cx="500" cy="280" r="56" fill="url(#aura)" stroke="#d8ff35" stroke-opacity=".5"/><circle cx="500" cy="280" r="27" fill="#d8ff35" fill-opacity=".12" stroke="#d8ff35" filter="url(#glow)"/><circle cx="500" cy="280" r="8" fill="#eaff9b"/></g>
+ <g class="float"><path d="M500 140L620 210L620 350L500 420L380 350L380 210Z" fill="url(#glass)" stroke="#ffad42" stroke-opacity=".8"/><path d="M500 140L500 280L620 350M500 280L380 350M500 280L620 210L500 140L380 210Z" class="hair"/><circle cx="500" cy="280" r="73" fill="#080b06" stroke="#ffad42" stroke-width="1.5"/><circle cx="500" cy="280" r="56" fill="url(#aura)" stroke="#ffad42" stroke-opacity=".5"/><circle cx="500" cy="280" r="27" fill="#ffad42" fill-opacity=".12" stroke="#ffad42" filter="url(#glow)"/><circle cx="500" cy="280" r="8" fill="#eaff9b"/></g>
  <g class="float2"><path d="M270 160L320 132L370 160L320 188Z" class="metal"/><path d="M270 160V218L320 246V188M370 160V218L320 246" class="hair"/><path d="M685 365L735 337L785 365L735 393Z" class="metal"/><path d="M685 365V423L735 451V393M785 365V423L735 451" class="hair"/></g>
- <g fill="#d8ff35" filter="url(#glow)"><circle cx="320" cy="160" r="4"/><circle cx="735" cy="365" r="4"/><circle cx="500" cy="75" r="3"/><circle cx="820" cy="280" r="3"/></g>
+ <g fill="#ffad42" filter="url(#glow)"><circle cx="320" cy="160" r="4"/><circle cx="735" cy="365" r="4"/><circle cx="500" cy="75" r="3"/><circle cx="820" cy="280" r="3"/></g>
  <g class="micro"><text x="205" y="115">MARKET FIELD / 01</text><text x="700" y="120">AUDIENCE / 02</text><text x="730" y="475">CONTEXT / 03</text><text x="170" y="450">INSIGHT / 04</text></g><text x="500" y="500" text-anchor="middle" class="tag">SIGNAL → PATTERN → DECISION</text>`,
  position:`<ellipse cx="500" cy="285" rx="320" ry="190" fill="url(#aura)" filter="url(#soft)"/>
- <g opacity=".55" stroke="#d8ff35" stroke-width="1"><path d="M500 55V510M170 285H830M270 100L730 470M730 100L270 470" class="dash"/><circle cx="500" cy="285" r="225" fill="none"/><circle cx="500" cy="285" r="165" fill="none" stroke-dasharray="2 9"/><circle cx="500" cy="285" r="105" fill="none"/></g>
+ <g opacity=".55" stroke="#ffad42" stroke-width="1"><path d="M500 55V510M170 285H830M270 100L730 470M730 100L270 470" class="dash"/><circle cx="500" cy="285" r="225" fill="none"/><circle cx="500" cy="285" r="165" fill="none" stroke-dasharray="2 9"/><circle cx="500" cy="285" r="105" fill="none"/></g>
  <g class="orbit"><ellipse cx="500" cy="285" rx="285" ry="86" transform="rotate(-28 500 285)" class="hair"/><ellipse cx="500" cy="285" rx="285" ry="86" transform="rotate(28 500 285)" class="hair"/></g>
- <g class="float"><path d="M500 145L625 215L625 355L500 425L375 355L375 215Z" fill="url(#glass)" stroke="#d8ff35" stroke-opacity=".7"/><path d="M500 145V285L625 355M500 285L375 355M500 285L625 215L500 145L375 215" class="hair"/><circle cx="500" cy="285" r="63" fill="#090d07" stroke="#d8ff35" stroke-width="2"/><circle cx="500" cy="285" r="45" fill="url(#aura)"/><path d="M478 285L493 300L525 264" fill="none" stroke="#eaff9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/></g>
- <g class="float2"><circle cx="500" cy="75" r="28" fill="#0b1008" stroke="#d8ff35"/><circle cx="500" cy="75" r="5" fill="#d8ff35"/><circle cx="775" cy="285" r="28" fill="#0b1008" stroke="#d8ff35"/><circle cx="775" cy="285" r="5" fill="#d8ff35"/><circle cx="500" cy="495" r="28" fill="#0b1008" stroke="#d8ff35"/><circle cx="500" cy="495" r="5" fill="#d8ff35"/><circle cx="225" cy="285" r="28" fill="#0b1008" stroke="#d8ff35"/><circle cx="225" cy="285" r="5" fill="#d8ff35"/></g>
+ <g class="float"><path d="M500 145L625 215L625 355L500 425L375 355L375 215Z" fill="url(#glass)" stroke="#ffad42" stroke-opacity=".7"/><path d="M500 145V285L625 355M500 285L375 355M500 285L625 215L500 145L375 215" class="hair"/><circle cx="500" cy="285" r="63" fill="#090d07" stroke="#ffad42" stroke-width="2"/><circle cx="500" cy="285" r="45" fill="url(#aura)"/><path d="M478 285L493 300L525 264" fill="none" stroke="#eaff9b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" filter="url(#glow)"/></g>
+ <g class="float2"><circle cx="500" cy="75" r="28" fill="#0b1008" stroke="#ffad42"/><circle cx="500" cy="75" r="5" fill="#ffad42"/><circle cx="775" cy="285" r="28" fill="#0b1008" stroke="#ffad42"/><circle cx="775" cy="285" r="5" fill="#ffad42"/><circle cx="500" cy="495" r="28" fill="#0b1008" stroke="#ffad42"/><circle cx="500" cy="495" r="5" fill="#ffad42"/><circle cx="225" cy="285" r="28" fill="#0b1008" stroke="#ffad42"/><circle cx="225" cy="285" r="5" fill="#ffad42"/></g>
  <g class="micro" text-anchor="middle"><text x="500" y="32">CATEGORY</text><text x="850" y="290">DIFFERENCE</text><text x="500" y="550">PROOF</text><text x="150" y="290">AUDIENCE</text></g><text x="500" y="375" text-anchor="middle" class="tag">ONE CLEAR POSITION</text>`,
  content:`<ellipse cx="500" cy="300" rx="330" ry="185" fill="url(#aura)" filter="url(#soft)"/>
  <g class="orbit"><path d="M175 390L500 90L825 390" class="hair"/><path d="M205 425L500 155L795 425" class="hair"/><path d="M245 460L500 220L755 460" class="hair"/></g>
- <g class="float"><path d="M500 85L760 205L500 325L240 205Z" fill="#d8ff35" fill-opacity=".09" stroke="#d8ff35"/><path d="M500 85V325M240 205L500 325L760 205" class="hair"/><path d="M500 165L700 260L500 355L300 260Z" fill="#d8ff35" fill-opacity=".13" stroke="#d8ff35"/><path d="M500 165V355M300 260L500 355L700 260" class="hair"/><path d="M500 245L630 307L500 369L370 307Z" fill="#d8ff35" fill-opacity=".18" stroke="#d8ff35"/><path d="M500 245V369M370 307L500 369L630 307" class="hair"/><path d="M500 330L570 364L500 398L430 364Z" fill="#d8ff35" fill-opacity=".28" stroke="#d8ff35"/><path d="M500 330V398" class="hair"/></g>
+ <g class="float"><path d="M500 85L760 205L500 325L240 205Z" fill="#ffad42" fill-opacity=".09" stroke="#ffad42"/><path d="M500 85V325M240 205L500 325L760 205" class="hair"/><path d="M500 165L700 260L500 355L300 260Z" fill="#ffad42" fill-opacity=".13" stroke="#ffad42"/><path d="M500 165V355M300 260L500 355L700 260" class="hair"/><path d="M500 245L630 307L500 369L370 307Z" fill="#ffad42" fill-opacity=".18" stroke="#ffad42"/><path d="M500 245V369M370 307L500 369L630 307" class="hair"/><path d="M500 330L570 364L500 398L430 364Z" fill="#ffad42" fill-opacity=".28" stroke="#ffad42"/><path d="M500 330V398" class="hair"/></g>
  <g class="tag" text-anchor="middle"><text x="500" y="130">IDEA</text><text x="500" y="215">STRUCTURE</text><text x="500" y="295">CONTENT</text><text x="500" y="385">ACTION</text></g>
  <g class="micro"><text x="105" y="185">01 / MESSAGE</text><text x="775" y="245">02 / ARGUMENT</text><text x="120" y="430">03 / FORMAT</text><text x="780" y="440">04 / EXPERIENCE</text></g>
- <path d="M500 70V45M500 420V490" class="hair dash"/><circle cx="500" cy="45" r="4" fill="#d8ff35" class="pulse"/><circle cx="500" cy="490" r="4" fill="#d8ff35" class="pulse"/>`,
+ <path d="M500 70V45M500 420V490" class="hair dash"/><circle cx="500" cy="45" r="4" fill="#ffad42" class="pulse"/><circle cx="500" cy="490" r="4" fill="#ffad42" class="pulse"/>`,
  editorial:`<ellipse cx="500" cy="285" rx="350" ry="165" fill="url(#aura)" filter="url(#soft)"/>
- <path d="M115 285H885" stroke="#d8ff35" stroke-opacity=".5" stroke-dasharray="3 9" class="dash"/>
- <g class="float"><g transform="translate(145 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><path d="M22 80L50 67M22 104L50 91M22 128L50 115" stroke="#d8ff35" stroke-width="3"/></g>
- <g transform="translate(365 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><circle cx="88" cy="98" r="25" fill="none" stroke="#d8ff35"/><path d="M88 73V123M63 98H113" class="hair"/></g>
- <g transform="translate(585 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><path d="M25 92L45 112L100 72M25 130L45 150L100 110" fill="none" stroke="#d8ff35" stroke-width="3"/></g>
- <g transform="translate(805 145)"><path d="M0 25L65 0L105 24L40 50Z" class="metal"/><path d="M0 25V185L40 210V50M40 50L105 24V184L40 210M105 24L65 0V160" class="hair"/><path d="M16 95H85M16 120H75M16 145H65" stroke="#d8ff35" stroke-width="2"/></g></g>
+ <path d="M115 285H885" stroke="#ffad42" stroke-opacity=".5" stroke-dasharray="3 9" class="dash"/>
+ <g class="float"><g transform="translate(145 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><path d="M22 80L50 67M22 104L50 91M22 128L50 115" stroke="#ffad42" stroke-width="3"/></g>
+ <g transform="translate(365 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><circle cx="88" cy="98" r="25" fill="none" stroke="#ffad42"/><path d="M88 73V123M63 98H113" class="hair"/></g>
+ <g transform="translate(585 145)"><path d="M0 25L115 0L175 32L60 58Z" class="metal"/><path d="M0 25V185L60 220V58M60 58L175 32V192L60 220M175 32L115 0V160" class="hair"/><path d="M25 92L45 112L100 72M25 130L45 150L100 110" fill="none" stroke="#ffad42" stroke-width="3"/></g>
+ <g transform="translate(805 145)"><path d="M0 25L65 0L105 24L40 50Z" class="metal"/><path d="M0 25V185L40 210V50M40 50L105 24V184L40 210M105 24L65 0V160" class="hair"/><path d="M16 95H85M16 120H75M16 145H65" stroke="#ffad42" stroke-width="2"/></g></g>
  <g class="tag" text-anchor="middle"><text x="230" y="410">BRIEF</text><text x="450" y="410">FACTS</text><text x="670" y="410">EDIT</text><text x="855" y="410">CHECK</text></g>
  <g class="micro" text-anchor="middle"><text x="230" y="435">ЗАДАЧА</text><text x="450" y="435">ФАКТУРА</text><text x="670" y="435">РЕДАКТУРА</text><text x="855" y="435">КАЧЕСТВО</text></g>
- <g fill="#d8ff35" filter="url(#glow)"><circle cx="230" cy="285" r="5"/><circle cx="450" cy="285" r="5"/><circle cx="670" cy="285" r="5"/><circle cx="855" cy="285" r="5"/></g><text x="500" y="500" text-anchor="middle" class="tag">A LIVING EDITORIAL ENGINE</text>`,
+ <g fill="#ffad42" filter="url(#glow)"><circle cx="230" cy="285" r="5"/><circle cx="450" cy="285" r="5"/><circle cx="670" cy="285" r="5"/><circle cx="855" cy="285" r="5"/></g><text x="500" y="500" text-anchor="middle" class="tag">A LIVING EDITORIAL ENGINE</text>`,
  packaging:`<ellipse cx="500" cy="300" rx="320" ry="190" fill="url(#aura)" filter="url(#soft)"/>
  <g class="orbit"><ellipse cx="500" cy="280" rx="315" ry="105" transform="rotate(-25 500 280)" class="hair"/><ellipse cx="500" cy="280" rx="315" ry="105" transform="rotate(25 500 280)" class="hair"/></g>
- <g class="float"><path d="M500 80L745 205L500 330L255 205Z" fill="url(#glass)" stroke="#d8ff35" stroke-width="1.5"/><path d="M255 205V340L500 475L745 340V205" fill="#d8ff35" fill-opacity=".035" stroke="#d8ff35" stroke-opacity=".7"/><path d="M500 330V475M500 80V330M255 205L500 340L745 205" class="hair"/>
- <path d="M500 140L675 230L500 320L325 230Z" fill="#d8ff35" fill-opacity=".11" stroke="#d8ff35"/><path d="M325 230V320L500 410L675 320V230M500 320V410" class="hair"/>
- <path d="M500 205L605 260L500 315L395 260Z" fill="#d8ff35" fill-opacity=".2" stroke="#d8ff35"/><path d="M395 260V315L500 370L605 315V260M500 315V370" class="hair"/>
- <path d="M500 260L550 286L500 312L450 286Z" fill="#d8ff35" fill-opacity=".32" stroke="#eaff9b"/><path d="M450 286V315L500 342L550 315V286" class="hair"/></g>
+ <g class="float"><path d="M500 80L745 205L500 330L255 205Z" fill="url(#glass)" stroke="#ffad42" stroke-width="1.5"/><path d="M255 205V340L500 475L745 340V205" fill="#ffad42" fill-opacity=".035" stroke="#ffad42" stroke-opacity=".7"/><path d="M500 330V475M500 80V330M255 205L500 340L745 205" class="hair"/>
+ <path d="M500 140L675 230L500 320L325 230Z" fill="#ffad42" fill-opacity=".11" stroke="#ffad42"/><path d="M325 230V320L500 410L675 320V230M500 320V410" class="hair"/>
+ <path d="M500 205L605 260L500 315L395 260Z" fill="#ffad42" fill-opacity=".2" stroke="#ffad42"/><path d="M395 260V315L500 370L605 315V260M500 315V370" class="hair"/>
+ <path d="M500 260L550 286L500 312L450 286Z" fill="#ffad42" fill-opacity=".32" stroke="#eaff9b"/><path d="M450 286V315L500 342L550 315V286" class="hair"/></g>
  <g class="tag" text-anchor="middle"><text x="500" y="115">VALUE</text><text x="500" y="195">STORY</text><text x="500" y="270">FORM</text><text x="500" y="365">PRODUCT</text></g>
  <g class="micro"><text x="145" y="205">POSITION</text><text x="765" y="205">MESSAGE</text><text x="150" y="390">CONTENT</text><text x="760" y="390">DESIGN SYSTEM</text></g>
  <g class="float2"><path d="M210 130L255 105L300 130L255 155Z" class="metal"/><path d="M700 420L745 395L790 420L745 445Z" class="metal"/></g><text x="500" y="520" text-anchor="middle" class="tag">MAKE VALUE TANGIBLE</text>`,
  communication:`<ellipse cx="500" cy="285" rx="350" ry="205" fill="url(#aura)" filter="url(#soft)"/>
  <g class="orbit"><circle cx="500" cy="285" r="230" class="hair"/><ellipse cx="500" cy="285" rx="330" ry="112" transform="rotate(28 500 285)" class="hair"/><ellipse cx="500" cy="285" rx="330" ry="112" transform="rotate(-28 500 285)" class="hair"/></g>
- <g stroke="#d8ff35" stroke-opacity=".48" fill="none"><path d="M500 285L500 70M500 285L710 165M500 285L735 390M500 285L500 500M500 285L265 390M500 285L290 165" class="dash"/><path d="M290 165L710 165L735 390L500 500L265 390Z"/></g>
- <g class="float"><circle cx="500" cy="285" r="92" fill="#0a0e07" stroke="#d8ff35" stroke-width="1.5"/><circle cx="500" cy="285" r="72" fill="url(#aura)" stroke="#d8ff35" stroke-opacity=".55"/><circle cx="500" cy="285" r="46" fill="#d8ff35" fill-opacity=".12" stroke="#d8ff35"/><text x="500" y="280" text-anchor="middle" class="tag">ONE</text><text x="500" y="300" text-anchor="middle" class="tag">VOICE</text></g>
- <g class="float2"><g fill="#0b1008" stroke="#d8ff35" stroke-width="1.5"><path d="M500 42L550 70L550 126L500 154L450 126L450 70Z"/><path d="M710 135L760 163L760 219L710 247L660 219L660 163Z"/><path d="M735 360L785 388L785 444L735 472L685 444L685 388Z"/><path d="M500 470L550 498L550 554L500 582L450 554L450 498Z"/><path d="M265 360L315 388L315 444L265 472L215 444L215 388Z"/><path d="M290 135L340 163L340 219L290 247L240 219L240 163Z"/></g><g fill="#d8ff35"><circle cx="500" cy="98" r="5"/><circle cx="710" cy="191" r="5"/><circle cx="735" cy="416" r="5"/><circle cx="500" cy="526" r="5"/><circle cx="265" cy="416" r="5"/><circle cx="290" cy="191" r="5"/></g></g>
+ <g stroke="#ffad42" stroke-opacity=".48" fill="none"><path d="M500 285L500 70M500 285L710 165M500 285L735 390M500 285L500 500M500 285L265 390M500 285L290 165" class="dash"/><path d="M290 165L710 165L735 390L500 500L265 390Z"/></g>
+ <g class="float"><circle cx="500" cy="285" r="92" fill="#0a0e07" stroke="#ffad42" stroke-width="1.5"/><circle cx="500" cy="285" r="72" fill="url(#aura)" stroke="#ffad42" stroke-opacity=".55"/><circle cx="500" cy="285" r="46" fill="#ffad42" fill-opacity=".12" stroke="#ffad42"/><text x="500" y="280" text-anchor="middle" class="tag">ONE</text><text x="500" y="300" text-anchor="middle" class="tag">VOICE</text></g>
+ <g class="float2"><g fill="#0b1008" stroke="#ffad42" stroke-width="1.5"><path d="M500 42L550 70L550 126L500 154L450 126L450 70Z"/><path d="M710 135L760 163L760 219L710 247L660 219L660 163Z"/><path d="M735 360L785 388L785 444L735 472L685 444L685 388Z"/><path d="M500 470L550 498L550 554L500 582L450 554L450 498Z"/><path d="M265 360L315 388L315 444L265 472L215 444L215 388Z"/><path d="M290 135L340 163L340 219L290 247L240 219L240 163Z"/></g><g fill="#ffad42"><circle cx="500" cy="98" r="5"/><circle cx="710" cy="191" r="5"/><circle cx="735" cy="416" r="5"/><circle cx="500" cy="526" r="5"/><circle cx="265" cy="416" r="5"/><circle cx="290" cy="191" r="5"/></g></g>
  <g class="micro" text-anchor="middle"><text x="500" y="20">MEDIA</text><text x="820" y="130">CLIENTS</text><text x="855" y="475">CHANNELS</text><text x="500" y="555">TEAM</text><text x="145" y="475">EXPERTS</text><text x="180" y="130">COMMUNITY</text></g><text x="500" y="535" text-anchor="middle" class="tag">A SYSTEM OF SIGNALS & RELATIONSHIPS</text>`
  };
  return start+(scenes[key]||scenes.research)+"</svg>";
 }
 function serviceModelMarkup(key){
- const commonStart = "<svg class='service-model' viewBox='0 0 900 620' role='img' aria-label='Объёмная интерактивная модель направления'><defs><linearGradient id='metalA' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#f2f1df'/><stop offset='.38' stop-color='#78816d'/><stop offset='1' stop-color='#20291e'/></linearGradient><linearGradient id='metalB' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#d8ff65'/><stop offset='.5' stop-color='#718b3e'/><stop offset='1' stop-color='#182315'/></linearGradient><linearGradient id='glass' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#d8ff35' stop-opacity='.55'/><stop offset='.45' stop-color='#9dbb70' stop-opacity='.12'/><stop offset='1' stop-color='#fff' stop-opacity='.04'/></linearGradient><radialGradient id='coreGlow'><stop stop-color='#d8ff35' stop-opacity='.34'/><stop offset='1' stop-color='#d8ff35' stop-opacity='0'/></radialGradient><filter id='softGlow' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='18'/></filter></defs><ellipse cx='470' cy='330' rx='300' ry='210' fill='url(#coreGlow)' filter='url(#softGlow)'/>";
- const commonEnd = "<g class='model-rotor' fill='none' stroke='#d8ff35' stroke-opacity='.42'><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(-24 470 310)' stroke-width='1.2'/><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(32 470 310)' stroke-width='1' stroke-dasharray='3 12'/><circle cx='470' cy='310' r='250' stroke-opacity='.2' stroke-dasharray='2 14'/></g><g fill='#d8ff35'><circle cx='120' cy='220' r='4'/><circle cx='740' cy='130' r='3'/><circle cx='770' cy='430' r='4'/></g></svg>";
+ const commonStart = "<svg class='service-model' viewBox='0 0 900 620' role='img' aria-label='Объёмная интерактивная модель направления'><defs><linearGradient id='metalA' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#f2f1df'/><stop offset='.38' stop-color='#78816d'/><stop offset='1' stop-color='#20291e'/></linearGradient><linearGradient id='metalB' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#d8ff65'/><stop offset='.5' stop-color='#718b3e'/><stop offset='1' stop-color='#182315'/></linearGradient><linearGradient id='glass' x1='0' y1='0' x2='1' y2='1'><stop stop-color='#ffad42' stop-opacity='.55'/><stop offset='.45' stop-color='#9dbb70' stop-opacity='.12'/><stop offset='1' stop-color='#fff' stop-opacity='.04'/></linearGradient><radialGradient id='coreGlow'><stop stop-color='#ffad42' stop-opacity='.34'/><stop offset='1' stop-color='#ffad42' stop-opacity='0'/></radialGradient><filter id='softGlow' x='-100%' y='-100%' width='300%' height='300%'><feGaussianBlur stdDeviation='18'/></filter></defs><ellipse cx='470' cy='330' rx='300' ry='210' fill='url(#coreGlow)' filter='url(#softGlow)'/>";
+ const commonEnd = "<g class='model-rotor' fill='none' stroke='#ffad42' stroke-opacity='.42'><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(-24 470 310)' stroke-width='1.2'/><ellipse cx='470' cy='310' rx='350' ry='118' transform='rotate(32 470 310)' stroke-width='1' stroke-dasharray='3 12'/><circle cx='470' cy='310' r='250' stroke-opacity='.2' stroke-dasharray='2 14'/></g><g fill='#ffad42'><circle cx='120' cy='220' r='4'/><circle cx='740' cy='130' r='3'/><circle cx='770' cy='430' r='4'/></g></svg>";
  const models = {
- research: "<g class='model-float'><path d='M455 115 585 190 585 340 455 415 325 340 325 190Z' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><path d='M455 115 455 265 325 340M455 265 585 190M455 265 585 340' fill='none' stroke='#e7f2cf' stroke-opacity='.6'/><path d='M455 265 520 303 520 378 455 415 390 378 390 303Z' fill='url(#metalB)' stroke='#d8ff35'/><path d='M455 265 455 340 390 378M455 340 520 303M455 340 520 378' fill='none' stroke='#f2f4e8' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35' stroke-opacity='.65'><path d='M200 205 260 170 320 205 260 240Z'/><path d='M200 205V275L260 310V240Z' fill='#303b2a'/><path d='M260 240 320 205V275L260 310Z' fill='#6b795c'/><path d='M625 400 685 365 745 400 685 435Z'/><path d='M625 400V470L685 505V435Z' fill='#303b2a'/><path d='M685 435 745 400V470L685 505Z' fill='#6b795c'/></g>",
- position: "<g class='model-float'><path d='M465 105 640 205 465 305 290 205Z' fill='url(#metalA)' stroke='#e6edda' stroke-opacity='.8'/><path d='M290 205 465 305V485L290 385Z' fill='#34402d' stroke='#d8ff35' stroke-opacity='.7'/><path d='M465 305 640 205V385L465 485Z' fill='url(#metalB)' stroke='#d8ff35' stroke-opacity='.8'/><path d='M465 105V305' stroke='#fff' stroke-opacity='.55'/><path d='M375 205 465 257 555 205' fill='none' stroke='#fff' stroke-opacity='.55'/></g><g class='model-float delay'><path d='M465 185 535 225 465 265 395 225Z' fill='#d8ff35' fill-opacity='.2' stroke='#d8ff35'/><path d='M395 225V305L465 345V265Z' fill='#647a42' fill-opacity='.8' stroke='#d8ff35'/><path d='M465 265 535 225V305L465 345Z' fill='#182218' stroke='#d8ff35'/></g>",
- content: "<g class='model-float' stroke='#d8ff35' stroke-width='1.4'><path d='M280 160 480 75 680 160 480 245Z' fill='url(#metalA)'/><path d='M280 160V390L480 480V245Z' fill='#273326'/><path d='M480 245 680 160V390L480 480Z' fill='url(#metalB)'/><path d='M335 205 480 143 625 205 480 267Z' fill='url(#glass)'/><path d='M335 205V365L480 430V267Z' fill='#172119' fill-opacity='.85'/><path d='M480 267 625 205V365L480 430Z' fill='#829b59' fill-opacity='.45'/></g><g class='model-float delay' fill='none' stroke='#f0f2e7' stroke-opacity='.7'><path d='M335 205 480 267 625 205M480 267V430'/><path d='M365 305 480 355 595 305' stroke-dasharray='4 8'/><path d='M365 345 480 395 595 345' stroke-dasharray='4 8'/></g>",
- editorial: "<g class='model-rotor' fill='none' stroke='#d8ff35'><circle cx='465' cy='305' r='220' stroke-opacity='.35' stroke-width='2'/><circle cx='465' cy='305' r='170' stroke-opacity='.65' stroke-dasharray='3 10'/><circle cx='465' cy='305' r='115' stroke-opacity='.35'/></g><g class='model-float'><path d='M465 130 575 193 575 320 465 383 355 320 355 193Z' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><path d='M465 130V256L355 320M465 256 575 193M465 256 575 320' fill='none' stroke='#fff' stroke-opacity='.65'/><path d='M465 225 520 257 520 321 465 353 410 321 410 257Z' fill='url(#metalB)' stroke='#e8f2d8'/><path d='M465 225V289L410 321M465 289 520 257M465 289 520 321' fill='none' stroke='#fff' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35'><path d='M195 295 245 266 295 295 245 324Z'/><path d='M195 295V355L245 384V324Z' fill='#263124'/><path d='M245 324 295 295V355L245 384Z' fill='#758367'/><path d='M635 165 685 136 735 165 685 194Z'/><path d='M635 165V225L685 254V194Z' fill='#263124'/><path d='M685 194 735 165V225L685 254Z' fill='#758367'/></g>",
- packaging: "<g class='model-float'><path d='M455 95 665 215 455 335 245 215Z' fill='url(#metalA)' stroke='#e8eedc' stroke-width='2'/><path d='M245 215 455 335V535L245 415Z' fill='#263326' stroke='#d8ff35' stroke-width='1.5'/><path d='M455 335 665 215V415L455 535Z' fill='url(#metalB)' stroke='#d8ff35' stroke-width='1.5'/><path d='M455 95V335M350 275 455 335 560 275' fill='none' stroke='#fff' stroke-opacity='.7'/><path d='M455 335V535' stroke='#fff' stroke-opacity='.3'/></g><g class='model-float delay' fill='none' stroke='#d8ff35' stroke-width='1.5'><path d='M245 215 455 95 665 215 665 415 455 535 245 415Z'/><path d='M315 255 455 175 595 255M315 365 455 445 595 365' stroke-opacity='.55'/><path d='M455 175V445' stroke-opacity='.5'/></g>",
- communication: "<g class='model-float'><circle cx='465' cy='305' r='95' fill='url(#glass)' stroke='#d8ff35' stroke-width='2'/><circle cx='465' cy='305' r='58' fill='url(#metalB)' stroke='#eaf2d8'/><circle cx='465' cy='305' r='20' fill='#d8ff35' class='model-glow'/></g><g class='model-rotor' fill='none' stroke='#d8ff35' stroke-width='2'><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(28 465 305)'/><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(-28 465 305)'/><ellipse cx='465' cy='305' rx='220' ry='220' stroke-opacity='.35' stroke-dasharray='3 12'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#d8ff35' stroke-width='1.5'><path d='M465 45 520 77 520 141 465 173 410 141 410 77Z'/><path d='M705 185 760 217 760 281 705 313 650 281 650 217Z'/><path d='M655 390 710 422 710 486 655 518 600 486 600 422Z'/><path d='M275 390 330 422 330 486 275 518 220 486 220 422Z'/><path d='M225 185 280 217 280 281 225 313 170 281 170 217Z'/><path d='M465 445 520 477 520 541 465 573 410 541 410 477Z'/></g>"
+ research: "<g class='model-float'><path d='M455 115 585 190 585 340 455 415 325 340 325 190Z' fill='url(#glass)' stroke='#ffad42' stroke-width='2'/><path d='M455 115 455 265 325 340M455 265 585 190M455 265 585 340' fill='none' stroke='#e7f2cf' stroke-opacity='.6'/><path d='M455 265 520 303 520 378 455 415 390 378 390 303Z' fill='url(#metalB)' stroke='#ffad42'/><path d='M455 265 455 340 390 378M455 340 520 303M455 340 520 378' fill='none' stroke='#f2f4e8' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#ffad42' stroke-opacity='.65'><path d='M200 205 260 170 320 205 260 240Z'/><path d='M200 205V275L260 310V240Z' fill='#303b2a'/><path d='M260 240 320 205V275L260 310Z' fill='#6b795c'/><path d='M625 400 685 365 745 400 685 435Z'/><path d='M625 400V470L685 505V435Z' fill='#303b2a'/><path d='M685 435 745 400V470L685 505Z' fill='#6b795c'/></g>",
+ position: "<g class='model-float'><path d='M465 105 640 205 465 305 290 205Z' fill='url(#metalA)' stroke='#e6edda' stroke-opacity='.8'/><path d='M290 205 465 305V485L290 385Z' fill='#34402d' stroke='#ffad42' stroke-opacity='.7'/><path d='M465 305 640 205V385L465 485Z' fill='url(#metalB)' stroke='#ffad42' stroke-opacity='.8'/><path d='M465 105V305' stroke='#fff' stroke-opacity='.55'/><path d='M375 205 465 257 555 205' fill='none' stroke='#fff' stroke-opacity='.55'/></g><g class='model-float delay'><path d='M465 185 535 225 465 265 395 225Z' fill='#ffad42' fill-opacity='.2' stroke='#ffad42'/><path d='M395 225V305L465 345V265Z' fill='#647a42' fill-opacity='.8' stroke='#ffad42'/><path d='M465 265 535 225V305L465 345Z' fill='#182218' stroke='#ffad42'/></g>",
+ content: "<g class='model-float' stroke='#ffad42' stroke-width='1.4'><path d='M280 160 480 75 680 160 480 245Z' fill='url(#metalA)'/><path d='M280 160V390L480 480V245Z' fill='#273326'/><path d='M480 245 680 160V390L480 480Z' fill='url(#metalB)'/><path d='M335 205 480 143 625 205 480 267Z' fill='url(#glass)'/><path d='M335 205V365L480 430V267Z' fill='#172119' fill-opacity='.85'/><path d='M480 267 625 205V365L480 430Z' fill='#829b59' fill-opacity='.45'/></g><g class='model-float delay' fill='none' stroke='#f0f2e7' stroke-opacity='.7'><path d='M335 205 480 267 625 205M480 267V430'/><path d='M365 305 480 355 595 305' stroke-dasharray='4 8'/><path d='M365 345 480 395 595 345' stroke-dasharray='4 8'/></g>",
+ editorial: "<g class='model-rotor' fill='none' stroke='#ffad42'><circle cx='465' cy='305' r='220' stroke-opacity='.35' stroke-width='2'/><circle cx='465' cy='305' r='170' stroke-opacity='.65' stroke-dasharray='3 10'/><circle cx='465' cy='305' r='115' stroke-opacity='.35'/></g><g class='model-float'><path d='M465 130 575 193 575 320 465 383 355 320 355 193Z' fill='url(#glass)' stroke='#ffad42' stroke-width='2'/><path d='M465 130V256L355 320M465 256 575 193M465 256 575 320' fill='none' stroke='#fff' stroke-opacity='.65'/><path d='M465 225 520 257 520 321 465 353 410 321 410 257Z' fill='url(#metalB)' stroke='#e8f2d8'/><path d='M465 225V289L410 321M465 289 520 257M465 289 520 321' fill='none' stroke='#fff' stroke-opacity='.7'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#ffad42'><path d='M195 295 245 266 295 295 245 324Z'/><path d='M195 295V355L245 384V324Z' fill='#263124'/><path d='M245 324 295 295V355L245 384Z' fill='#758367'/><path d='M635 165 685 136 735 165 685 194Z'/><path d='M635 165V225L685 254V194Z' fill='#263124'/><path d='M685 194 735 165V225L685 254Z' fill='#758367'/></g>",
+ packaging: "<g class='model-float'><path d='M455 95 665 215 455 335 245 215Z' fill='url(#metalA)' stroke='#e8eedc' stroke-width='2'/><path d='M245 215 455 335V535L245 415Z' fill='#263326' stroke='#ffad42' stroke-width='1.5'/><path d='M455 335 665 215V415L455 535Z' fill='url(#metalB)' stroke='#ffad42' stroke-width='1.5'/><path d='M455 95V335M350 275 455 335 560 275' fill='none' stroke='#fff' stroke-opacity='.7'/><path d='M455 335V535' stroke='#fff' stroke-opacity='.3'/></g><g class='model-float delay' fill='none' stroke='#ffad42' stroke-width='1.5'><path d='M245 215 455 95 665 215 665 415 455 535 245 415Z'/><path d='M315 255 455 175 595 255M315 365 455 445 595 365' stroke-opacity='.55'/><path d='M455 175V445' stroke-opacity='.5'/></g>",
+ communication: "<g class='model-float'><circle cx='465' cy='305' r='95' fill='url(#glass)' stroke='#ffad42' stroke-width='2'/><circle cx='465' cy='305' r='58' fill='url(#metalB)' stroke='#eaf2d8'/><circle cx='465' cy='305' r='20' fill='#ffad42' class='model-glow'/></g><g class='model-rotor' fill='none' stroke='#ffad42' stroke-width='2'><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(28 465 305)'/><ellipse cx='465' cy='305' rx='290' ry='105' transform='rotate(-28 465 305)'/><ellipse cx='465' cy='305' rx='220' ry='220' stroke-opacity='.35' stroke-dasharray='3 12'/></g><g class='model-float delay' fill='url(#metalA)' stroke='#ffad42' stroke-width='1.5'><path d='M465 45 520 77 520 141 465 173 410 141 410 77Z'/><path d='M705 185 760 217 760 281 705 313 650 281 650 217Z'/><path d='M655 390 710 422 710 486 655 518 600 486 600 422Z'/><path d='M275 390 330 422 330 486 275 518 220 486 220 422Z'/><path d='M225 185 280 217 280 281 225 313 170 281 170 217Z'/><path d='M465 445 520 477 520 541 465 573 410 541 410 477Z'/></g>"
  };
  return commonStart+(models[key]||models.research)+commonEnd;
 }
@@ -690,67 +690,140 @@ renderRoute();
 </script>
 
 
+<style>
+:root{--lime:#ffad42;--amber:#ffad42}
+.service-frame{background:radial-gradient(ellipse at 52% 46%,#24180d 0%,#0c0b09 42%,#030303 82%)!important}
+.service-frame .service-stage-head{z-index:8;position:absolute;left:4.5%;top:5%;width:min(34%,440px);pointer-events:none}
+.service-frame .service-back,.service-frame .service-kicker{color:#d59b5a}
+.service-frame .service-stage-head h1{font-weight:300;letter-spacing:-.065em;font-size:clamp(26px,3vw,48px);line-height:1.02;margin:14px 0}
+.service-frame .service-stage-head p{font-size:clamp(11px,.9vw,14px);line-height:1.6;color:#b8ada0;max-width:390px}
+.service-art{inset:0!important;z-index:2!important;display:block!important}
+#service-3d-host{position:absolute;inset:0;width:100%;height:100%;touch-action:none}
+#service-3d-host canvas{display:block;width:100%;height:100%;outline:none}
+.service-stage-nav{position:absolute;z-index:9;right:4.5%;top:6%;display:flex;gap:24px;font:9px var(--mono);letter-spacing:.08em;color:#aaa}
+.service-stage-nav a:hover{color:#ffad42}
+.service-stage-foot{position:absolute;z-index:9;left:4.5%;right:4.5%;bottom:4%;display:flex;justify-content:space-between;gap:12px;border-top:1px solid #ffffff2a;padding-top:12px;color:#998d7e;font:9px var(--mono);letter-spacing:.08em;pointer-events:none}
+.service-hotspots{position:absolute;inset:0;z-index:7;pointer-events:none}
+.service-hotspot{pointer-events:auto;position:absolute;left:var(--x);top:var(--y);width:16px;height:16px;border:1px solid #ffad42;border-radius:50%;background:#ffad4233;box-shadow:0 0 18px #ffad4280;transform:translate(-50%,-50%);opacity:.0;transition:opacity .4s}
+.service-hotspot span{position:absolute;clip:rect(0 0 0 0)}
+.service-frame[data-zoom-level="1"] .service-hotspots,.service-frame[data-zoom-level="2"] .service-hotspots{opacity:1}
+.service-frame[data-zoom-level="1"] .service-hotspot,.service-frame[data-zoom-level="2"] .service-hotspot{opacity:.9}
+.service-zoom-readout{position:absolute;z-index:9;right:4.5%;bottom:12%;width:230px;text-align:right;pointer-events:none}
+.service-zoom-readout small{display:block;color:#c58b4b;font:9px var(--mono);letter-spacing:.12em}
+.service-zoom-readout strong{display:block;margin-top:7px;color:#f0e5d8;font-size:17px;font-weight:300;letter-spacing:-.03em}
+.service-zoom-readout span{display:block;margin-top:5px;color:#9c9287;font-size:10px;line-height:1.5}
+.service-zoom-controls{position:absolute;z-index:10;right:4.5%;top:50%;display:grid;gap:7px;transform:translateY(-50%)}
+.service-zoom-controls button{width:34px;height:34px;border:1px solid #a77a49;background:#100d09;color:#ffbd70;font-size:17px}
+.service-zoom-controls button:hover{background:#ffad42;color:#090705}
+.service-zoom-controls button:disabled{opacity:.3}
+@media(max-width:720px){
+.service-frame .service-stage-head{left:6%;top:4%;width:78%}
+.service-frame .service-stage-head h1{font-size:29px}
+.service-frame .service-stage-head p{max-width:290px;font-size:11px}
+.service-stage-nav{right:5%;top:auto;bottom:10%;gap:12px;font-size:8px}
+.service-stage-foot{left:6%;right:6%;bottom:3%;font-size:7px}
+.service-zoom-readout{right:6%;bottom:17%;width:180px}
+.service-zoom-readout strong{font-size:14px}
+.service-zoom-controls{right:5%;top:57%}
+}
+@media(prefers-reduced-motion:reduce){#service-3d-host *{animation:none!important}}
+</style>
 <script type="module">
 import * as THREE from "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js";
-const amber=0xffa52b;
-const chrome=new THREE.MeshStandardMaterial({color:0xc4c9cb,metalness:.96,roughness:.2});
-const gold=new THREE.MeshStandardMaterial({color:amber,metalness:.82,roughness:.2});
-const dark=new THREE.MeshStandardMaterial({color:0x25292b,metalness:.88,roughness:.25});
-const glass=new THREE.MeshPhysicalMaterial({color:0xffb85c,metalness:.12,roughness:.08,transmission:.7,thickness:1.1,transparent:true,opacity:.85,clearcoat:1});
-function add(g,o){g.add(o);o.castShadow=true;o.receiveShadow=true;return o}
-function ball(g,r,m,p){const o=new THREE.Mesh(new THREE.SphereGeometry(r,40,28),m);o.position.set(...p);return add(g,o)}
-function ring(g,r,t,m,rot,scale){const o=new THREE.Mesh(new THREE.TorusGeometry(r,t,16,160),m);o.rotation.set(...rot);o.scale.set(...scale);return add(g,o)}
-function cube(g,size,m,p,rot){const o=new THREE.Mesh(new THREE.BoxGeometry(...size),m);o.position.set(...p);o.rotation.set(...rot);return add(g,o)}
-function core(g){ball(g,1.05,glass,[0,0,0]);ball(g,.73,gold,[0,0,0]);ring(g,1.38,.045,chrome,[.5,.2,.1],[1,1,1]);}
-const builders={
-research(g){core(g);for(let i=0;i<4;i++){let a=i*Math.PI/2;cube(g,[.7,.7,.7],i%2?glass:chrome,[Math.cos(a)*2,Math.sin(a)*1.5,Math.sin(a*2)*.4],[.4,.5,0]);}ring(g,2.7,.025,gold,[.4,.2,.3],[1,.78,1]);},
-position(g){core(g);ring(g,2.15,.11,chrome,[.2,.6,.1],[1,.7,1]);ring(g,1.85,.025,gold,[1,.3,.7],[1,1,1]);for(let i=0;i<8;i++){let a=i*Math.PI/4;ball(g,.11,i%2?gold:chrome,[Math.cos(a)*2.1,Math.sin(a)*1.5,0]);}},
-content(g){for(let i=0;i<5;i++)cube(g,[2.6,.32,1.7],i%2?chrome:glass,[0,(i-2)*.48,(i-2)*.16],[.08,.08*(i-2),.02]);ring(g,2.2,.035,gold,[.2,.3,.2],[1,.68,1]);},
-editorial(g){core(g);for(let i=0;i<4;i++){let a=i*Math.PI/2;let o=new THREE.Mesh(new THREE.TorusGeometry(.62,.13,18,80),i%2?chrome:gold);o.position.set(Math.cos(a)*1.75,Math.sin(a)*1.75,Math.sin(a)*.25);o.rotation.set(.5,a,.4);add(g,o);}ring(g,2.7,.03,chrome,[.6,.2,.4],[1,.8,1]);},
-packaging(g){cube(g,[2.2,2.2,2.2],dark,[0,0,0],[.25,.45,0]);cube(g,[1.5,1.5,1.5],glass,[0,0,0],[.25,.45,0]);let edges=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.5,2.5,2.5));add(g,new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:amber}))).rotation.set(.25,.45,0);ring(g,2.25,.08,chrome,[.3,.8,.2],[1,.8,1]);},
-communication(g){core(g);let points=[];for(let i=0;i<10;i++){let a=i*Math.PI*2/10;let p=new THREE.Vector3(Math.cos(a)*2.4,Math.sin(a)*1.7,Math.sin(a*3)*.6);points.push(p);ball(g,.17,i%3?chrome:gold,p.toArray());}for(let i=0;i<points.length;i++){let curve=new THREE.QuadraticBezierCurve3(points[i],new THREE.Vector3(0,0,0),points[(i+1)%points.length]);add(g,new THREE.Mesh(new THREE.TubeGeometry(curve,32,.018,8,false),gold));}ring(g,2.8,.03,gold,[.5,.3,.1],[1,.72,1]);}
-};
-const active=new WeakMap();
-window.mountService3D=(host,key)=>{
- if(!host)return;active.get(host)?.();
- const scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(36,1,.1,80);
- camera.position.set(0,0,9.2);
- const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
- renderer.setPixelRatio(Math.min(devicePixelRatio||1,2));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.2;
- host.replaceChildren(renderer.domElement);
- const model=new THREE.Group();scene.add(model);(builders[key]||builders.research)(model);
- scene.add(new THREE.HemisphereLight(0xd5e0eb,0x241408,1.5));
- const keyLight=new THREE.DirectionalLight(0xffe2bd,4.5);keyLight.position.set(4,5,7);scene.add(keyLight);
- const amberLight=new THREE.PointLight(amber,100,14,2);amberLight.position.set(-3,1,2);scene.add(amberLight);
- const rim=new THREE.PointLight(0x9eb4c8,55,13,2);rim.position.set(2,-3,-3);scene.add(rim);
- const dust=new THREE.Group();for(let i=0;i<70;i++)ball(dust,.012+(i%3)*.008,i%6?chrome:gold,[(Math.random()-.5)*8,(Math.random()-.5)*5,(Math.random()-.5)*4]);scene.add(dust);
- let down=false,lastX=0,lastY=0,rx=0,ry=0,tx=0,ty=0,zoom=9.2,targetZoom=9.2,alive=true,raf=0;
- const resize=()=>{let w=host.clientWidth||600,h=host.clientHeight||500;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false);};const ro=new ResizeObserver(resize);ro.observe(host);resize();
- const el=renderer.domElement;
- const pd=e=>{down=true;lastX=e.clientX;lastY=e.clientY;el.setPointerCapture(e.pointerId);};
- const pm=e=>{if(!down)return;ty+=(e.clientX-lastX)*.008;tx+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY;};
- const pu=()=>down=false;
- const wh=e=>{e.preventDefault();targetZoom=THREE.MathUtils.clamp(targetZoom+e.deltaY*.006,6,13);};
- el.addEventListener("pointerdown",pd);el.addEventListener("pointermove",pm);el.addEventListener("pointerup",pu);el.addEventListener("pointercancel",pu);el.addEventListener("wheel",wh,{passive:false});
- const clock=new THREE.Clock();
- const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);let t=clock.getElapsedTime();if(!down)ty+=.0014;rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;model.rotation.set(rx+Math.sin(t*.2)*.035,ry,Math.sin(t*.17)*.03);camera.position.z+=(targetZoom-camera.position.z)*.08;amberLight.intensity=92+Math.sin(t*1.2)*12;dust.rotation.y=t*.01;renderer.render(scene,camera);};animate();
- active.set(host,()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();el.removeEventListener("pointerdown",pd);el.removeEventListener("pointermove",pm);el.removeEventListener("pointerup",pu);el.removeEventListener("pointercancel",pu);el.removeEventListener("wheel",wh);scene.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose();}});renderer.dispose();el.remove();});
-};
 
-function bootServiceScene(){
- const host=document.querySelector("#service-frame #service-3d-host");
- const frame=document.querySelector("#service-frame");
- if(host&&frame&&window.mountService3D){
-  if(host.dataset.mountedKey===frame.dataset.serviceKey)return;
-  host.dataset.mountedKey=frame.dataset.serviceKey||"research";
-  window.mountService3D(host,host.dataset.mountedKey);
+const amber=0xffad42;
+const chrome=new THREE.MeshPhysicalMaterial({color:0xbcc3c8,metalness:.94,roughness:.19,clearcoat:.8});
+const warmMetal=new THREE.MeshPhysicalMaterial({color:0xd18a3e,metalness:.86,roughness:.22,clearcoat:1});
+const darkMetal=new THREE.MeshStandardMaterial({color:0x27221d,metalness:.9,roughness:.27});
+const glass=new THREE.MeshPhysicalMaterial({color:0xffbd72,metalness:.08,roughness:.08,transmission:.72,thickness:1.2,transparent:true,opacity:.88,ior:1.45});
+const glow=new THREE.MeshStandardMaterial({color:amber,emissive:amber,emissiveIntensity:2.2,metalness:.45,roughness:.2});
+const mat=(c)=>new THREE.MeshStandardMaterial({color:c,metalness:.72,roughness:.28});
+function mesh(parent,geo,material,pos=[0,0,0],rot=[0,0,0]){const o=new THREE.Mesh(geo,material);o.position.set(...pos);o.rotation.set(...rot);o.castShadow=true;o.receiveShadow=true;parent.add(o);return o}
+function torus(parent,r,t,material,rot=[0,0,0],pos=[0,0,0],scale=[1,1,1]){const o=mesh(parent,new THREE.TorusGeometry(r,t,18,160),material,pos,rot);o.scale.set(...scale);return o}
+function sphere(parent,r,material,pos){return mesh(parent,new THREE.SphereGeometry(r,40,32),material,pos)}
+function box(parent,sz,material,pos,rot){return mesh(parent,new THREE.BoxGeometry(...sz),material,pos,rot)}
+function line(parent,a,b,material=warmMetal,r=.018){const curve=new THREE.LineCurve3(new THREE.Vector3(...a),new THREE.Vector3(...b));return mesh(parent,new THREE.TubeGeometry(curve,24,r,8,false),material)}
+const descriptions={
+research:["01 / ПОЛЕ ИССЛЕДОВАНИЯ","Слои рынка и аудитории","Приближение раскрывает сегменты, связи и точки отличия."],
+position:["02 / ФОКУС","Оптика позиционирования","Разрозненные сигналы собираются в ясное ценностное ядро."],
+content:["03 / СТРУКТУРА","Смысловая архитектура","Слои содержания раскрываются от общей системы к отдельным сообщениям."],
+editorial:["04 / РЕДАКЦИОННЫЙ МЕХАНИЗМ","Контур управления","Связанные процессы удерживают единый голос и качество."],
+packaging:["05 / ФОРМА ПРОДУКТА","Коммерческая упаковка","Внутренние элементы складываются в цельное предложение."],
+communication:["06 / СЕТЬ КОНТАКТОВ","Коммуникационная система","Узлы и маршруты показывают движение сообщения к аудитории."]
+};
+function buildModel(key){
+ const root=new THREE.Group(),outer=new THREE.Group(),middle=new THREE.Group(),inner=new THREE.Group();
+ root.add(outer,middle,inner);
+ // Outer shell: precision cage, sculptural rings and orbiting modules.
+ torus(outer,2.65,.035,chrome,[.7,.25,.15],[0,0,0],[1,.72,1]);
+ torus(outer,2.42,.018,warmMetal,[1.12,.35,.2],[0,0,0],[1,.82,1]);
+ torus(outer,2.85,.012,chrome,[.3,.8,.1],[0,0,0],[1,.66,1]);
+ for(let i=0;i<12;i++){const a=i*Math.PI/6;const p=[Math.cos(a)*2.45,Math.sin(a)*1.7,Math.sin(a*2)*.45];sphere(outer,i%3===0?.105:.055,i%3===0?glow:chrome,p);line(outer,[Math.cos(a)*2.15,Math.sin(a)*1.48,0],p, i%3===0?warmMetal:darkMetal,.012)}
+ // Different middle structure per bureau discipline.
+ if(key==="research"){
+  for(let i=0;i<5;i++){let a=i*Math.PI*2/5;const g=new THREE.Group();g.position.set(Math.cos(a)*1.2,Math.sin(a)*.85,0);g.rotation.z=a;middle.add(g);box(g,[.72,.72,.72],i%2?glass:chrome,[0,0,0],[.25,.25,.2]);torus(g,.48,.025,warmMetal,[.7,.2,0]);}
+ }else if(key==="position"){
+  torus(middle,1.55,.16,chrome,[.25,.7,.1],[0,0,0],[1,.72,1]);torus(middle,1.18,.055,warmMetal,[1.15,.2,.4]);sphere(middle,.76,glass,[0,0,0]);sphere(middle,.36,glow,[0,0,.08]);for(let i=0;i<9;i++){let a=i*Math.PI*2/9;line(middle,[Math.cos(a)*2.05,Math.sin(a)*1.45,-.1],[0,0,0],warmMetal,.014)}
+ }else if(key==="content"){
+  for(let i=0;i<7;i++){let y=(i-3)*.34;box(middle,[2.25,.18,1.42],i%2?glass:chrome,[0,y,-y*.18],[.04,(i-3)*.025,.03]);}
+  torus(middle,1.65,.035,warmMetal,[.25,.3,.2],[0,0,.3],[1,.7,1]);
+ }else if(key==="editorial"){
+  for(let i=0;i<4;i++){let a=i*Math.PI/2;torus(middle,.72,.12,i%2?chrome:warmMetal,[.65,a,.3],[Math.cos(a)*1.12,Math.sin(a)*1.12,0]);}
+  sphere(middle,.62,glass,[0,0,0]);sphere(middle,.25,glow,[0,0,.1]);torus(middle,1.9,.025,chrome,[.4,.3,.8]);
+ }else if(key==="packaging"){
+  box(middle,[2.15,2.15,2.15],darkMetal,[0,0,0],[.3,.45,.08]);box(middle,[1.68,1.68,1.68],glass,[0,0,0],[.3,.45,.08]);box(middle,[.9,.9,.9],warmMetal,[0,0,0],[.3,.45,.08]);const edges=new THREE.EdgesGeometry(new THREE.BoxGeometry(2.35,2.35,2.35));middle.add(new THREE.LineSegments(edges,new THREE.LineBasicMaterial({color:amber})));
+ }else{
+  sphere(middle,.58,glass,[0,0,0]);sphere(middle,.24,glow,[0,0,0]);const pts=[];for(let i=0;i<10;i++){let a=i*Math.PI*2/10;let p=[Math.cos(a)*1.85,Math.sin(a)*1.38,Math.sin(a*3)*.4];pts.push(p);sphere(middle,.13,i%3?chrome:glow,p);line(middle,p,[0,0,0],warmMetal,.022)}for(let i=0;i<pts.length;i++)line(middle,pts[i],pts[(i+3)%pts.length],chrome,.012);
  }
+ // Inner detail is revealed only when the camera moves through the shell.
+ torus(inner,.88,.055,chrome,[.6,.2,.3]);torus(inner,.62,.035,warmMetal,[1.1,.5,.2]);sphere(inner,.38,glass,[0,0,0]);sphere(inner,.19,glow,[0,0,.05]);
+ for(let i=0;i<6;i++){let a=i*Math.PI/3;const p=[Math.cos(a)*.95,Math.sin(a)*.95,.1];sphere(inner,.075,glow,p);line(inner,[0,0,0],p,chrome,.012)}
+ middle.visible=false;inner.visible=false;
+ return {root,outer,middle,inner};
 }
-window.addEventListener("hashchange",()=>requestAnimationFrame(bootServiceScene));
-const observer=new MutationObserver(()=>bootServiceScene());
-observer.observe(document.getElementById("service-frame")||document.body,{childList:true,subtree:true});
-bootServiceScene();
-
+const active=new WeakMap();
+function mount(host,key){
+ if(!host)return;active.get(host)?.();
+ const scene=new THREE.Scene();scene.fog=new THREE.FogExp2(0x080706,.035);
+ const camera=new THREE.PerspectiveCamera(38,1,.1,80);camera.position.set(0,0,9.2);
+ const renderer=new THREE.WebGLRenderer({alpha:true,antialias:true,powerPreference:"high-performance"});
+ renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.8));renderer.outputColorSpace=THREE.SRGBColorSpace;renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.25;
+ renderer.setClearColor(0x000000,0);host.replaceChildren(renderer.domElement);
+ const {root,outer,middle,inner}=buildModel(key);scene.add(root);
+ scene.add(new THREE.HemisphereLight(0xdce7f4,0x291608,1.8));
+ const keyLight=new THREE.DirectionalLight(0xffe2c2,4.2);keyLight.position.set(4,5,7);scene.add(keyLight);
+ const rim=new THREE.PointLight(0x9cb4cf,65,16);rim.position.set(3,-3,-4);scene.add(rim);
+ const amberLight=new THREE.PointLight(amber,115,18);amberLight.position.set(-3,1,3);scene.add(amberLight);
+ const floorGlow=new THREE.PointLight(0xff8b2b,30,12);floorGlow.position.set(0,-3,1);scene.add(floorGlow);
+ const readout=document.createElement("div");readout.className="service-zoom-readout";readout.innerHTML="<small></small><strong></strong><span></span>";host.appendChild(readout);
+ const controls=document.createElement("div");controls.className="service-zoom-controls";controls.innerHTML='<button type="button" aria-label="Приблизить">+</button><button type="button" aria-label="Отдалить">−</button>';host.appendChild(controls);
+ let zoom=9.2,target=9.2,rx=0,ry=0,tx=0,ty=0,drag=false,lx=0,ly=0,level=-1,alive=true,raf=0;
+ const levels=[
+  {z:9.2,group:outer,caption:["01 / ОБЩИЙ ВИД","Целостная система","Колесо мыши — чтобы войти в структуру"]},
+  {z:5.9,group:middle,caption:descriptions[key]},
+  {z:3.5,group:inner,caption:["03 / ВНУТРЕННИЙ УРОВЕНЬ","Смысловое ядро","Ещё ближе — к отдельным элементам системы"]}
+ ];
+ const updateLevel=()=>{let n=target>7.2?0:target>4.65?1:2;if(n===level)return;level=n;middle.visible=n>=1;inner.visible=n>=2;readout.querySelector("small").textContent=levels[n].caption[0];readout.querySelector("strong").textContent=levels[n].caption[1];readout.querySelector("span").textContent=levels[n].caption[2];const frame=host.closest(".visual-frame");if(frame)frame.dataset.zoomLevel=String(n)};
+ updateLevel();
+ const resize=()=>{let w=host.clientWidth||innerWidth,h=host.clientHeight||innerHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)};const ro=new ResizeObserver(resize);ro.observe(host);resize();
+ const el=renderer.domElement;
+ const down=e=>{drag=true;lx=e.clientX;ly=e.clientY;el.setPointerCapture(e.pointerId)};
+ const move=e=>{if(!drag)return;ty+=(e.clientX-lx)*.008;tx+=(e.clientY-ly)*.006;lx=e.clientX;ly=e.clientY};
+ const up=()=>drag=false;
+ const wheel=e=>{e.preventDefault();target=THREE.MathUtils.clamp(target+e.deltaY*.006,2.65,10.5);updateLevel()};
+ const zoomIn=()=>{target=THREE.MathUtils.clamp(target-1.7,2.65,10.5);updateLevel()};
+ const zoomOut=()=>{target=THREE.MathUtils.clamp(target+1.7,2.65,10.5);updateLevel()};
+ const [plus,minus]=controls.querySelectorAll("button");plus.addEventListener("click",zoomIn);minus.addEventListener("click",zoomOut);
+ el.addEventListener("pointerdown",down);el.addEventListener("pointermove",move);el.addEventListener("pointerup",up);el.addEventListener("pointercancel",up);el.addEventListener("wheel",wheel,{passive:false});
+ const reduced=matchMedia("(prefers-reduced-motion: reduce)").matches;const clock=new THREE.Clock();
+ const animate=()=>{if(!alive)return;raf=requestAnimationFrame(animate);const t=clock.getElapsedTime();zoom+=(target-zoom)*.075;camera.position.z=zoom;camera.lookAt(0,0,0);rx+=(tx-rx)*.08;ry+=(ty-ry)*.08;root.rotation.set(rx+(reduced?0:Math.sin(t*.22)*.035),ry+(reduced?0:t*.045),Math.sin(t*.16)*.025);outer.rotation.y=-t*.035;middle.rotation.y=t*.12;inner.rotation.x=t*.1;amberLight.intensity=105+Math.sin(t*1.1)*14;plus.disabled=target<=2.7;minus.disabled=target>=10.4;renderer.render(scene,camera)};
+ animate();
+ active.set(host,()=>{alive=false;cancelAnimationFrame(raf);ro.disconnect();el.removeEventListener("pointerdown",down);el.removeEventListener("pointermove",move);el.removeEventListener("pointerup",up);el.removeEventListener("pointercancel",up);el.removeEventListener("wheel",wheel);plus.removeEventListener("click",zoomIn);minus.removeEventListener("click",zoomOut);scene.traverse(o=>{o.geometry?.dispose();if(o.material){if(Array.isArray(o.material))o.material.forEach(m=>m.dispose());else o.material.dispose()}});renderer.dispose();host.replaceChildren()});
+}
+window.mountService3D=mount;
+function boot(){const frame=document.querySelector("#service-frame");const host=frame?.querySelector("#service-3d-host");const key=frame?.dataset.serviceKey;if(host&&key&&host.dataset.mountedKey!==key){host.dataset.mountedKey=key;mount(host,key)}}
+window.addEventListener("hashchange",()=>requestAnimationFrame(boot));
+const mo=new MutationObserver(()=>boot());mo.observe(document.body,{childList:true,subtree:true});boot();
 </script>
 
 </body>
