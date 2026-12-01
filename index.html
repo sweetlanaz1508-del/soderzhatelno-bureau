@@ -456,7 +456,7 @@ function renderRoute(){
 }
 document.addEventListener("click",function(event){
   const close = event.target.closest("[data-close]");
-  if(close){location.hash = close.closest("#voice-drawer") ? "#voice/character" : "#system";return;}
+  if(close){if(close.closest("#voice-drawer"))location.hash="#voice/character";else if(close.closest(".service-drawer"))location.hash="#module/"+(decodeURIComponent(location.hash||"#module/research").split("/")[1]||"research");else location.hash="#system";return;}
   const step = event.target.closest("a[data-voice-step]");
   if(step){
     event.preventDefault();
